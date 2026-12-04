@@ -4766,7 +4766,12 @@ async function loadCheckInOutData(){
       // comparing those as text puts 10/9 above 10/13 and September above
       // October. Nothing else reads it.
       _row: i
-    })).filter(r => r.id);
+    })).filter(r => r.id)
+      // A write that was retried after a 5xx can land twice with the SAME id.
+      // The Check In/Out site already collapses those; without it here, a
+      // doubled checkout row reads as a two-device loan, one check-in closes
+      // only one copy, and the other copy shows as still out forever.
+      .filter(function (r){ return this.has(r.id) ? false : (this.add(r.id), true); }, new Set());
     checkInOutMods = (data.credentials || []).map(r => ({
       // Trimmed: the Credentials sheet has at least one name stored with a
       // trailing space ("Andrew Castro "), and an untrimmed name is a
@@ -4879,7 +4884,10 @@ function cioPairedLog(){
     // A row with no readable time never joined a session before (the map
     // skipped it). Leaving it out keeps a bad timestamp from closing a loan
     // the timeline cannot place, and from moving a legacy key.
-    if (cioRowMs(e) === null) return;
+    // A check-in whose time can't be read still closes its loan (the Check
+    // In/Out site counts it), so it is kept; only an unreadable CHECKOUT is
+    // skipped, because the timeline can't place it.
+    if (e.eventType === "checkout" && cioRowMs(e) === null) return;
     const loan = cioLoanId(e);
     if (!loan){ loose.push(e); return; }
     if (!byLoan.has(loan)) byLoan.set(loan, []);
@@ -4916,7 +4924,12 @@ function cioPairedLog(){
     const slots = checkouts.map(co => ({ co, back: null }));
     checkins.forEach(ci => {
       const ciMs = cioRowMs(ci);
-      const slot = slots.find(s => !s.back && (cioRowMs(s.co) || 0) <= ciMs && cioSameLoanDevice(s.co, ci));
+      // Prefer the oldest open row of that device that went out BEFORE this
+      // return. If none did (a return stamped earlier than its checkout, from
+      // a browser with another clock or locale), still close the oldest open
+      // row of that device, as the Check In/Out site does.
+      const slot = slots.find(s => !s.back && (ciMs === null || (cioRowMs(s.co) || 0) <= ciMs) && cioSameLoanDevice(s.co, ci))
+        || slots.find(s => !s.back && cioSameLoanDevice(s.co, ci));
       if (slot){ slot.back = ci; return; }
       if (slots.some(s => s.back && cioSameLoanDevice(s.co, ci))) return;
       add(loan + "\u0000" + String(ci.id || "ci"), null, ci);
