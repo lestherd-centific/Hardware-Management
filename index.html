@@ -1677,7 +1677,7 @@ function save(){
   localStorage.setItem(STORE_KEY, JSON.stringify(state));
   pushToExcel();
 }
-function logActivity(entry){
+function logActivity(entry, opts){
   // A stable id (embeds the creation timestamp) so the same entry can be
   // recognized after a round trip through Excel — that's what lets entries
   // from every user merge together without duplicating or reordering.
@@ -1686,7 +1686,34 @@ function logActivity(entry){
   // anyone using the app before the login gate has any Credentials rows.
   if (!entry.by) entry.by = (authInfo && (authInfo.name || authInfo.login)) || "Unknown";
   state.log.unshift(entry);
-  pushLogEntryToExcel(entry);
+  if (!(opts && opts.holdUntilSaved)) pushLogEntryToExcel(entry);
+}
+
+// Add entries waiting for their device to reach the Devices table. The shared
+// ActivityLog used to get the add the instant it happened, through its own
+// flow, before the inventory save had even started — so every save that was
+// refused, timed out or failed still left a logged add with no device behind
+// it. Now the add goes to the shared log only once a save that carried the
+// device comes back successful. Persisted so a reload doesn't lose the queue;
+// the entry is in this browser's own log from the start either way.
+const PENDING_ADD_LOG_KEY = "hw-tracker-pending-add-log-v1";
+let pendingAddLogs = (() => {
+  try { return JSON.parse(localStorage.getItem(PENDING_ADD_LOG_KEY) || "[]"); }
+  catch (err){ return []; }
+})();
+function persistPendingAddLogs(){
+  try { localStorage.setItem(PENDING_ADD_LOG_KEY, JSON.stringify(pendingAddLogs)); } catch (err){}
+}
+function releasePendingAddLogs(savedDeviceIds){
+  if (pendingAddLogs.length === 0) return;
+  const live = new Set(state.devices.map(d => String(d.id)));
+  pendingAddLogs = pendingAddLogs.filter(p => {
+    if (savedDeviceIds.has(String(p.deviceId))){ pushLogEntryToExcel(p.entry); return false; }
+    // Deleted here before any save carried it: it never reached the shared
+    // data, so there's no add to share.
+    return live.has(String(p.deviceId));
+  });
+  persistPendingAddLogs();
 }
 
 // Fire-and-forget: appends this one entry to the shared ActivityLog table in
@@ -1721,7 +1748,10 @@ async function pushLogEntryToExcel(entry){
 // expandable "added N devices" line instead of spamming N separate lines.
 function logAddedDevice(id, assetTag, model, serial, bucket){
   markEdited(id);
-  logActivity({ ts: new Date().toLocaleString(), type: "add", tag: serial, deviceId: id, from: assetTag, to: bucket, model });
+  const entry = { ts: new Date().toLocaleString(), type: "add", tag: serial, deviceId: id, from: assetTag, to: bucket, model };
+  logActivity(entry, { holdUntilSaved: true });
+  pendingAddLogs.push({ deviceId: String(id), entry });
+  persistPendingAddLogs();
 }
 
 // Extracts the millisecond timestamp embedded at the start of a log id, for
@@ -2479,6 +2509,7 @@ async function doPushToExcel(){
       outgoingAccessories.forEach(a => unsavedIds.delete(a.id));
       outgoingProps.forEach(p => unsavedIds.delete(p.id));
       persistUnsavedIds();
+      releasePendingAddLogs(new Set(outgoingDevices.map(d => d.id)));
       renderUnsavedBanner();
     } catch (err){
       console.error("Excel save failed:", err);
