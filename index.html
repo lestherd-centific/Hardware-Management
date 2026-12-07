@@ -954,6 +954,7 @@
 <div class="modal-backdrop" id="deviceModalBackdrop">
   <div class="modal">
     <h3>Add device</h3>
+    <div id="d-readd-note" style="display:none;font-size:12.5px;color:var(--sub);margin:-8px 0 12px;"></div>
     <label>Model</label>
     <div class="suggest-wrap">
       <input id="d-model" placeholder="e.g. Surface Laptop 6" autocomplete="off">
@@ -1834,6 +1835,7 @@ function renderUnsavedBanner(){
         <div class="ub-detail">The activity log recorded ${missing.length === 1 ? "this" : "these"}, but ${missing.length === 1 ? "it isn't" : "they aren't"} in the inventory. Re-add, or dismiss if deleted on purpose.</div>
         <div class="ub-list">${missing.map(e => `
           <div>• ${escapeHtmlCio(String(e.from || "—"))} · ${escapeHtmlCio(String(e.model || ""))} (S/N ${escapeHtmlCio(String(e.tag || "—"))}) · ${escapeHtmlCio(String(e.ts || ""))}
+            <button class="ub-readd primary" data-log-id="${escapeHtmlCio(String(e.id))}">Re-add</button>
             <button class="ub-dismiss" data-log-id="${escapeHtmlCio(String(e.id))}">Dismiss</button></div>`).join("")}</div>
       </div>`;
   }
@@ -1841,6 +1843,9 @@ function renderUnsavedBanner(){
   el.classList.add("show");
   const reloadBtn = document.getElementById("ub-reload");
   if (reloadBtn) reloadBtn.onclick = () => location.reload();
+  el.querySelectorAll(".ub-readd").forEach(b => {
+    b.onclick = () => reAddFromLog(b.getAttribute("data-log-id"));
+  });
   el.querySelectorAll(".ub-dismiss").forEach(b => {
     b.onclick = () => dismissReconEntry(b.getAttribute("data-log-id"));
   });
@@ -3861,25 +3866,74 @@ function updateDeviceLocationOptions(){
   // devices always start with somewhere real to be.
   document.getElementById("d-location").innerHTML = locOptions(locs, locs[0] || "");
 }
-function openAddDeviceModal(){
-  document.getElementById("d-bucket").innerHTML = destOptions(MASTER);
+// Log id of the banner entry the form is currently re-adding, if any.
+let deviceModalReAddLogId = null;
+const DEVICE_FORM_TEXT_IDS = ["d-tag","d-model","d-serial","d-kit"];
+function openAddDeviceModal(prefill){
+  const p = prefill || {};
+  deviceModalReAddLogId = p.logId || null;
+  document.getElementById("d-bucket").innerHTML = destOptions(state.buckets.includes(p.bucket) ? p.bucket : MASTER);
   // Reset to the common case every time this opens, rather than carrying
   // over whatever status was left selected from a previous add.
   document.getElementById("d-status").value = "instock";
+  if (prefill){
+    document.getElementById("d-tag").value = p.tag || "";
+    document.getElementById("d-model").value = p.model || "";
+    document.getElementById("d-serial").value = p.serial || "";
+    document.getElementById("d-kit").value = "";
+  }
   updateDeviceLocationOptions();
+  const note = document.getElementById("d-readd-note");
+  if (deviceModalReAddLogId){
+    const lostProject = p.bucket && !state.buckets.includes(p.bucket);
+    note.innerHTML = `Re-adding from the activity log. The log doesn't record status or location — check them before adding.` +
+      (lostProject ? ` It was added to <b>${escapeHtmlCio(p.bucket)}</b>, which is no longer an active project.` : "");
+    note.style.display = "";
+    // Location is one of the gaps the admin is here to fill, so show the
+    // picker even when the project has a single location.
+    document.getElementById("d-location-label").style.display = "";
+    document.getElementById("d-location").style.display = "";
+  } else {
+    note.style.display = "none";
+  }
   deviceModal.classList.add("open");
 }
-document.getElementById("d-bucket").addEventListener("change", updateDeviceLocationOptions);
-document.getElementById("d-cancel").onclick = () => deviceModal.classList.remove("open");
+function closeDeviceModal(){
+  deviceModal.classList.remove("open");
+  // Don't let a cancelled re-add leave its values behind for the next plain add.
+  if (deviceModalReAddLogId) DEVICE_FORM_TEXT_IDS.forEach(id => document.getElementById(id).value = "");
+  deviceModalReAddLogId = null;
+}
+document.getElementById("d-bucket").addEventListener("change", () => {
+  updateDeviceLocationOptions();
+  if (deviceModalReAddLogId){
+    // updateDeviceLocationOptions hides a single-location picker; keep it visible here.
+    document.getElementById("d-location-label").style.display = "";
+    document.getElementById("d-location").style.display = "";
+  }
+});
+document.getElementById("d-cancel").onclick = closeDeviceModal;
 document.getElementById("d-save").onclick = () => {
-  const tag = document.getElementById("d-tag").value.trim();
-  const model = document.getElementById("d-model").value.trim();
-  const serial = document.getElementById("d-serial").value.trim();
-  const status = document.getElementById("d-status").value;
-  const bucket = document.getElementById("d-bucket").value;
-  const location = document.getElementById("d-location").value;
-  const kit = document.getElementById("d-kit").value.trim();
-  if (!model){ alert("Model is required."); return; }
+  const added = commitNewDevice({
+    tag: document.getElementById("d-tag").value.trim(),
+    model: document.getElementById("d-model").value.trim(),
+    serial: document.getElementById("d-serial").value.trim(),
+    status: document.getElementById("d-status").value,
+    bucket: document.getElementById("d-bucket").value,
+    location: document.getElementById("d-location").value,
+    kit: document.getElementById("d-kit").value.trim()
+  });
+  if (!added) return;
+  if (deviceModalReAddLogId) dismissReconEntry(deviceModalReAddLogId);
+  deviceModalReAddLogId = null;
+  deviceModal.classList.remove("open");
+  DEVICE_FORM_TEXT_IDS.forEach(id => document.getElementById(id).value = "");
+};
+// The one place a device gets created by hand — the Add device form and the
+// banner's Re-add both go through here, so they share validation and the
+// same log + save path.
+function commitNewDevice({ tag, model, serial, status, bucket, location, kit }){
+  if (!model){ alert("Model is required."); return false; }
   // Serial number is the one thing that should be unique per physical
   // device — block adding a duplicate rather than letting it slip in.
   // Blank/placeholder ("—") serials are exempt since plenty of devices
@@ -3888,16 +3942,38 @@ document.getElementById("d-save").onclick = () => {
     const dup = state.devices.find(d => d.serial && d.serial.trim().toLowerCase() === serial.toLowerCase());
     if (dup){
       alert(`Serial "${serial}" already belongs to ${dup.model}${dup.tag && dup.tag !== "—" ? " (" + dup.tag + ")" : ""} in ${dup.bucket}${dup.location ? " · " + dup.location : ""}. Serial numbers must be unique — double-check before adding another.`);
-      return;
+      return false;
     }
   }
-  const newId = Date.now().toString();
-  state.devices.push({ id: newId, tag: tag || "—", model, serial: serial || "—", status, bucket, location, kit, notes: [] });
+  // Two quick Re-adds can land in the same millisecond; ids must stay unique.
+  let newId = Date.now().toString();
+  while (state.devices.some(d => String(d.id) === newId)) newId = String(Number(newId) + 1);
+  state.devices.push({ id: newId, tag: tag || "—", model, serial: serial || "—", status: status || "instock", bucket, location, kit: kit || "", notes: [] });
   logAddedDevice(newId, tag || "—", model, serial || "—", bucket);
   save(); render();
-  deviceModal.classList.remove("open");
-  ["d-tag","d-model","d-serial","d-kit"].forEach(id => document.getElementById(id).value = "");
-};
+  renderUnsavedBanner();
+  return true;
+}
+
+// Re-add from the "logged additions are missing" banner. The log records
+// asset tag, model, serial and project — never status, location or kit. When
+// the project is still active and has exactly one location (the case where
+// the Add form itself hides the picker and fills it in), nothing is left to
+// guess and the device is added straight away with the form's default
+// status. Otherwise the Add form opens pre-filled for the admin to finish.
+function reAddFromLog(logId){
+  const e = (state.log || []).find(x => String(x.id) === String(logId));
+  if (!e) return;
+  const clean = v => { const s = String(v || "").trim(); return s === "—" ? "" : s; };
+  const prefill = { logId: String(e.id), tag: clean(e.from), model: clean(e.model), serial: clean(e.tag), bucket: clean(e.to) };
+  const locs = state.locations[prefill.bucket] || [];
+  if (prefill.model && state.buckets.includes(prefill.bucket) && locs.length === 1){
+    const added = commitNewDevice({ ...prefill, status: "instock", location: locs[0], kit: "" });
+    if (added) dismissReconEntry(prefill.logId);
+    return;
+  }
+  openAddDeviceModal(prefill);
+}
 setupModelAutocomplete(document.getElementById("d-model"), document.getElementById("d-model-suggest"), existingHardwareModels);
 
 // Add project modal
