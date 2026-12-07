@@ -954,6 +954,7 @@
 <div class="modal-backdrop" id="deviceModalBackdrop">
   <div class="modal">
     <h3>Add device</h3>
+    <div id="d-readd-note" style="display:none;font-size:12.5px;color:var(--sub);margin:-8px 0 12px;"></div>
     <label>Model</label>
     <div class="suggest-wrap">
       <input id="d-model" placeholder="e.g. Surface Laptop 6" autocomplete="off">
@@ -1291,7 +1292,7 @@ const ICON_HW = `<svg viewBox="0 0 24 24" width="14" height="14" fill="none" str
 // closing exactly the gap that let an old, unpatched tab keep silently
 // wiping Excel even after lastKnownGoodCounts/looksLikeBrokenEmptyRead were
 // added to fix that failure mode for any *newly loaded* tab.
-const APP_VERSION = "2026-11-13-1";
+const APP_VERSION = "2026-12-07-1";
 let versionStale = false;
 
 const EXCEL_LOAD_URL = "https://default9b415834803a4da0afdcfe6b1d52d6.49.environment.api.powerplatform.com:443/powerautomate/automations/direct/workflows/d685d4ce87b14c37897baef1d30041eb/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=tqZieZYCMgpC5imEh0w2ObioFk9tXOiTHPB-3nYmGk0";
@@ -1676,7 +1677,7 @@ function save(){
   localStorage.setItem(STORE_KEY, JSON.stringify(state));
   pushToExcel();
 }
-function logActivity(entry){
+function logActivity(entry, opts){
   // A stable id (embeds the creation timestamp) so the same entry can be
   // recognized after a round trip through Excel — that's what lets entries
   // from every user merge together without duplicating or reordering.
@@ -1685,7 +1686,34 @@ function logActivity(entry){
   // anyone using the app before the login gate has any Credentials rows.
   if (!entry.by) entry.by = (authInfo && (authInfo.name || authInfo.login)) || "Unknown";
   state.log.unshift(entry);
-  pushLogEntryToExcel(entry);
+  if (!(opts && opts.holdUntilSaved)) pushLogEntryToExcel(entry);
+}
+
+// Add entries waiting for their device to reach the Devices table. The shared
+// ActivityLog used to get the add the instant it happened, through its own
+// flow, before the inventory save had even started — so every save that was
+// refused, timed out or failed still left a logged add with no device behind
+// it. Now the add goes to the shared log only once a save that carried the
+// device comes back successful. Persisted so a reload doesn't lose the queue;
+// the entry is in this browser's own log from the start either way.
+const PENDING_ADD_LOG_KEY = "hw-tracker-pending-add-log-v1";
+let pendingAddLogs = (() => {
+  try { return JSON.parse(localStorage.getItem(PENDING_ADD_LOG_KEY) || "[]"); }
+  catch (err){ return []; }
+})();
+function persistPendingAddLogs(){
+  try { localStorage.setItem(PENDING_ADD_LOG_KEY, JSON.stringify(pendingAddLogs)); } catch (err){}
+}
+function releasePendingAddLogs(savedDeviceIds){
+  if (pendingAddLogs.length === 0) return;
+  const live = new Set(state.devices.map(d => String(d.id)));
+  pendingAddLogs = pendingAddLogs.filter(p => {
+    if (savedDeviceIds.has(String(p.deviceId))){ pushLogEntryToExcel(p.entry); return false; }
+    // Deleted here before any save carried it: it never reached the shared
+    // data, so there's no add to share.
+    return live.has(String(p.deviceId));
+  });
+  persistPendingAddLogs();
 }
 
 // Fire-and-forget: appends this one entry to the shared ActivityLog table in
@@ -1720,7 +1748,10 @@ async function pushLogEntryToExcel(entry){
 // expandable "added N devices" line instead of spamming N separate lines.
 function logAddedDevice(id, assetTag, model, serial, bucket){
   markEdited(id);
-  logActivity({ ts: new Date().toLocaleString(), type: "add", tag: serial, deviceId: id, from: assetTag, to: bucket, model });
+  const entry = { ts: new Date().toLocaleString(), type: "add", tag: serial, deviceId: id, from: assetTag, to: bucket, model };
+  logActivity(entry, { holdUntilSaved: true });
+  pendingAddLogs.push({ deviceId: String(id), entry });
+  persistPendingAddLogs();
 }
 
 // Extracts the millisecond timestamp embedded at the start of a log id, for
@@ -1807,7 +1838,9 @@ function renderUnsavedBanner(){
       ? "This tab is running an outdated version, so saving is paused. Reload to send them."
       : conflictBlocked
         ? "Someone else changed the shared data, so saving is paused. Reload to send them."
-        : "Still syncing. If this doesn't clear in a moment, reload.";
+        : saveHoldReason
+          ? saveHoldReason
+          : "Still syncing. If this doesn't clear in a moment, reload.";
     const named = pending.map(id => {
       const d = state.devices.find(x => String(x.id) === String(id));
       if (d) return `${d.tag || "—"} · ${d.model || ""} ${d.serial && d.serial !== "—" ? "(S/N " + d.serial + ")" : ""}`.trim();
@@ -1834,6 +1867,7 @@ function renderUnsavedBanner(){
         <div class="ub-detail">The activity log recorded ${missing.length === 1 ? "this" : "these"}, but ${missing.length === 1 ? "it isn't" : "they aren't"} in the inventory. Re-add, or dismiss if deleted on purpose.</div>
         <div class="ub-list">${missing.map(e => `
           <div>• ${escapeHtmlCio(String(e.from || "—"))} · ${escapeHtmlCio(String(e.model || ""))} (S/N ${escapeHtmlCio(String(e.tag || "—"))}) · ${escapeHtmlCio(String(e.ts || ""))}
+            <button class="ub-readd primary" data-log-id="${escapeHtmlCio(String(e.id))}">Re-add</button>
             <button class="ub-dismiss" data-log-id="${escapeHtmlCio(String(e.id))}">Dismiss</button></div>`).join("")}</div>
       </div>`;
   }
@@ -1841,6 +1875,9 @@ function renderUnsavedBanner(){
   el.classList.add("show");
   const reloadBtn = document.getElementById("ub-reload");
   if (reloadBtn) reloadBtn.onclick = () => location.reload();
+  el.querySelectorAll(".ub-readd").forEach(b => {
+    b.onclick = () => reAddFromLog(b.getAttribute("data-log-id"));
+  });
   el.querySelectorAll(".ub-dismiss").forEach(b => {
     b.onclick = () => dismissReconEntry(b.getAttribute("data-log-id"));
   });
@@ -2239,16 +2276,21 @@ async function loadFromExcel(){
       projects: state.buckets.length - 1 + state.archived.length, // -1 excludes MASTER
       props: state.props.length
     };
+    // This read is the fresh baseline a held save was waiting for — unless a
+    // timed-out save hasn't had its grace period yet, in which case this read
+    // may predate it finishing.
+    if (saveHoldReason && Date.now() >= saveHeldUntil) saveHoldReason = "";
     render();
     renderUnsavedBanner();
-    setSyncStatus("Synced with Excel");
+    setSyncStatus(saveHoldReason ? "Synced with Excel — still waiting to confirm the last save" : "Synced with Excel");
     // Anything still unsaved from a previous session (a save that was refused
     // because the tab was stale, then reloaded) has no edit of its own left to
     // carry it to Excel — without this it would sit on this computer forever,
     // which is the other half of how the two tablets went missing. Flushed
     // here, after the merge, so the conflict check has a current baseline.
-    if (unsavedIds.size > 0 && !saveInFlight && !conflictBlocked && !versionStale){
-      console.log("Flushing " + unsavedIds.size + " unsaved change(s) left over from a previous session");
+    if ((unsavedIds.size > 0 || saveWantedDuringHold) && !saveHoldReason && !saveInFlight && !conflictBlocked && !versionStale){
+      console.log("Flushing " + unsavedIds.size + " unsaved change(s) left over from a previous session or a paused save");
+      saveWantedDuringHold = false;
       pushToExcel();
     }
   } catch (err){
@@ -2308,6 +2350,30 @@ let prevLoadSnapshot = null;
 let retryTimer = null;
 const RETRY_DELAY_MS = 20000;
 
+// Why saves are paused until the next successful load re-reads Excel ("" when
+// they aren't). A save is a full-table replace, so it may only go out on top
+// of a state this tab has actually read. Three cases used to send one anyway:
+// no trusted read of Excel yet (the first load still running or failed), a
+// pre-save check that couldn't read Excel ("saving anyway"), and a save Excel
+// didn't answer in time (504/408) — which may still be writing, so resending
+// raced it. Each could replace the table with a copy missing rows someone
+// just added. Unsaved rows stay protected by unsavedIds meanwhile, and the
+// load's flush sends them through the normal guarded path — never a blind
+// resend.
+let saveHoldReason = "";
+let saveHeldUntil = 0;
+let saveWantedDuringHold = false;
+// How long a timed-out save gets to finish on the Excel side before a
+// read-back is trusted to show its outcome.
+const SAVE_TIMEOUT_HOLD_MS = 60000;
+function holdSavesForReadBack(reason, minWaitMs){
+  saveHoldReason = reason;
+  saveHeldUntil = Date.now() + (minWaitMs || 0);
+  saveWantedDuringHold = true;
+  if (minWaitMs) setTimeout(autoRefreshIfSafe, minWaitMs + 500);
+  renderUnsavedBanner();
+}
+
 function pushToExcel(){
   clearTimeout(pushTimer);
   pushTimer = setTimeout(() => {
@@ -2318,6 +2384,7 @@ function pushToExcel(){
 
 function runPush(){
   if (conflictBlocked) return;
+  if (saveHoldReason){ saveWantedDuringHold = true; return; }
   if (saveInFlight){ saveQueued = true; return; }
   doPushToExcel();
 }
@@ -2332,6 +2399,14 @@ async function doPushToExcel(){
     setSyncStatus("This tab is running an outdated version — reload to resume saving");
     showStaleVersionModal();
     renderUnsavedBanner();
+    return;
+  }
+  // No trusted read of Excel yet means nothing to check a conflict against —
+  // the check below would pass whatever it read, and this tab's cached copy
+  // (possibly days old) would replace the shared table.
+  if (lastLoadSnapshot === null){
+    setSyncStatus("Waiting for Excel to load before saving (change is safe locally)");
+    holdSavesForReadBack("Excel hasn't loaded in this tab yet, so saving waits for it.", 0);
     return;
   }
   saveInFlight = true;
@@ -2353,26 +2428,29 @@ async function doPushToExcel(){
     // table, so it isn't free. Every other save verifies against Excel first.
     if ((Date.now() - lastSaveCompletedAt) > SAVE_SETTLE_MS){
       setSyncStatus("Checking for changes before saving…");
+      let freshData;
       try {
         const checkRes = await fetch(EXCEL_LOAD_URL);
-        if (checkRes.ok){
-          const freshData = await checkRes.json();
-          const freshFingerprint = computeFleetFingerprint(freshData);
-          // Excel can lag behind our own last write, in which case a fresh
-          // read still shows the PRE-save state. That's not a conflict, so
-          // two fingerprints count as "ours": the state we just wrote, and
-          // the one we wrote on top of. Anything else is someone else.
-          const looksLikeOurOwnLag = prevLoadSnapshot !== null && freshFingerprint === prevLoadSnapshot;
-          if (lastLoadSnapshot !== null && freshFingerprint !== lastLoadSnapshot && !looksLikeOurOwnLag){
-            setSyncStatus("Couldn't save — someone else made changes");
-            conflictBlocked = true;
-            showSyncConflictModal();
-            renderUnsavedBanner();
-            return;
-          }
-        }
+        if (!checkRes.ok) throw new Error("HTTP " + checkRes.status);
+        freshData = await checkRes.json();
       } catch (err){
-        console.error("Conflict check failed, saving anyway:", err);
+        console.error("Conflict check couldn't read Excel — not saving blind:", err);
+        setSyncStatus("Couldn't check Excel for changes — saving paused until the next refresh (change is safe locally)");
+        holdSavesForReadBack("Excel couldn't be read to check for other people's changes, so saving waits for the next refresh.", 0);
+        return;
+      }
+      const freshFingerprint = computeFleetFingerprint(freshData);
+      // Excel can lag behind our own last write, in which case a fresh
+      // read still shows the PRE-save state. That's not a conflict, so
+      // two fingerprints count as "ours": the state we just wrote, and
+      // the one we wrote on top of. Anything else is someone else.
+      const looksLikeOurOwnLag = prevLoadSnapshot !== null && freshFingerprint === prevLoadSnapshot;
+      if (freshFingerprint !== lastLoadSnapshot && !looksLikeOurOwnLag){
+        setSyncStatus("Couldn't save — someone else made changes");
+        conflictBlocked = true;
+        showSyncConflictModal();
+        renderUnsavedBanner();
+        return;
       }
     }
 
@@ -2439,7 +2517,7 @@ async function doPushToExcel(){
           locations: locationsPayload
         })
       });
-      if (!res.ok) throw new Error("HTTP " + res.status);
+      if (!res.ok){ const httpErr = new Error("HTTP " + res.status); httpErr.status = res.status; throw httpErr; }
       setSyncStatus("Saved to Excel");
       // Trust what we just sent as the new baseline instead of immediately
       // reading it back. Excel/Power Automate can take a few seconds to make
@@ -2474,9 +2552,22 @@ async function doPushToExcel(){
       outgoingAccessories.forEach(a => unsavedIds.delete(a.id));
       outgoingProps.forEach(p => unsavedIds.delete(p.id));
       persistUnsavedIds();
+      releasePendingAddLogs(new Set(outgoingDevices.map(d => d.id)));
       renderUnsavedBanner();
     } catch (err){
       console.error("Excel save failed:", err);
+      // A 504/408 means Power Automate stopped waiting, not that the Office
+      // Script stopped — it may still be replacing the table. Resending now
+      // would run a second full replace alongside it, and whichever finishes
+      // last wins, possibly with the older payload. So no retry here: wait,
+      // then let a read-back show what actually landed.
+      if (err.status === 504 || err.status === 408){
+        clearTimeout(retryTimer);
+        retryTimer = null;
+        setSyncStatus("Excel didn't confirm the save in time — checking it after the next refresh (change is safe locally either way)");
+        holdSavesForReadBack("Excel didn't confirm the last save in time and may still be writing it, so saving waits for a refresh to read it back.", SAVE_TIMEOUT_HOLD_MS);
+        return;
+      }
       setSyncStatus("Couldn't save to Excel — will retry shortly (change is safe locally either way)");
     renderUnsavedBanner();
       // Don't just give up and wait for an unrelated future edit to carry
@@ -3861,25 +3952,74 @@ function updateDeviceLocationOptions(){
   // devices always start with somewhere real to be.
   document.getElementById("d-location").innerHTML = locOptions(locs, locs[0] || "");
 }
-function openAddDeviceModal(){
-  document.getElementById("d-bucket").innerHTML = destOptions(MASTER);
+// Log id of the banner entry the form is currently re-adding, if any.
+let deviceModalReAddLogId = null;
+const DEVICE_FORM_TEXT_IDS = ["d-tag","d-model","d-serial","d-kit"];
+function openAddDeviceModal(prefill){
+  const p = prefill || {};
+  deviceModalReAddLogId = p.logId || null;
+  document.getElementById("d-bucket").innerHTML = destOptions(state.buckets.includes(p.bucket) ? p.bucket : MASTER);
   // Reset to the common case every time this opens, rather than carrying
   // over whatever status was left selected from a previous add.
   document.getElementById("d-status").value = "instock";
+  if (prefill){
+    document.getElementById("d-tag").value = p.tag || "";
+    document.getElementById("d-model").value = p.model || "";
+    document.getElementById("d-serial").value = p.serial || "";
+    document.getElementById("d-kit").value = "";
+  }
   updateDeviceLocationOptions();
+  const note = document.getElementById("d-readd-note");
+  if (deviceModalReAddLogId){
+    const lostProject = p.bucket && !state.buckets.includes(p.bucket);
+    note.innerHTML = `Re-adding from the activity log. The log doesn't record status or location — check them before adding.` +
+      (lostProject ? ` It was added to <b>${escapeHtmlCio(p.bucket)}</b>, which is no longer an active project.` : "");
+    note.style.display = "";
+    // Location is one of the gaps the admin is here to fill, so show the
+    // picker even when the project has a single location.
+    document.getElementById("d-location-label").style.display = "";
+    document.getElementById("d-location").style.display = "";
+  } else {
+    note.style.display = "none";
+  }
   deviceModal.classList.add("open");
 }
-document.getElementById("d-bucket").addEventListener("change", updateDeviceLocationOptions);
-document.getElementById("d-cancel").onclick = () => deviceModal.classList.remove("open");
+function closeDeviceModal(){
+  deviceModal.classList.remove("open");
+  // Don't let a cancelled re-add leave its values behind for the next plain add.
+  if (deviceModalReAddLogId) DEVICE_FORM_TEXT_IDS.forEach(id => document.getElementById(id).value = "");
+  deviceModalReAddLogId = null;
+}
+document.getElementById("d-bucket").addEventListener("change", () => {
+  updateDeviceLocationOptions();
+  if (deviceModalReAddLogId){
+    // updateDeviceLocationOptions hides a single-location picker; keep it visible here.
+    document.getElementById("d-location-label").style.display = "";
+    document.getElementById("d-location").style.display = "";
+  }
+});
+document.getElementById("d-cancel").onclick = closeDeviceModal;
 document.getElementById("d-save").onclick = () => {
-  const tag = document.getElementById("d-tag").value.trim();
-  const model = document.getElementById("d-model").value.trim();
-  const serial = document.getElementById("d-serial").value.trim();
-  const status = document.getElementById("d-status").value;
-  const bucket = document.getElementById("d-bucket").value;
-  const location = document.getElementById("d-location").value;
-  const kit = document.getElementById("d-kit").value.trim();
-  if (!model){ alert("Model is required."); return; }
+  const added = commitNewDevice({
+    tag: document.getElementById("d-tag").value.trim(),
+    model: document.getElementById("d-model").value.trim(),
+    serial: document.getElementById("d-serial").value.trim(),
+    status: document.getElementById("d-status").value,
+    bucket: document.getElementById("d-bucket").value,
+    location: document.getElementById("d-location").value,
+    kit: document.getElementById("d-kit").value.trim()
+  });
+  if (!added) return;
+  if (deviceModalReAddLogId) dismissReconEntry(deviceModalReAddLogId);
+  deviceModalReAddLogId = null;
+  deviceModal.classList.remove("open");
+  DEVICE_FORM_TEXT_IDS.forEach(id => document.getElementById(id).value = "");
+};
+// The one place a device gets created by hand — the Add device form and the
+// banner's Re-add both go through here, so they share validation and the
+// same log + save path.
+function commitNewDevice({ tag, model, serial, status, bucket, location, kit }){
+  if (!model){ alert("Model is required."); return false; }
   // Serial number is the one thing that should be unique per physical
   // device — block adding a duplicate rather than letting it slip in.
   // Blank/placeholder ("—") serials are exempt since plenty of devices
@@ -3888,16 +4028,38 @@ document.getElementById("d-save").onclick = () => {
     const dup = state.devices.find(d => d.serial && d.serial.trim().toLowerCase() === serial.toLowerCase());
     if (dup){
       alert(`Serial "${serial}" already belongs to ${dup.model}${dup.tag && dup.tag !== "—" ? " (" + dup.tag + ")" : ""} in ${dup.bucket}${dup.location ? " · " + dup.location : ""}. Serial numbers must be unique — double-check before adding another.`);
-      return;
+      return false;
     }
   }
-  const newId = Date.now().toString();
-  state.devices.push({ id: newId, tag: tag || "—", model, serial: serial || "—", status, bucket, location, kit, notes: [] });
+  // Two quick Re-adds can land in the same millisecond; ids must stay unique.
+  let newId = Date.now().toString();
+  while (state.devices.some(d => String(d.id) === newId)) newId = String(Number(newId) + 1);
+  state.devices.push({ id: newId, tag: tag || "—", model, serial: serial || "—", status: status || "instock", bucket, location, kit: kit || "", notes: [] });
   logAddedDevice(newId, tag || "—", model, serial || "—", bucket);
   save(); render();
-  deviceModal.classList.remove("open");
-  ["d-tag","d-model","d-serial","d-kit"].forEach(id => document.getElementById(id).value = "");
-};
+  renderUnsavedBanner();
+  return true;
+}
+
+// Re-add from the "logged additions are missing" banner. The log records
+// asset tag, model, serial and project — never status, location or kit. When
+// the project is still active and has exactly one location (the case where
+// the Add form itself hides the picker and fills it in), nothing is left to
+// guess and the device is added straight away with the form's default
+// status. Otherwise the Add form opens pre-filled for the admin to finish.
+function reAddFromLog(logId){
+  const e = (state.log || []).find(x => String(x.id) === String(logId));
+  if (!e) return;
+  const clean = v => { const s = String(v || "").trim(); return s === "—" ? "" : s; };
+  const prefill = { logId: String(e.id), tag: clean(e.from), model: clean(e.model), serial: clean(e.tag), bucket: clean(e.to) };
+  const locs = state.locations[prefill.bucket] || [];
+  if (prefill.model && state.buckets.includes(prefill.bucket) && locs.length === 1){
+    const added = commitNewDevice({ ...prefill, status: "instock", location: locs[0], kit: "" });
+    if (added) dismissReconEntry(prefill.logId);
+    return;
+  }
+  openAddDeviceModal(prefill);
+}
 setupModelAutocomplete(document.getElementById("d-model"), document.getElementById("d-model-suggest"), existingHardwareModels);
 
 // Add project modal
