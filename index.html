@@ -1838,7 +1838,9 @@ function renderUnsavedBanner(){
       ? "This tab is running an outdated version, so saving is paused. Reload to send them."
       : conflictBlocked
         ? "Someone else changed the shared data, so saving is paused. Reload to send them."
-        : "Still syncing. If this doesn't clear in a moment, reload.";
+        : saveHoldReason
+          ? saveHoldReason
+          : "Still syncing. If this doesn't clear in a moment, reload.";
     const named = pending.map(id => {
       const d = state.devices.find(x => String(x.id) === String(id));
       if (d) return `${d.tag || "—"} · ${d.model || ""} ${d.serial && d.serial !== "—" ? "(S/N " + d.serial + ")" : ""}`.trim();
@@ -2274,16 +2276,21 @@ async function loadFromExcel(){
       projects: state.buckets.length - 1 + state.archived.length, // -1 excludes MASTER
       props: state.props.length
     };
+    // This read is the fresh baseline a held save was waiting for — unless a
+    // timed-out save hasn't had its grace period yet, in which case this read
+    // may predate it finishing.
+    if (saveHoldReason && Date.now() >= saveHeldUntil) saveHoldReason = "";
     render();
     renderUnsavedBanner();
-    setSyncStatus("Synced with Excel");
+    setSyncStatus(saveHoldReason ? "Synced with Excel — still waiting to confirm the last save" : "Synced with Excel");
     // Anything still unsaved from a previous session (a save that was refused
     // because the tab was stale, then reloaded) has no edit of its own left to
     // carry it to Excel — without this it would sit on this computer forever,
     // which is the other half of how the two tablets went missing. Flushed
     // here, after the merge, so the conflict check has a current baseline.
-    if (unsavedIds.size > 0 && !saveInFlight && !conflictBlocked && !versionStale){
-      console.log("Flushing " + unsavedIds.size + " unsaved change(s) left over from a previous session");
+    if ((unsavedIds.size > 0 || saveWantedDuringHold) && !saveHoldReason && !saveInFlight && !conflictBlocked && !versionStale){
+      console.log("Flushing " + unsavedIds.size + " unsaved change(s) left over from a previous session or a paused save");
+      saveWantedDuringHold = false;
       pushToExcel();
     }
   } catch (err){
@@ -2343,6 +2350,30 @@ let prevLoadSnapshot = null;
 let retryTimer = null;
 const RETRY_DELAY_MS = 20000;
 
+// Why saves are paused until the next successful load re-reads Excel ("" when
+// they aren't). A save is a full-table replace, so it may only go out on top
+// of a state this tab has actually read. Three cases used to send one anyway:
+// no trusted read of Excel yet (the first load still running or failed), a
+// pre-save check that couldn't read Excel ("saving anyway"), and a save Excel
+// didn't answer in time (504/408) — which may still be writing, so resending
+// raced it. Each could replace the table with a copy missing rows someone
+// just added. Unsaved rows stay protected by unsavedIds meanwhile, and the
+// load's flush sends them through the normal guarded path — never a blind
+// resend.
+let saveHoldReason = "";
+let saveHeldUntil = 0;
+let saveWantedDuringHold = false;
+// How long a timed-out save gets to finish on the Excel side before a
+// read-back is trusted to show its outcome.
+const SAVE_TIMEOUT_HOLD_MS = 60000;
+function holdSavesForReadBack(reason, minWaitMs){
+  saveHoldReason = reason;
+  saveHeldUntil = Date.now() + (minWaitMs || 0);
+  saveWantedDuringHold = true;
+  if (minWaitMs) setTimeout(autoRefreshIfSafe, minWaitMs + 500);
+  renderUnsavedBanner();
+}
+
 function pushToExcel(){
   clearTimeout(pushTimer);
   pushTimer = setTimeout(() => {
@@ -2353,6 +2384,7 @@ function pushToExcel(){
 
 function runPush(){
   if (conflictBlocked) return;
+  if (saveHoldReason){ saveWantedDuringHold = true; return; }
   if (saveInFlight){ saveQueued = true; return; }
   doPushToExcel();
 }
@@ -2367,6 +2399,14 @@ async function doPushToExcel(){
     setSyncStatus("This tab is running an outdated version — reload to resume saving");
     showStaleVersionModal();
     renderUnsavedBanner();
+    return;
+  }
+  // No trusted read of Excel yet means nothing to check a conflict against —
+  // the check below would pass whatever it read, and this tab's cached copy
+  // (possibly days old) would replace the shared table.
+  if (lastLoadSnapshot === null){
+    setSyncStatus("Waiting for Excel to load before saving (change is safe locally)");
+    holdSavesForReadBack("Excel hasn't loaded in this tab yet, so saving waits for it.", 0);
     return;
   }
   saveInFlight = true;
@@ -2388,26 +2428,29 @@ async function doPushToExcel(){
     // table, so it isn't free. Every other save verifies against Excel first.
     if ((Date.now() - lastSaveCompletedAt) > SAVE_SETTLE_MS){
       setSyncStatus("Checking for changes before saving…");
+      let freshData;
       try {
         const checkRes = await fetch(EXCEL_LOAD_URL);
-        if (checkRes.ok){
-          const freshData = await checkRes.json();
-          const freshFingerprint = computeFleetFingerprint(freshData);
-          // Excel can lag behind our own last write, in which case a fresh
-          // read still shows the PRE-save state. That's not a conflict, so
-          // two fingerprints count as "ours": the state we just wrote, and
-          // the one we wrote on top of. Anything else is someone else.
-          const looksLikeOurOwnLag = prevLoadSnapshot !== null && freshFingerprint === prevLoadSnapshot;
-          if (lastLoadSnapshot !== null && freshFingerprint !== lastLoadSnapshot && !looksLikeOurOwnLag){
-            setSyncStatus("Couldn't save — someone else made changes");
-            conflictBlocked = true;
-            showSyncConflictModal();
-            renderUnsavedBanner();
-            return;
-          }
-        }
+        if (!checkRes.ok) throw new Error("HTTP " + checkRes.status);
+        freshData = await checkRes.json();
       } catch (err){
-        console.error("Conflict check failed, saving anyway:", err);
+        console.error("Conflict check couldn't read Excel — not saving blind:", err);
+        setSyncStatus("Couldn't check Excel for changes — saving paused until the next refresh (change is safe locally)");
+        holdSavesForReadBack("Excel couldn't be read to check for other people's changes, so saving waits for the next refresh.", 0);
+        return;
+      }
+      const freshFingerprint = computeFleetFingerprint(freshData);
+      // Excel can lag behind our own last write, in which case a fresh
+      // read still shows the PRE-save state. That's not a conflict, so
+      // two fingerprints count as "ours": the state we just wrote, and
+      // the one we wrote on top of. Anything else is someone else.
+      const looksLikeOurOwnLag = prevLoadSnapshot !== null && freshFingerprint === prevLoadSnapshot;
+      if (freshFingerprint !== lastLoadSnapshot && !looksLikeOurOwnLag){
+        setSyncStatus("Couldn't save — someone else made changes");
+        conflictBlocked = true;
+        showSyncConflictModal();
+        renderUnsavedBanner();
+        return;
       }
     }
 
@@ -2474,7 +2517,7 @@ async function doPushToExcel(){
           locations: locationsPayload
         })
       });
-      if (!res.ok) throw new Error("HTTP " + res.status);
+      if (!res.ok){ const httpErr = new Error("HTTP " + res.status); httpErr.status = res.status; throw httpErr; }
       setSyncStatus("Saved to Excel");
       // Trust what we just sent as the new baseline instead of immediately
       // reading it back. Excel/Power Automate can take a few seconds to make
@@ -2513,6 +2556,18 @@ async function doPushToExcel(){
       renderUnsavedBanner();
     } catch (err){
       console.error("Excel save failed:", err);
+      // A 504/408 means Power Automate stopped waiting, not that the Office
+      // Script stopped — it may still be replacing the table. Resending now
+      // would run a second full replace alongside it, and whichever finishes
+      // last wins, possibly with the older payload. So no retry here: wait,
+      // then let a read-back show what actually landed.
+      if (err.status === 504 || err.status === 408){
+        clearTimeout(retryTimer);
+        retryTimer = null;
+        setSyncStatus("Excel didn't confirm the save in time — checking it after the next refresh (change is safe locally either way)");
+        holdSavesForReadBack("Excel didn't confirm the last save in time and may still be writing it, so saving waits for a refresh to read it back.", SAVE_TIMEOUT_HOLD_MS);
+        return;
+      }
       setSyncStatus("Couldn't save to Excel — will retry shortly (change is safe locally either way)");
     renderUnsavedBanner();
       // Don't just give up and wait for an unrelated future edit to carry
