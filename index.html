@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hardware Tracker — Demo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -276,13 +277,11 @@
   .cio-search-result .found-in b{color:var(--ink);}
   .cio-search-result .not-found{color:var(--sub);padding:10px 12px;}
 
-  /* Share-link box — a one-click way for leadership to hand moderators the
-     URL of the separate check-in/out site, without needing to dig it up
-     from anywhere else. */
-  .cio-share-wrap{margin-bottom:16px;background:var(--hover-bg);border-radius:8px;padding:10px 12px;}
-  .cio-share-row{display:flex;gap:8px;margin-top:6px;}
-  .cio-share-row input{flex:1;padding:8px 10px;border:1px solid var(--border);border-radius:8px;background:var(--panel);color:var(--ink);font-size:12.5px;font-family:inherit;}
-  .cio-share-row input:focus{outline:none;border-color:var(--c-violet);}
+  /* Direct link to the separate Check-In/Out tracker for moderators. */
+  .cio-share-wrap{margin-bottom:16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+  .cio-open-link{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border:1px solid var(--border);border-radius:8px;background:var(--panel);color:var(--c-violet);font-size:13px;font-weight:600;text-decoration:none;transition:border-color .12s,background-color .12s;}
+  .cio-open-link:hover{border-color:var(--c-violet);background:var(--c-violet-soft);}
+  .cio-open-link:focus-visible{outline:2px solid var(--c-violet);outline-offset:2px;}
   .cio-copy-btn{border:1px solid var(--border);background:var(--panel);color:var(--ink);border-radius:8px;padding:8px 14px;font-size:12.5px;font-weight:600;cursor:pointer;font-family:inherit;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;}
   .cio-copy-btn:hover{border-color:var(--c-violet);color:var(--c-violet);}
   .cio-copy-btn.copied{border-color:var(--st-inuse);color:var(--st-inuse);}
@@ -667,6 +666,186 @@
     .layout{flex-direction:column;}
     .col-labels{display:none;}
   }
+
+  /* ---- FedEx Tracker tab (namespaced with .fdx- to prevent collisions) ---- */
+  #page-section-fedex [hidden],
+  .fdx-lightbox-backdrop[hidden],
+  .fdx-modal-backdrop[hidden]{display:none !important;}
+  .fdx-wrap{max-width:1120px;margin:0 auto;}
+  .fdx-top-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px;}
+  .fdx-tab-bar{display:inline-flex;gap:4px;background:var(--hover-bg);border:1px solid var(--border);border-radius:999px;padding:3px;flex-wrap:wrap;}
+  .fdx-tab-btn{border:none;background:none;color:var(--sub);font-weight:600;font-size:13px;padding:7px 14px;border-radius:999px;font-family:inherit;cursor:pointer;transition:background .12s,color .12s;}
+  .fdx-tab-btn:hover{color:var(--ink);filter:none;}
+  .fdx-tab-btn.active{background:var(--c-violet-soft);color:var(--c-violet);}
+  .fdx-tab-btn:focus-visible{outline:2px solid var(--c-violet);outline-offset:2px;}
+  .fdx-ext-link{display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 8px;border:1px solid var(--border);border-radius:9px;background:var(--panel);color:var(--ink);text-decoration:none;font-size:13px;font-weight:600;transition:border-color .12s,background-color .12s;}
+  .fdx-ext-link:hover{border-color:var(--c-violet);background:var(--hover-bg);}
+  .fdx-ext-icon{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:6px;background:var(--note-bg);font-size:14px;}
+
+  .fdx-card{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:18px 20px;margin-bottom:16px;}
+  .fdx-card h2{margin:0 0 4px;font-size:15px;font-weight:700;color:var(--ink);}
+  .fdx-card-sub{margin:0 0 14px;color:var(--sub);font-size:13px;line-height:1.45;}
+  .fdx-card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:6px;}
+  .fdx-card-head > div{flex:1 1 320px;min-width:0;}
+  .fdx-section-title{font-size:11.5px;font-weight:700;color:var(--sub);text-transform:uppercase;letter-spacing:.4px;margin:0 0 10px;}
+  .fdx-kicker{color:var(--c-violet);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;}
+
+  .fdx-btn{border-radius:7px;border:1px solid var(--border);background:var(--panel);color:var(--ink);padding:8px 14px;font-size:13px;font-weight:500;cursor:pointer;font-family:inherit;}
+  .fdx-btn:hover{background:var(--hover-bg);filter:none;}
+  .fdx-btn-primary{background:var(--c-violet);border-color:var(--c-violet);color:#ffffff;font-weight:600;}
+  .fdx-btn-primary:hover{background:var(--c-violet);opacity:.92;}
+  .fdx-btn-primary:disabled{opacity:.5;cursor:not-allowed;}
+  .fdx-btn-danger{background:var(--st-broken);border-color:var(--st-broken);color:#ffffff;font-weight:600;}
+  .fdx-btn-danger:hover{background:var(--st-broken);opacity:.92;}
+  .fdx-icon-btn{border-radius:7px;border:1px solid var(--border);background:var(--panel);color:var(--ink);padding:5px 8px;font-size:13px;cursor:pointer;font-family:inherit;}
+  .fdx-icon-btn:hover{background:var(--hover-bg);filter:none;}
+
+  .fdx-dropzone{border:2px dashed var(--border);border-radius:10px;background:var(--note-bg);padding:36px 20px;text-align:center;color:var(--sub);font-size:14px;cursor:pointer;transition:border-color .15s,background .15s;}
+  .fdx-dropzone.dragover{border-color:var(--c-violet);background:var(--c-violet-soft);color:var(--ink);}
+  .fdx-dropzone strong{color:var(--c-violet);}
+  .fdx-dropzone input[type="file"]{display:none;}
+
+  .fdx-confirm-layout{display:flex;gap:22px;align-items:flex-start;}
+  .fdx-confirm-preview{flex:0 0 250px;position:sticky;top:16px;}
+  .fdx-confirm-preview img{width:100%;display:block;border:1px solid var(--border);border-radius:8px;background:var(--hover-bg);}
+  .fdx-confirm-fields{flex:1;min-width:0;}
+  @media (max-width: 760px){
+    .fdx-confirm-layout{flex-direction:column;}
+    .fdx-confirm-preview{position:static;flex-basis:auto;width:100%;max-width:260px;}
+  }
+
+  .fdx-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px;}
+  @media (max-width: 560px){
+    .fdx-form-grid{grid-template-columns:1fr;}
+  }
+  .fdx-field{display:flex;flex-direction:column;gap:5px;min-width:0;}
+  .fdx-field.full{grid-column:1 / -1;}
+  .fdx-field label{font-size:11.5px;font-weight:700;color:var(--sub);text-transform:uppercase;letter-spacing:.4px;}
+  .fdx-field input,.fdx-field select,.fdx-field textarea{width:100%;min-width:0;border:1px solid var(--border);border-radius:7px;background:var(--panel);color:var(--ink);padding:8px 10px;font-size:13.5px;font-family:inherit;}
+  .fdx-field input:focus,.fdx-field select:focus,.fdx-field textarea:focus{outline:none;border-color:var(--c-violet);}
+  .fdx-field textarea{resize:vertical;min-height:56px;}
+  .fdx-field input[readonly]{background:var(--hover-bg);color:var(--sub);}
+  .fdx-hint{font-size:11.5px;color:var(--sub);font-weight:400;text-transform:none;letter-spacing:0;}
+  .fdx-req{color:var(--st-broken);font-weight:700;}
+  .fdx-field input.fdx-field-missing,.fdx-field select.fdx-field-missing{border-color:var(--st-broken);box-shadow:0 0 0 2px var(--st-broken-bg);}
+
+  .fdx-pill{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:3px 9px;font-size:11.5px;font-weight:600;white-space:nowrap;}
+  .fdx-pill-ok{background:var(--st-inuse-bg);color:var(--st-inuse);}
+  .fdx-pill-review{background:var(--cond-fair-bg);color:var(--cond-fair);}
+  .fdx-pill-intl{background:var(--c-pink-soft);color:var(--c-pink);}
+  .fdx-pill-domestic{background:var(--st-instock-bg);color:var(--st-instock);}
+  .fdx-pill-intldom{background:var(--c-violet-soft);color:var(--c-violet);}
+  .fdx-pill-muted{background:var(--hover-bg);color:var(--sub);}
+  .fdx-pill-error{background:var(--st-broken-bg);color:var(--st-broken);}
+  .fdx-linklike-pill{background:none;border:none;padding:0;font:inherit;font-size:12px;cursor:pointer;text-decoration:underline;color:var(--c-violet);}
+  .fdx-linklike-pill:hover{filter:none;opacity:.85;}
+
+  .fdx-warning-banner{background:var(--cond-fair-bg);color:var(--cond-fair);border-radius:8px;padding:10px 14px;font-size:13px;margin-bottom:14px;}
+  .fdx-warning-banner ul{margin:6px 0 0;padding-left:18px;}
+  .fdx-info-banner{background:var(--c-violet-soft);color:var(--c-violet);border-radius:8px;padding:10px 14px;font-size:13px;margin-bottom:14px;}
+
+  .fdx-table-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;}
+  .fdx-table{width:100%;border-collapse:collapse;font-size:13px;min-width:640px;}
+  .fdx-table.fdx-log-table{min-width:780px;}
+  .fdx-table.fdx-table-compact{min-width:420px;}
+  .fdx-table a{color:var(--c-violet);text-decoration:none;font-weight:600;}
+  .fdx-table a:hover{text-decoration:underline;}
+  .fdx-table th{text-align:left;color:var(--sub);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.3px;padding:8px 8px;border-bottom:1px solid var(--border);white-space:nowrap;}
+  .fdx-table td{padding:9px 8px;border-bottom:1px solid var(--border);vertical-align:middle;}
+  .fdx-table tr:last-child td{border-bottom:none;}
+  .fdx-table tbody tr:hover td{background:var(--hover-bg);}
+  .fdx-log-table td:nth-child(1){overflow-wrap:anywhere;}
+  .fdx-log-table td:nth-child(2){white-space:nowrap;}
+  .fdx-log-table td:nth-child(4){white-space:nowrap;}
+  .fdx-log-table td:last-child{width:1%;text-align:right;padding-right:2px;}
+  .fdx-log-table tr.fdx-log-row{cursor:pointer;}
+  .fdx-log-table tr.fdx-log-row:focus-visible td{background:var(--hover-bg);}
+  .fdx-log-table tr.fdx-log-row:focus-visible{outline:2px solid var(--c-violet);outline-offset:-2px;}
+  .fdx-carrier-note{font-size:11px;color:var(--sub);font-weight:500;margin-top:2px;}
+  .fdx-tracking-damaged{color:var(--st-broken);text-decoration:underline dotted;}
+  .fdx-note-mark{font-size:12px;cursor:help;}
+  .fdx-empty-row{color:var(--sub);text-align:center;padding:22px 0;font-size:13px;}
+  .fdx-pagination{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:14px;}
+  .fdx-code{background:var(--hover-bg);border:1px solid var(--border);border-radius:4px;padding:1px 5px;font-size:12px;}
+
+  .fdx-filter-bar{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;}
+  .fdx-filter-bar .fdx-field{min-width:140px;flex:1 1 140px;}
+  .fdx-exp-summary{font-size:22px;font-weight:700;color:var(--ink);}
+  .fdx-exp-summary-sub{font-size:13px;font-weight:500;color:var(--sub);}
+
+  .fdx-review-tip{position:relative;cursor:help;outline:none;}
+  .fdx-review-tip:focus-visible{box-shadow:0 0 0 2px var(--cond-fair);}
+  .fdx-review-count{display:inline-flex;align-items:center;justify-content:center;min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:var(--cond-fair);color:var(--panel);font-size:10px;font-weight:700;}
+  .fdx-review-tip::after{content:attr(data-tip);display:none;position:absolute;top:calc(100% + 6px);right:0;z-index:20;width:max-content;max-width:300px;white-space:pre-line;text-align:left;background:var(--panel);color:var(--ink);border:1px solid var(--border);border-left:3px solid var(--cond-fair);border-radius:8px;padding:10px 12px;font-size:12px;font-weight:500;line-height:1.45;box-shadow:0 6px 20px rgba(0,0,0,.15);pointer-events:none;}
+  .fdx-review-tip:hover::after,.fdx-review-tip:focus::after{display:block;}
+
+  .fdx-preview-zoom-btn{position:relative;display:block;width:100%;padding:0;border:none;background:none;cursor:zoom-in;border-radius:8px;}
+  .fdx-preview-zoom-btn:hover{filter:none;}
+  .fdx-preview-zoom-btn:focus-visible{outline:2px solid var(--c-violet);outline-offset:2px;}
+  .fdx-preview-zoom-hint{position:absolute;right:8px;bottom:8px;background:var(--panel);color:var(--ink);border:1px solid var(--border);border-radius:999px;padding:3px 10px;font-size:11.5px;font-weight:600;opacity:.9;transition:opacity .15s,border-color .15s;pointer-events:none;}
+  .fdx-preview-zoom-btn:hover .fdx-preview-zoom-hint{opacity:1;border-color:var(--c-violet);}
+  .fdx-preview-zoom-btn:hover img{border-color:var(--c-violet);}
+
+  body.fdx-lightbox-open{overflow:hidden;}
+  .fdx-lightbox-backdrop{position:fixed;inset:0;z-index:90;background:rgba(15,13,24,.82);display:flex;flex-direction:column;}
+  .fdx-lightbox-bar{display:flex;align-items:center;gap:10px;padding:12px 16px;}
+  .fdx-lightbox-title{flex:1;min-width:0;color:#f1eef8;font-weight:600;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .fdx-lightbox-stage{position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:0 16px 16px;overflow:auto;}
+  .fdx-lightbox-stage img{max-width:100%;max-height:100%;object-fit:contain;background:#ffffff;border-radius:6px;box-shadow:0 10px 40px rgba(0,0,0,.4);cursor:zoom-in;}
+  .fdx-lightbox-stage.zoomed{align-items:flex-start;justify-content:flex-start;}
+  .fdx-lightbox-stage.zoomed img{max-width:none;max-height:none;width:min(200%,3200px);margin:auto;cursor:zoom-out;}
+  .fdx-lightbox-loading{position:absolute;top:8px;left:50%;transform:translateX(-50%);background:var(--panel);color:var(--sub);border-radius:999px;padding:4px 12px;font-size:12px;}
+
+  .fdx-modal-backdrop{position:fixed;inset:0;background:rgba(20,18,30,.45);display:flex;align-items:center;justify-content:center;z-index:80;padding:16px;overflow-y:auto;}
+  .fdx-modal{background:var(--panel);border-radius:12px;padding:22px 24px;width:100%;max-width:400px;border:1px solid var(--border);margin:auto 0;}
+  .fdx-modal h2{margin:0 0 12px;font-size:16px;color:var(--ink);}
+  .fdx-modal p{color:var(--sub);font-size:13.5px;line-height:1.5;white-space:pre-line;margin:0;}
+  .fdx-modal-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:18px;}
+
+  .fdx-overview-backdrop{align-items:flex-start;}
+  .fdx-overview-modal{max-width:680px;}
+  .fdx-ov-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:16px;}
+  .fdx-ov-head h2{margin:2px 0 6px;font-size:17px;overflow-wrap:anywhere;}
+  .fdx-ov-sub{font-size:13px;font-weight:500;color:var(--sub);margin-left:6px;}
+  .fdx-ov-route{display:grid;grid-template-columns:minmax(0,1fr) 110px minmax(0,1fr);align-items:center;gap:8px;margin-bottom:18px;}
+  .fdx-ov-party{background:var(--note-bg);border:1px solid var(--border);border-radius:10px;padding:12px 14px;min-height:100%;}
+  .fdx-ov-role{font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--c-violet);margin-bottom:4px;}
+  .fdx-ov-name{font-weight:700;font-size:14px;margin-bottom:4px;overflow-wrap:anywhere;}
+  .fdx-ov-addr{font-size:13px;color:var(--ink);line-height:1.45;overflow-wrap:anywhere;}
+  .fdx-ov-phone,.fdx-ov-country{font-size:12.5px;color:var(--sub);margin-top:6px;}
+  .fdx-ov-country{font-weight:700;letter-spacing:.5px;}
+  .fdx-ov-arrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;text-align:center;}
+  .fdx-ov-line{flex:1;height:2px;background:repeating-linear-gradient(90deg,var(--c-violet) 0 6px,transparent 6px 11px);}
+  .fdx-ov-icon{font-size:22px;padding:0 4px;}
+  .fdx-ov-arrow-label{flex-basis:100%;font-size:11.5px;color:var(--sub);margin-top:4px;line-height:1.35;}
+  .fdx-ov-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 16px;margin:0 0 16px;}
+  .fdx-ov-facts dt{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--sub);}
+  .fdx-ov-facts dd{margin:2px 0 0;font-size:13px;overflow-wrap:anywhere;}
+  .fdx-ov-empty{color:var(--sub);font-style:italic;}
+  .fdx-ov-notes{border-left:3px solid var(--c-violet);background:var(--note-bg);border-radius:0 8px 8px 0;padding:10px 14px;}
+  .fdx-ov-notes p{margin:2px 0 0;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink);}
+
+  .fdx-toast-container{position:fixed;bottom:20px;right:20px;z-index:100;display:flex;flex-direction:column;gap:10px;max-width:360px;}
+  .fdx-toast{background:var(--panel);border:1px solid var(--border);border-left:4px solid var(--sub);border-radius:8px;padding:12px 14px;font-size:13px;color:var(--ink);box-shadow:0 6px 20px rgba(0,0,0,.15);cursor:pointer;animation:fdx-toast-in .18s ease-out;}
+  .fdx-toast-info{border-left-color:var(--c-violet);}
+  .fdx-toast-error{border-left-color:var(--st-broken);}
+  .fdx-toast-success{border-left-color:var(--st-inuse);}
+  @keyframes fdx-toast-in{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+
+  @media (max-width: 600px){
+    main{padding:14px 12px 8px;}
+    header{padding:14px 14px;}
+    .page-nav{width:100%;justify-content:flex-start;border-radius:16px;}
+    .page-nav-btn{padding:7px 12px;font-size:12.5px;}
+    .fdx-card{padding:14px 14px;}
+    .fdx-ov-route{grid-template-columns:1fr;}
+    .fdx-ov-arrow{flex-wrap:nowrap;flex-direction:column;}
+    .fdx-ov-line{width:2px;height:14px;flex:0 0 14px;background:repeating-linear-gradient(180deg,var(--c-violet) 0 4px,transparent 4px 8px);}
+    .fdx-ov-arrow-label{flex-basis:auto;}
+    .fdx-ov-facts{grid-template-columns:repeat(2,minmax(0,1fr));}
+    .fdx-filter-bar .fdx-field{flex:1 1 100%;min-width:0;}
+    .fdx-toast-container{left:12px;right:12px;bottom:12px;max-width:none;}
+  }
 </style>
 </head>
 <body>
@@ -695,11 +874,7 @@
   <nav class="page-nav" id="page-tabs" aria-label="Sections">
     <button class="page-nav-btn active" type="button" data-page-tab="inventory">Hardware Management</button>
     <button class="page-nav-btn" type="button" data-page-tab="checkinout">Check In/Out</button>
-    <span class="page-nav-sep" aria-hidden="true"></span>
-    <a class="page-nav-btn" id="fedexTrackerBtn"
-       href="https://lestherd-centific.github.io/fedexLabel_tracker/"
-       target="_blank" rel="noopener noreferrer"
-       title="Opens the FedEx Label Tracker in a new tab">FedEx Tracker <span class="page-nav-ext" aria-hidden="true">↗</span></a>
+    <button class="page-nav-btn" type="button" data-page-tab="fedex">FedEx Tracker</button>
   </nav>
 
   <div class="page-section" id="page-section-inventory" data-page-section="inventory">
@@ -783,11 +958,7 @@
       <div class="cio-hint">Read-only view of the separate Check-In/Out log moderators use — this site never writes to that workbook.</div>
 
       <div class="cio-share-wrap">
-        <div class="cio-section-label" style="margin-bottom:0;">Share with moderators</div>
-        <div class="cio-share-row">
-          <input type="text" id="cio-share-link" value="https://lestherd-centific.github.io/Check-in-Out-Tracker/" readonly>
-          <button id="cio-share-copy-btn" class="cio-copy-btn" type="button" title="Copy link">📋 Copy link</button>
-        </div>
+        <a class="cio-open-link" id="cio-open-tracker-link" href="https://lestherd-centific.github.io/Check-in-Out-Tracker/" target="_blank" rel="noopener">Open Check In/Out <span aria-hidden="true">↗</span></a>
       </div>
 
       <div class="cio-project-filter-wrap">
@@ -872,8 +1043,351 @@
     </div>
   </div>
 
+  <div class="page-section" id="page-section-fedex" data-page-section="fedex" style="display:none;">
+    <div class="fdx-wrap">
+      <div class="fdx-top-bar">
+        <div class="fdx-tab-bar" role="tablist" aria-label="FedEx Tracker views">
+          <button class="fdx-tab-btn active" id="fedex-tab-btn-log" type="button">Log Shipment</button>
+          <button class="fdx-tab-btn" id="fedex-tab-btn-expenses" type="button">Expenses by Project</button>
+        </div>
+        <a class="fdx-ext-link" href="https://www.fedex.com/shippingplus/en-us/shipment/create" target="_blank" rel="noopener" title="Open FedEx Ship Manager to create a new shipment">
+          <span class="fdx-ext-icon" aria-hidden="true">📦</span>
+          <span>Create FedEx shipment <span aria-hidden="true">↗</span></span>
+        </a>
+      </div>
+
+      <section id="fedex-tab-log">
+        <div class="fdx-card">
+          <h2>Drag in a FedEx label PDF</h2>
+          <p class="fdx-card-sub">FedEx Ship Manager labels are read automatically, domestic or international. A label from another carrier can still be dropped in and filled in by hand. The label's Terms &amp; Conditions / folding-instructions image (if present) is ignored automatically — only the label text is read.</p>
+
+          <div class="fdx-dropzone" id="fedex-dropzone">
+            <div id="fedex-dropzone-idle">
+              Drag a label PDF here, or <strong id="fedex-browse-link">browse to choose a file</strong>
+              <input type="file" id="fedex-file-input" accept="application/pdf" />
+            </div>
+            <div id="fedex-dropzone-busy" hidden>Parsing…</div>
+          </div>
+        </div>
+
+        <div class="fdx-card" id="fedex-confirm-card" hidden>
+          <h2>Confirm shipment details</h2>
+          <p class="fdx-card-sub"><span id="fedex-confirm-sub-intro">Auto-parsed from</span> <span id="fedex-source-file-name"></span><span id="fedex-confirm-sub-rest"> — check anything flagged below, then add the project and price.</span></p>
+          <p class="fdx-card-sub" id="fedex-queue-position-note" hidden></p>
+
+          <div class="fdx-confirm-layout">
+            <div class="fdx-confirm-preview">
+              <p class="fdx-section-title">Label preview</p>
+              <button type="button" class="fdx-preview-zoom-btn" id="fedex-label-preview-btn" title="Click to enlarge" aria-label="Enlarge label preview">
+                <img id="fedex-label-preview-img" alt="Parsed label preview" />
+                <span class="fdx-preview-zoom-hint">🔍 Click to enlarge</span>
+              </button>
+            </div>
+
+            <div class="fdx-confirm-fields">
+              <div id="fedex-manual-banner" class="fdx-info-banner" hidden>
+                <strong>Manual entry.</strong> This label isn't one the app can read (e.g. another carrier), so nothing was filled in. Use the label on the left (click it to enlarge) and fill in the fields. Fields marked <span class="fdx-req">*</span> are required.
+              </div>
+
+              <div id="fedex-multi-piece-banner" class="fdx-info-banner" hidden></div>
+
+              <div id="fedex-warnings-banner" class="fdx-warning-banner" hidden>
+                <strong>Needs a look:</strong>
+                <ul id="fedex-warnings-list"></ul>
+              </div>
+
+              <p class="fdx-section-title">From the label</p>
+              <div class="fdx-form-grid">
+                <div class="fdx-field">
+                  <label for="fedex-f-carrier">Carrier <span class="fdx-req fdx-manual-only" hidden>*</span></label>
+                  <input type="text" id="fedex-f-carrier" list="fedex-carrier-options" placeholder="e.g. FedEx" />
+                  <datalist id="fedex-carrier-options">
+                    <option value="FedEx"></option>
+                    <option value="Australia Post"></option>
+                    <option value="UPS"></option>
+                    <option value="DHL"></option>
+                    <option value="USPS"></option>
+                  </datalist>
+                </div>
+                <div class="fdx-field">
+                  <label for="fedex-f-tracking-number">Tracking number <span class="fdx-req fdx-manual-only" hidden>*</span> <span class="fdx-hint">(master, if multi-piece)</span></label>
+                  <input type="text" id="fedex-f-tracking-number" />
+                </div>
+                <div class="fdx-field full" id="fedex-piece-tracking-row" hidden>
+                  <label for="fedex-f-piece-tracking-numbers">Other piece tracking numbers</label>
+                  <input type="text" id="fedex-f-piece-tracking-numbers" readonly />
+                </div>
+                <div class="fdx-field">
+                  <label for="fedex-f-ship-date">Ship date <span class="fdx-req fdx-manual-only" hidden>*</span></label>
+                  <input type="date" id="fedex-f-ship-date" />
+                </div>
+                <div class="fdx-field">
+                  <label for="fedex-f-service">Service <span class="fdx-pill" id="fedex-service-confidence-pill" hidden></span></label>
+                  <input type="text" id="fedex-f-service" list="fedex-service-options" placeholder="Pick or type a service" />
+                  <datalist id="fedex-service-options">
+                    <option value="FedEx 2Day"></option>
+                    <option value="FedEx Priority Overnight"></option>
+                    <option value="FedEx First Overnight"></option>
+                    <option value="FedEx Standard Overnight"></option>
+                    <option value="FedEx 2Day A.M."></option>
+                    <option value="FedEx Express Saver"></option>
+                    <option value="FedEx Ground"></option>
+                    <option value="FedEx Home Delivery"></option>
+                    <option value="FedEx 1Day Freight"></option>
+                    <option value="FedEx First Overnight Freight"></option>
+                    <option value="FedEx Freight Priority"></option>
+                    <option value="FedEx Freight Economy"></option>
+                    <option value="FedEx International Priority"></option>
+                    <option value="FedEx International Priority Express"></option>
+                    <option value="FedEx International First"></option>
+                    <option value="FedEx International Economy"></option>
+                    <option value="FedEx International Connect Plus"></option>
+                    <option value="FedEx International Priority Freight"></option>
+                    <option value="FedEx International Economy Freight"></option>
+                    <option value="FedEx International Deferred Freight"></option>
+                  </datalist>
+                </div>
+                <div class="fdx-field">
+                  <label for="fedex-f-dest-country">Destination country</label>
+                  <input type="text" id="fedex-f-dest-country" readonly placeholder="e.g. US, AU" />
+                </div>
+                <div class="fdx-field">
+                  <label for="fedex-f-ship-scope">Shipment type <span class="fdx-req fdx-manual-only" hidden>*</span></label>
+                  <select id="fedex-f-ship-scope">
+                    <option value="">Choose…</option>
+                    <option value="domestic">Domestic (within the US)</option>
+                    <option value="international">International (crosses a border)</option>
+                    <option value="intlDomestic">International-domestic (within another country)</option>
+                  </select>
+                </div>
+                <div class="fdx-field">
+                  <label for="fedex-f-weight">Weight</label>
+                  <input type="text" id="fedex-f-weight" />
+                </div>
+                <div class="fdx-field">
+                  <label for="fedex-f-dimensions">Dimensions</label>
+                  <input type="text" id="fedex-f-dimensions" />
+                </div>
+                <div class="fdx-field">
+                  <label for="fedex-f-reference">Reference</label>
+                  <input type="text" id="fedex-f-reference" />
+                </div>
+                <div class="fdx-field">
+                  <label for="fedex-f-inv-po-dept">Invoice / PO / Dept</label>
+                  <input type="text" id="fedex-f-inv-po-dept" />
+                </div>
+              </div>
+
+              <p class="fdx-section-title" style="margin-top:18px;">Sender</p>
+              <div class="fdx-form-grid">
+                <div class="fdx-field">
+                  <label for="fedex-f-sender-name">Name</label>
+                  <input type="text" id="fedex-f-sender-name" />
+                </div>
+                <div class="fdx-field">
+                  <label for="fedex-f-sender-phone">Phone</label>
+                  <input type="text" id="fedex-f-sender-phone" />
+                </div>
+                <div class="fdx-field full">
+                  <label for="fedex-f-sender-address">Address</label>
+                  <input type="text" id="fedex-f-sender-address" />
+                </div>
+              </div>
+
+              <p class="fdx-section-title" style="margin-top:18px;">Recipient</p>
+              <div class="fdx-form-grid">
+                <div class="fdx-field">
+                  <label for="fedex-f-recipient-name">Name</label>
+                  <input type="text" id="fedex-f-recipient-name" />
+                </div>
+                <div class="fdx-field">
+                  <label for="fedex-f-recipient-phone">Phone</label>
+                  <input type="text" id="fedex-f-recipient-phone" />
+                </div>
+                <div class="fdx-field full">
+                  <label for="fedex-f-recipient-address">Address</label>
+                  <input type="text" id="fedex-f-recipient-address" />
+                </div>
+              </div>
+
+              <p class="fdx-section-title" style="margin-top:18px;">You fill in</p>
+              <div class="fdx-form-grid">
+                <div class="fdx-field">
+                  <label for="fedex-f-project">Project <span class="fdx-req">*</span></label>
+                  <select id="fedex-f-project"></select>
+                </div>
+                <div class="fdx-field">
+                  <label for="fedex-f-price">Price (USD) <span class="fdx-req fdx-manual-only" hidden>*</span></label>
+                  <input type="number" id="fedex-f-price" step="0.01" min="0" placeholder="0.00" />
+                </div>
+                <div class="fdx-field full">
+                  <label for="fedex-f-notes">Notes <span class="fdx-hint">(optional)</span></label>
+                  <textarea id="fedex-f-notes" rows="2"></textarea>
+                </div>
+              </div>
+
+              <div style="display:flex; gap:10px; margin-top:18px;">
+                <button class="fdx-btn fdx-btn-primary" id="fedex-add-to-log-btn" type="button" style="padding:9px 20px;">Add to log</button>
+                <button class="fdx-btn" id="fedex-discard-btn" type="button">Discard</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="fdx-card">
+          <div class="fdx-card-head">
+            <div>
+              <h2 style="margin-bottom:2px;">Shipment history</h2>
+              <p class="fdx-card-sub" style="margin-bottom:0;">Loaded from the shared <code class="fdx-code">Shipments</code> tab — new rows sync there right away (the "Sync" column shows whether that write went through), and duplicate tracking numbers are checked live against Excel, not just this browser.</p>
+            </div>
+            <button class="fdx-btn" id="fedex-history-refresh-btn" type="button" style="flex:0 0 auto;">🔄 Refresh</button>
+          </div>
+          <p class="fdx-card-sub" id="fedex-history-status-note" style="margin-top:4px;"></p>
+          <div class="fdx-table-wrap">
+            <table class="fdx-table fdx-log-table">
+              <thead>
+                <tr>
+                  <th>Tracking #</th>
+                  <th>Ship date</th>
+                  <th>Service</th>
+                  <th>Dest</th>
+                  <th>Project</th>
+                  <th>Submitted by</th>
+                  <th>Price</th>
+                  <th>Status</th>
+                  <th>Sync</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="fedex-log-table-body"></tbody>
+            </table>
+          </div>
+          <div class="fdx-empty-row" id="fedex-log-empty-row">Loading shipments from Excel…</div>
+          <div class="fdx-pagination" id="fedex-log-pagination" hidden>
+            <button class="fdx-btn" id="fedex-log-prev-page" type="button">← Prev</button>
+            <span id="fedex-log-page-info" class="fdx-hint"></span>
+            <button class="fdx-btn" id="fedex-log-next-page" type="button">Next →</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="fedex-tab-expenses" hidden>
+        <div class="fdx-card">
+          <h2>Expenses by Project</h2>
+          <p class="fdx-card-sub">Totals from the full shared <code class="fdx-code">Shipments</code> tab in Excel, plus anything added this session that hasn't finished syncing.</p>
+
+          <div class="fdx-filter-bar">
+            <div class="fdx-field">
+              <label for="fedex-exp-project">Project</label>
+              <select id="fedex-exp-project"><option value="">All projects</option></select>
+            </div>
+            <div class="fdx-field">
+              <label for="fedex-exp-submitted-by">Submitted by</label>
+              <select id="fedex-exp-submitted-by"><option value="">Everyone</option></select>
+            </div>
+            <div class="fdx-field">
+              <label for="fedex-exp-destination">Destination</label>
+              <select id="fedex-exp-destination">
+                <option value="">All</option>
+                <option value="domestic">Domestic</option>
+                <option value="international">International</option>
+                <option value="intlDomestic">International-domestic</option>
+              </select>
+            </div>
+            <div class="fdx-field">
+              <label for="fedex-exp-date-from">From</label>
+              <input type="date" id="fedex-exp-date-from" />
+            </div>
+            <div class="fdx-field">
+              <label for="fedex-exp-date-to">To</label>
+              <input type="date" id="fedex-exp-date-to" />
+            </div>
+            <div class="fdx-field" style="flex:0 0 auto;min-width:0;">
+              <label>&nbsp;</label>
+              <button class="fdx-btn" id="fedex-exp-clear-filters" type="button">Clear filters</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="fdx-card">
+          <p class="fdx-section-title">Total (filtered)</p>
+          <div id="fedex-exp-summary" class="fdx-exp-summary">$0.00 <span class="fdx-exp-summary-sub">across 0 shipments</span></div>
+        </div>
+
+        <div class="fdx-card">
+          <h2>By project</h2>
+          <div class="fdx-table-wrap">
+            <table class="fdx-table fdx-table-compact">
+              <thead>
+                <tr>
+                  <th>Project</th>
+                  <th>Shipments</th>
+                  <th>Total</th>
+                  <th>Avg / shipment</th>
+                </tr>
+              </thead>
+              <tbody id="fedex-exp-rollup-body"></tbody>
+            </table>
+          </div>
+          <div class="fdx-empty-row" id="fedex-exp-rollup-empty">No shipments match these filters.</div>
+        </div>
+
+        <div class="fdx-card">
+          <h2>Shipments (filtered)</h2>
+          <div class="fdx-table-wrap">
+            <table class="fdx-table">
+              <thead>
+                <tr>
+                  <th>Tracking #</th>
+                  <th>Ship date</th>
+                  <th>Project</th>
+                  <th>Submitted by</th>
+                  <th>Dest</th>
+                  <th>Price</th>
+                </tr>
+              </thead>
+              <tbody id="fedex-exp-detail-body"></tbody>
+            </table>
+          </div>
+          <div class="fdx-empty-row" id="fedex-exp-detail-empty">No shipments match these filters.</div>
+        </div>
+      </section>
+    </div>
+  </div>
+
   <footer class="brand">Internal prototype · Centific</footer>
 </main>
+
+<!-- FedEx Label preview lightbox -->
+<div class="fdx-lightbox-backdrop" id="fedex-label-lightbox" hidden role="dialog" aria-modal="true" aria-label="Label preview, enlarged">
+  <div class="fdx-lightbox-bar">
+    <span class="fdx-lightbox-title" id="fedex-label-lightbox-title"></span>
+    <button type="button" class="fdx-btn" id="fedex-label-lightbox-zoom">Zoom in</button>
+    <button type="button" class="fdx-btn" id="fedex-label-lightbox-close" aria-label="Close">✕ Close</button>
+  </div>
+  <div class="fdx-lightbox-stage" id="fedex-label-lightbox-stage">
+    <img id="fedex-label-lightbox-img" alt="Label preview, enlarged" />
+    <div class="fdx-lightbox-loading" id="fedex-label-lightbox-loading" hidden>Rendering…</div>
+  </div>
+</div>
+
+<!-- FedEx Shipment overview modal -->
+<div class="fdx-modal-backdrop fdx-overview-backdrop" id="fedex-shipment-overview" hidden role="dialog" aria-modal="true" aria-labelledby="fedex-ov-title">
+  <div class="fdx-modal fdx-overview-modal">
+    <div class="fdx-ov-head">
+      <div>
+        <div class="fdx-kicker">Shipment overview</div>
+        <h2 id="fedex-ov-title"></h2>
+        <div id="fedex-ov-pills"></div>
+      </div>
+      <button type="button" class="fdx-btn" id="fedex-ov-close" aria-label="Close">✕</button>
+    </div>
+    <div id="fedex-ov-body"></div>
+  </div>
+</div>
+
+<!-- FedEx Toasts -->
+<div class="fdx-toast-container" id="fedex-toast-container"></div>
 
 <div class="modal-backdrop" id="authGateBackdrop" style="z-index:50;">
   <div class="modal" style="width:320px;">
@@ -1292,7 +1806,7 @@ const ICON_HW = `<svg viewBox="0 0 24 24" width="14" height="14" fill="none" str
 // closing exactly the gap that let an old, unpatched tab keep silently
 // wiping Excel even after lastKnownGoodCounts/looksLikeBrokenEmptyRead were
 // added to fix that failure mode for any *newly loaded* tab.
-const APP_VERSION = "2026-12-07-1";
+const APP_VERSION = "2026-12-11-1";
 let versionStale = false;
 
 const EXCEL_LOAD_URL = "https://default9b415834803a4da0afdcfe6b1d52d6.49.environment.api.powerplatform.com:443/powerautomate/automations/direct/workflows/d685d4ce87b14c37897baef1d30041eb/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=tqZieZYCMgpC5imEh0w2ObioFk9tXOiTHPB-3nYmGk0";
@@ -2250,6 +2764,9 @@ async function loadFromExcel(){
     applyCredentials(data.credentials || []);
     evaluateAuthGate();
     mergeRemoteProjects(data.projects || []);
+    if (window.FedexTracker){
+      window.FedexTracker.syncLookups(credentialsList, state.buckets, state.archived);
+    }
     mergeRemoteLocations(data.locations || []);
     mergeRemoteDevices(data.devices || []);
     mergeRemoteAccessories(data.accessories || []);
@@ -4853,11 +5370,9 @@ document.getElementById("themeToggle").addEventListener("click", () => {
   // styled with CSS variables that follow the theme attribute on their own.
 });
 
-// Top-level page tabs (Inventory / Check-In-Out Activity) — a plain
-// single-select switcher, distinct from the multi-select Hardware/
+// Top-level page tabs (Hardware Management / Check In-Out / FedEx Tracker) —
+// a plain single-select switcher, distinct from the multi-select Hardware/
 // Accessories/Props sub-tabs inside the Inventory tab.
-// [data-page-tab] deliberately excludes the FedEx link — it has no section
-// to switch to, it leaves the app.
 document.querySelectorAll("#page-tabs [data-page-tab]").forEach(btn => {
   btn.addEventListener("click", () => switchPageTab(btn.getAttribute("data-page-tab")));
 });
@@ -4871,6 +5386,7 @@ function switchPageTab(tab){
   // The timeline is laid out while this section may still be display:none,
   // which reports a 0px track. Re-spread once it has a real width.
   if (tab === "checkinout") cioSpreadTimelineDots();
+  if (tab === "fedex" && window.FedexTracker) window.FedexTracker.onTabShown();
 }
 applyTheme(localStorage.getItem(THEME_KEY) || "light");
 
@@ -7011,40 +7527,6 @@ function renderCioSearchResult(){
 const cioSearchInputEl = document.getElementById("cio-search-input");
 if (cioSearchInputEl) cioSearchInputEl.addEventListener("input", renderCioSearchResult);
 
-// Copy-link box, so leadership can hand moderators the check-in/out site's
-// URL without having to go find it anywhere else. navigator.clipboard needs
-// a secure context (GitHub Pages is https, so this is fine); the
-// select+execCommand fallback covers any browser/context where it isn't
-// available.
-const cioShareCopyBtn = document.getElementById("cio-share-copy-btn");
-if (cioShareCopyBtn){
-  cioShareCopyBtn.addEventListener("click", async () => {
-    const linkInput = document.getElementById("cio-share-link");
-    const link = linkInput.value;
-    let copied = false;
-    try {
-      if (navigator.clipboard && navigator.clipboard.writeText){
-        await navigator.clipboard.writeText(link);
-        copied = true;
-      }
-    } catch (err){ /* fall through to the manual-selection fallback below */ }
-    if (!copied){
-      try {
-        linkInput.select();
-        linkInput.setSelectionRange(0, link.length);
-        copied = document.execCommand("copy");
-      } catch (err){ copied = false; }
-    }
-    const originalLabel = cioShareCopyBtn.innerHTML;
-    cioShareCopyBtn.innerHTML = copied ? "✅ Copied!" : "⚠️ Copy failed";
-    cioShareCopyBtn.classList.toggle("copied", copied);
-    setTimeout(() => {
-      cioShareCopyBtn.innerHTML = originalLabel;
-      cioShareCopyBtn.classList.remove("copied");
-    }, 1800);
-  });
-}
-
 function escapeHtmlCio(s){
   return String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
 }
@@ -7154,6 +7636,18 @@ setInterval(() => {
   loadCheckInOutData();
   loadCheckInOutIssues();
 }, 25000);
+</script>
+<script src="vendor/pdf.min.js"></script>
+<script src="fedex-parser.js"></script>
+<script src="fedex-tracker.js"></script>
+<script>
+if (window.FedexTracker){
+  window.FedexTracker.init({
+    getCurrentUser: () => authInfo,
+    getLookups: () => ({ credentials: credentialsList, buckets: state.buckets, archived: state.archived }),
+  });
+  window.FedexTracker.syncLookups(credentialsList, state.buckets, state.archived);
+}
 </script>
 </body>
 </html>
