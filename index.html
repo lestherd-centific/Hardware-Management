@@ -521,6 +521,28 @@
   .archived-item .meta{color:var(--sub);font-size:11.5px;}
   .restore-btn{font-size:11px;padding:5px 9px;border-radius:6px;border:1px solid var(--c-violet);color:var(--c-violet);background:var(--c-violet-soft);cursor:pointer;font-family:inherit;white-space:nowrap;}
   .restore-btn:hover{filter:brightness(0.97);}
+  .restore-btn:disabled{opacity:.45;cursor:not-allowed;filter:none;}
+  /* Returned to Client: row checkboxes, bulk bar, returned list, migration banner */
+  .rtc-check{margin:0;cursor:pointer;width:13px;height:13px;accent-color:var(--c-violet);vertical-align:middle;}
+  .row .handle .rtc-check,.col-labels .rtc-check{display:block;}
+  .rtc-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:7px 16px;background:var(--c-violet-soft);border-top:1px solid var(--border);font-size:12px;}
+  .rtc-bar.compact{padding:6px 12px;gap:6px;}
+  .rtc-bar .rtc-count{font-weight:700;color:var(--c-violet);}
+  .rtc-btn{font-size:11.5px;padding:5px 10px;border-radius:6px;border:1px solid var(--st-broken);color:#fff;background:var(--st-broken);cursor:pointer;font-family:inherit;white-space:nowrap;}
+  .rtc-btn:disabled{opacity:.45;cursor:not-allowed;}
+  .rtc-hint{font-size:11px;color:var(--sub);}
+  .rtc-clear{background:none;border:none;padding:0;color:var(--sub);font-size:11px;text-decoration:underline;cursor:pointer;}
+  .rtc-clear:hover{color:var(--ink);}
+  .returned-item .ret-main{min-width:0;flex:1;}
+  .returned-item .ret-line{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .returned-item .ret-notes{white-space:normal;margin-top:2px;}
+  .returned-item .ret-model{color:var(--sub);}
+  .rtc-migrate{margin:10px 16px 4px;padding:10px 12px;border:1px solid var(--c-violet);border-left:4px solid var(--c-violet);border-radius:8px;background:var(--c-violet-soft);display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;}
+  .rtc-migrate-title{font-weight:700;font-size:12.5px;color:var(--ink);}
+  .rtc-migrate-sub{font-size:11.5px;color:var(--sub);margin-top:2px;line-height:1.4;}
+  .rtc-migrate-btn{font-size:12px;white-space:nowrap;}
+  .rtc-list{max-height:150px;overflow-y:auto;font-size:12px;line-height:1.5;border:1px solid var(--border);border-radius:7px;padding:6px 9px;background:var(--hover-bg);margin-top:4px;}
+  .modal textarea{width:100%;padding:8px;border:1px solid var(--border);border-radius:7px;font-size:13px;font-family:inherit;background:var(--panel);color:var(--ink);resize:vertical;box-sizing:border-box;}
 
   .drop-target{max-height:0;margin:0 16px;padding:0 12px;border:2px dashed transparent;border-radius:9px;background:var(--drop-green-bg);color:var(--drop-green);font-size:12px;font-weight:600;text-align:center;overflow:hidden;opacity:0;transition:max-height .18s ease,opacity .15s ease,margin .18s ease,padding .18s ease,border-color .15s,background .15s;}
   body.dragging-device .drop-target[data-kind="hardware"]{max-height:60px;margin:10px 16px;padding:9px 12px;border-color:var(--drop-green);opacity:1;}
@@ -1690,6 +1712,27 @@
   </div>
 </div>
 
+<div class="modal-backdrop" id="returnToClientBackdrop">
+  <div class="modal" style="width:400px;max-width:92vw;">
+    <h3 id="rtc-title">Return to client</h3>
+    <div id="rtc-sub" style="font-size:12.5px;color:var(--sub);margin:-8px 0 6px;line-height:1.45;"></div>
+    <div id="rtc-list" class="rtc-list"></div>
+    <div id="rtc-fields">
+      <label for="rtc-date">Return date</label>
+      <input type="date" id="rtc-date">
+      <label for="rtc-by">Returned by</label>
+      <input id="rtc-by" autocomplete="off">
+      <label for="rtc-notes">Notes</label>
+      <textarea id="rtc-notes" rows="3" placeholder="Optional"></textarea>
+    </div>
+    <div id="rtc-error" style="color:var(--st-broken);font-size:12px;margin-top:8px;"></div>
+    <div class="modal-actions">
+      <button id="rtc-cancel">Cancel</button>
+      <button id="rtc-ok" class="primary" style="background:var(--st-broken);border-color:var(--st-broken);">Return to client</button>
+    </div>
+  </div>
+</div>
+
 <div class="modal-backdrop" id="archiveConfirmBackdrop">
   <div class="modal">
     <h3>Archive project</h3>
@@ -1806,7 +1849,7 @@ const ICON_HW = `<svg viewBox="0 0 24 24" width="14" height="14" fill="none" str
 // closing exactly the gap that let an old, unpatched tab keep silently
 // wiping Excel even after lastKnownGoodCounts/looksLikeBrokenEmptyRead were
 // added to fix that failure mode for any *newly loaded* tab.
-const APP_VERSION = "2026-12-11-1";
+const APP_VERSION = "2026-12-11-2";
 let versionStale = false;
 
 const EXCEL_LOAD_URL = "https://default9b415834803a4da0afdcfe6b1d52d6.49.environment.api.powerplatform.com:443/powerautomate/automations/direct/workflows/d685d4ce87b14c37897baef1d30041eb/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=tqZieZYCMgpC5imEh0w2ObioFk9tXOiTHPB-3nYmGk0";
@@ -2028,6 +2071,8 @@ function seed(){
     archived: [],
     minimized: [],
     archivedCollapsed: false,
+    returned: [],
+    returnedCollapsed: true,
     locations: { [MASTER]: [MASTER_LOCATION], "Project Alpha": ["Site A"], "Project Beta": ["Site B"] },
     accessories: [],
     props: [],
@@ -2063,6 +2108,13 @@ function normalizeState(){
   if (!state.archived) state.archived = [];
   if (!state.minimized) state.minimized = [];
   if (typeof state.archivedCollapsed !== "boolean") state.archivedCollapsed = false;
+  // Devices handed back to the client. They live outside state.devices on
+  // purpose, so no panel, count, model table, archive check or the separate
+  // Check-In/Out site (which reads the Devices table) ever sees them.
+  // Older saved data and older exports simply have none.
+  if (!Array.isArray(state.returned)) state.returned = [];
+  state.returned = state.returned.filter(r => r && String(r.id ?? "").trim()).map(normalizeReturnedRecord);
+  if (typeof state.returnedCollapsed !== "boolean") state.returnedCollapsed = true; // starts folded: it can grow long
   if (!state.log) state.log = [];
   if (!state.locations) state.locations = {};
   state.buckets.forEach(b => {
@@ -2318,8 +2370,11 @@ function dismissReconEntry(logId){
 }
 function reconcileLogAgainstDevices(){
   const dismissed = reconDismissed();
-  const serials = new Set(state.devices.map(d => String(d.serial || "").trim().toUpperCase()).filter(v => v && v !== "—"));
-  const tags = new Set(state.devices.map(d => String(d.tag || "").trim().toUpperCase()).filter(v => v && v !== "—"));
+  // Devices returned to the client still count as present: they left the
+  // Devices table on purpose, not because a save lost them.
+  const known = [...state.devices, ...(state.returned || [])];
+  const serials = new Set(known.map(d => String(d.serial || "").trim().toUpperCase()).filter(v => v && v !== "—"));
+  const tags = new Set(known.map(d => String(d.tag || "").trim().toUpperCase()).filter(v => v && v !== "—"));
   const cutoff = Date.now() - RECON_WINDOW_MS;
   return (state.log || []).filter(e => {
     if (e.type !== "add" || dismissed.has(e.id)) return false;
@@ -2362,6 +2417,8 @@ function renderUnsavedBanner(){
       if (a) return `${a.tag || "—"} · ${a.model || ""}`.trim();
       const pr = state.props.find(x => String(x.id) === String(id));
       if (pr) return `${pr.model || ""} ×${pr.qty}`.trim();
+      const rt = (state.returned || []).find(x => String(x.id) === String(id));
+      if (rt) return `${rt.tag || "—"} · ${rt.model || ""} (returned to client)`.trim();
       return String(id);
     });
     html += `
@@ -2464,7 +2521,8 @@ function persistUnsavedIds(){
   const live = new Set([
     ...(state.devices || []).map(d => String(d.id)),
     ...(state.accessories || []).map(a => String(a.id)),
-    ...(state.props || []).map(pr => String(pr.id))
+    ...(state.props || []).map(pr => String(pr.id)),
+    ...(state.returned || []).map(r => String(r.id))
   ]);
   [...unsavedIds].forEach(id => { if (!live.has(String(id))) unsavedIds.delete(id); });
   try { localStorage.setItem(UNSAVED_KEY, JSON.stringify([...unsavedIds])); } catch (err){}
@@ -2486,12 +2544,16 @@ function mergeRemoteDevices(rows){
   const byId = {};
   state.devices.forEach(d => { byId[d.id] = d; });
   const remoteIds = new Set(rows.map(r => String(r.id || "")));
+  const returnedIds = new Set((state.returned || []).map(r => String(r.id)));
   const merged = rows.filter(r => r.id || r.tag || r.model || r.serial).map(r => {
     const id = String(r.id || (Date.now().toString() + Math.random().toString(36).slice(2)));
     // A very recent local edit to this device may not be reflected in this
     // read yet — keep the local version rather than risk quietly reverting
     // a change that's still catching up on the Excel side.
     if (byId[id] && recentlyEditedLocally(id)) return byId[id];
+    // Just returned to the client in this tab and not caught up in Excel
+    // yet: the read still lists it under Devices, but it must not come back.
+    if (!byId[id] && returnedIds.has(id) && recentlyEditedLocally(id)) return null;
     const bucket = String(r.bucket || MASTER);
     ensureBucketExists(bucket);
     return {
@@ -2505,7 +2567,7 @@ function mergeRemoteDevices(rows){
       kit: String(r.kit || ""),
       notes: parseNotesColumn(r.notes)
     };
-  });
+  }).filter(Boolean);
   // A device whose save never landed at all (timed out, never even made it
   // into a row) won't have a matching remote row to protect above — it just
   // isn't in `rows`. Add it back in directly rather than letting a merge
@@ -2611,6 +2673,120 @@ function mergeRemoteLocations(rows){
 // happens to include don't cause a false "something changed" reading.
 let lastLoadSnapshot = null;
 
+// --- Returned to Client ---
+// Devices handed back to the client move out of Devices into their own
+// "Returns" table in the same workbook (header-matched by the Save flow's
+// Office Script, read back by the Load flow as "returns").
+// Safety: the Save payload only carries "returns" once a Load response has
+// actually contained a returns array. Until the Excel side is updated the
+// key is never sent, so the Returns table can't be touched, and the Return /
+// Restore buttons stay disabled. "var" so nothing here is in a temporal dead
+// zone if a render happens early.
+var returnsActive = false;
+// Ids Excel last confirmed in the Returns table (trusted load or save).
+var lastKnownReturnIds = new Set();
+// Device ids ticked in project panels. Not saved anywhere.
+var rtcSelected = new Set();
+const RETURNED_LABEL = "Returned to Client";
+// The stand-in project people used before this list existed.
+const RETURN_WORKAROUND_PROJECT = "Returned To Client";
+const RETURN_MIGRATION_NOTE = "Migrated from workaround project";
+// returnedAt is left out on purpose: Excel may turn a typed date into a
+// date serial on the round trip, which would read as someone else's change.
+const RETURN_FP_KEYS = ["id","tag","model","serial","originalProject","originalLocation","kit","notes","returnedBy","returnNotes"];
+
+function normalizeReturnedRecord(r){
+  return {
+    id: String(r.id ?? "").trim(),
+    tag: String(r.tag ?? "") || "—",
+    model: String(r.model ?? ""),
+    serial: String(r.serial ?? "") || "—",
+    originalProject: String(r.originalProject ?? ""),
+    originalLocation: String(r.originalLocation ?? ""),
+    kit: String(r.kit ?? ""),
+    notes: Array.isArray(r.notes) ? r.notes : parseNotesColumn(r.notes),
+    returnedAt: String(r.returnedAt ?? ""),
+    returnedBy: String(r.returnedBy ?? ""),
+    returnNotes: String(r.returnNotes ?? "")
+  };
+}
+
+function returnedRecordFromDevice(d, meta){
+  return normalizeReturnedRecord({
+    id: d.id, tag: d.tag, model: d.model, serial: d.serial,
+    originalProject: d.bucket, originalLocation: d.location, kit: d.kit,
+    notes: (d.notes || []).slice(),
+    returnedAt: meta.returnedAt, returnedBy: meta.returnedBy, returnNotes: meta.returnNotes
+  });
+}
+
+// Same protections mergeRemoteDevices has: a return or restore made in this
+// tab that Excel hasn't caught up with yet wins over the read.
+function mergeRemoteReturns(rows){
+  const localById = {};
+  (state.returned || []).forEach(r => { localById[String(r.id)] = r; });
+  const deviceIds = new Set(state.devices.map(d => String(d.id)));
+  const remoteIds = new Set();
+  const merged = [];
+  (rows || []).forEach(r => {
+    const id = String((r && r.id) ?? "").trim();
+    if (!id || remoteIds.has(id)) return;
+    remoteIds.add(id);
+    if (recentlyEditedLocally(id)){
+      // Returned here: keep ours. Restored here (now a device): don't revive it.
+      if (localById[id]) merged.push(localById[id]);
+      return;
+    }
+    // Listed in both tables (a half-finished write): Devices wins, so the
+    // device stays visible rather than vanishing.
+    if (deviceIds.has(id)) return;
+    merged.push(normalizeReturnedRecord(r));
+  });
+  (state.returned || []).forEach(r => {
+    const id = String(r.id);
+    if (!remoteIds.has(id) && recentlyEditedLocally(id)) merged.push(r);
+  });
+  state.returned = merged;
+}
+
+// A Returns read that comes back empty while devices Excel recently had in
+// there are now in neither table is a broken read, not "everything restored"
+// (a restore puts the device back in Devices).
+function returnsReadLooksBroken(data){
+  if (!Array.isArray(data.returns) || data.returns.length > 0 || lastKnownReturnIds.size === 0) return false;
+  const incomingDeviceIds = new Set((data.devices || []).map(r => String((r && r.id) ?? "")));
+  return [...lastKnownReturnIds].some(id => !incomingDeviceIds.has(id) && !recentlyEditedLocally(id));
+}
+
+function hwIsAdmin(){
+  // Same Credentials table as the login gate. While the gate is inert (no
+  // Credentials rows at all) everything is open, same as the rest of the app.
+  if (!authGateActive()) return true;
+  if (!authInfo) return false;
+  const fresh = findCredential(authInfo.login);
+  return /\badmin\b/i.test(String((fresh || authInfo).role || ""));
+}
+function rtcCurrentUserName(){
+  return (authInfo && (authInfo.name || authInfo.login)) || "";
+}
+function rtcTodayIso(){
+  const d = new Date();
+  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+}
+// returnedAt is written as YYYY-MM-DD; tolerate Excel handing back a date
+// serial number instead.
+function formatReturnDate(v){
+  const s = String(v ?? "").trim();
+  if (/^\d{4,5}(\.\d+)?$/.test(s)){
+    const n = parseFloat(s);
+    if (n > 20000 && n < 80000){
+      const d = new Date(Math.round((n - 25569) * 86400000));
+      return d.getUTCFullYear() + "-" + String(d.getUTCMonth() + 1).padStart(2, "0") + "-" + String(d.getUTCDate()).padStart(2, "0");
+    }
+  }
+  return s;
+}
+
 function computeFleetFingerprint(data){
   const norm = (rows, keys) => (rows || [])
     .map(r => keys.map(k => String(r[k] ?? "").replace(/\r\n/g, "\n").trim()).join("|"))
@@ -2621,7 +2797,10 @@ function computeFleetFingerprint(data){
     norm(data.accessories, ["id","tag","model","serial","status","bucket","location","tags"]),
     norm(data.props, ["id","model","qty","bucket","location"]),
     norm(data.projects, ["name","archived","archivedAt"]),
-    norm(data.locations, ["bucket","name"])
+    norm(data.locations, ["bucket","name"]),
+    // Only once this tab knows the Returns table exists, so a Load flow
+    // updated mid-session doesn't read as someone else's change.
+    ...(returnsActive ? [norm(data.returns, RETURN_FP_KEYS)] : [])
   ].join("\n---\n");
 }
 
@@ -2747,7 +2926,8 @@ async function loadFromExcel(){
       looksLikeBrokenEmptyRead(lastKnownGoodCounts.devices, data.devices) ||
       looksLikeBrokenEmptyRead(lastKnownGoodCounts.accessories, data.accessories) ||
       (lastKnownGoodCounts.projects > 0 && incomingProjectCount === 0) ||
-      (data.props !== undefined && looksLikeBrokenEmptyRead(lastKnownGoodCounts.props, data.props));
+      (data.props !== undefined && looksLikeBrokenEmptyRead(lastKnownGoodCounts.props, data.props)) ||
+      returnsReadLooksBroken(data);
 
     if (brokenRead){
       console.error(
@@ -2760,6 +2940,10 @@ async function loadFromExcel(){
       return;
     }
 
+    // Returns support switches on only when the Load flow actually sends a
+    // "returns" array. No key (flows not updated yet) means it stays off:
+    // nothing is sent and Return / Restore stay disabled.
+    returnsActive = Array.isArray(data.returns);
     lastLoadSnapshot = computeFleetFingerprint(data);
     applyCredentials(data.credentials || []);
     evaluateAuthGate();
@@ -2770,6 +2954,12 @@ async function loadFromExcel(){
     mergeRemoteLocations(data.locations || []);
     mergeRemoteDevices(data.devices || []);
     mergeRemoteAccessories(data.accessories || []);
+    if (returnsActive) mergeRemoteReturns(data.returns);
+    // A device can't be both active and returned; the active copy wins.
+    {
+      const liveIds = new Set(state.devices.map(d => String(d.id)));
+      state.returned = (state.returned || []).filter(r => !liveIds.has(String(r.id)));
+    }
     // Only merge once the Excel side actually has a Props table wired into
     // the Load flow's response — until then this key is simply absent, and
     // Props stay exactly as local-only as everything else was before Excel
@@ -2793,6 +2983,7 @@ async function loadFromExcel(){
       projects: state.buckets.length - 1 + state.archived.length, // -1 excludes MASTER
       props: state.props.length
     };
+    if (returnsActive) lastKnownReturnIds = new Set(state.returned.map(r => String(r.id)));
     // This read is the fresh baseline a held save was waiting for — unless a
     // timed-out save hasn't had its grace period yet, in which case this read
     // may predate it finishing.
@@ -2999,6 +3190,18 @@ async function doPushToExcel(){
       id: String(p.id || ""), model: String(p.model || ""), qty: String(p.qty || 0),
       bucket: String(p.bucket || ""), location: String(p.location || "")
     }));
+    // Only sent once a Load has shown the Returns table exists. Without the
+    // key the Save flow leaves the Returns table untouched.
+    const sendReturns = returnsActive;
+    const outgoingReturns = sendReturns ? (state.returned || []).map(r => ({
+      id: String(r.id || ""), tag: String(r.tag || ""), model: String(r.model || ""), serial: String(r.serial || ""),
+      originalProject: String(r.originalProject || ""), originalLocation: String(r.originalLocation || ""),
+      kit: String(r.kit || ""), notes: buildNotesColumn(r.notes),
+      returnedAt: String(r.returnedAt || ""), returnedBy: String(r.returnedBy || ""), returnNotes: String(r.returnNotes || "")
+    })) : null;
+    const outgoingDeviceIdSet = new Set(outgoingDevices.map(d => d.id));
+    const returnsWouldVanish = sendReturns && outgoingReturns.length === 0 &&
+      [...lastKnownReturnIds].some(id => !outgoingDeviceIdSet.has(id));
 
     // Final backstop before anything gets sent: refuse to push an empty
     // table to Excel if this same browser tab knew it had real rows a
@@ -3010,12 +3213,13 @@ async function doPushToExcel(){
       looksLikeBrokenEmptyRead(lastKnownGoodCounts.devices, outgoingDevices) ||
       looksLikeBrokenEmptyRead(lastKnownGoodCounts.accessories, outgoingAccessories) ||
       (lastKnownGoodCounts.projects > 0 && projectsPayload.length === 0) ||
-      looksLikeBrokenEmptyRead(lastKnownGoodCounts.props, outgoingProps)
+      looksLikeBrokenEmptyRead(lastKnownGoodCounts.props, outgoingProps) ||
+      returnsWouldVanish
     ){
       console.error(
         "Refusing to save: this would push an empty table to Excel right after knowing it had real data. " +
         "Known-good counts:", lastKnownGoodCounts,
-        "Outgoing:", { devices: outgoingDevices.length, accessories: outgoingAccessories.length, projects: projectsPayload.length, props: outgoingProps.length }
+        "Outgoing:", { devices: outgoingDevices.length, accessories: outgoingAccessories.length, projects: projectsPayload.length, props: outgoingProps.length, returns: outgoingReturns ? outgoingReturns.length : "not sent" }
       );
       setSyncStatus("Save blocked — local data looks wrong (would erase real data in Excel)");
       showBrokenSaveModal();
@@ -3026,13 +3230,13 @@ async function doPushToExcel(){
       const res = await fetch(EXCEL_SAVE_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
+        body: JSON.stringify(Object.assign({
           devices: outgoingDevices,
           accessories: outgoingAccessories,
           props: outgoingProps,
           projects: projectsPayload,
           locations: locationsPayload
-        })
+        }, sendReturns ? { returns: outgoingReturns } : {}))
       });
       if (!res.ok){ const httpErr = new Error("HTTP " + res.status); httpErr.status = res.status; throw httpErr; }
       setSyncStatus("Saved to Excel");
@@ -3050,7 +3254,8 @@ async function doPushToExcel(){
         accessories: outgoingAccessories,
         props: outgoingProps,
         projects: projectsPayload,
-        locations: locationsPayload
+        locations: locationsPayload,
+        returns: sendReturns ? outgoingReturns : undefined
       });
       lastSaveCompletedAt = Date.now();
       // A successful save confirms this is real, current data too — keep the
@@ -3068,6 +3273,10 @@ async function doPushToExcel(){
       outgoingDevices.forEach(d => unsavedIds.delete(d.id));
       outgoingAccessories.forEach(a => unsavedIds.delete(a.id));
       outgoingProps.forEach(p => unsavedIds.delete(p.id));
+      if (sendReturns){
+        outgoingReturns.forEach(r => unsavedIds.delete(r.id));
+        lastKnownReturnIds = new Set(outgoingReturns.map(r => r.id));
+      }
       persistUnsavedIds();
       releasePendingAddLogs(new Set(outgoingDevices.map(d => d.id)));
       renderUnsavedBanner();
@@ -3329,7 +3538,7 @@ function rowHTML(d, compact, locs){
   const locCell = hasLocs ? `<select class="loc-select" data-id="${d.id}">${locOptions(locs, d.location)}</select>` : "";
   return `
     <div class="row ${sizeClass}" draggable="true" data-id="${d.id}">
-      <span class="handle">⋮⋮</span>
+      <span class="handle"><input type="checkbox" class="rtc-check" data-id="${d.id}" ${rtcSelected.has(String(d.id)) ? "checked" : ""} title="Select" aria-label="Select ${d.serial}"></span>
       <span class="cell serial dd-open" data-id="${d.id}" title="View history &amp; notes for ${d.serial}">${d.serial}</span>
       <span class="cell tag" title="${d.tag}">${d.tag}${d.kit ? `<span class="kit-badge" title="Part of ${d.kit}">🧩${d.kit}</span>` : ""}${d.notes && d.notes.length ? `<span class="note-badge">📝${d.notes.length}</span>` : ""}</span>
       ${modelCell}
@@ -3361,6 +3570,14 @@ function wireRows(container){
     el.addEventListener("click", e => {
       e.stopPropagation();
       openDeviceDetail(el.getAttribute("data-id"));
+    });
+  });
+  container.querySelectorAll(".rtc-check[data-id]").forEach(cb => {
+    cb.addEventListener("click", e => e.stopPropagation());
+    cb.addEventListener("change", () => {
+      const id = String(cb.getAttribute("data-id"));
+      if (cb.checked) rtcSelected.add(id); else rtcSelected.delete(id);
+      render();
     });
   });
 }
@@ -3721,6 +3938,12 @@ function renderPropRows(containerEl, props, locs, compact, bucket){
 function render(){
   const q = document.getElementById("search").value.trim().toLowerCase();
 
+  // Forget ticks for devices that are gone (returned, deleted, or merged away).
+  {
+    const liveIds = new Set(state.devices.map(d => String(d.id)));
+    [...rtcSelected].forEach(id => { if (!liveIds.has(id)) rtcSelected.delete(id); });
+  }
+
   if (!state.buckets.includes(state.featured)) state.featured = MASTER;
   const mainBucket = state.featured;
   const mainIsMaster = mainBucket === MASTER;
@@ -3756,10 +3979,12 @@ function render(){
         ${mainIsMaster ? "" : `<button class="pin-btn unpin" data-bucket="${MASTER}">↩ Return Master to main</button>`}
       </div>
     </div>
+    ${rtcMigrateBannerHTML(mainBucket)}
     ${showHW ? `
       <div class="section-head">${ICON_HW} Hardware <span class="tab-count">${mainDevices.length}</span></div>
+      ${rtcBarHTML(mainBucket, false)}
       <div class="drop-target" data-bucket="${mainBucket}" data-kind="hardware">⬇ Drop hardware here to move into ${mainBucket}</div>
-      <div class="col-labels full${mainHasLocs ? " loc" : ""}"><span></span>${sortLabel("serial","Serial")}${sortLabel("tag","Tag")}${sortLabel("model","Model")}${sortLabel("status","Status")}${mainHasLocs ? "<span>Location</span>" : ""}</div>
+      <div class="col-labels full${mainHasLocs ? " loc" : ""}">${rtcSelectAllHTML(mainBucket, mainDevices)}${sortLabel("serial","Serial")}${sortLabel("tag","Tag")}${sortLabel("model","Model")}${sortLabel("status","Status")}${mainHasLocs ? "<span>Location</span>" : ""}</div>
       <div class="rows-list" id="main-rows"></div>
     ` : ""}
     ${showAcc ? `
@@ -3785,10 +4010,11 @@ function render(){
 
   // Sidebar — archived projects header first, then everything not currently pinned to main
   const sidebarEl = document.getElementById("sidebar-panel");
-  sidebarEl.innerHTML = archivedSectionHTML() + sidebarBuckets.map(b => {
+  sidebarEl.innerHTML = archivedSectionHTML() + returnedSectionHTML(q) + sidebarBuckets.map(b => {
     const isMaster = b === MASTER;
     const isMin = state.minimized.includes(b);
-    const count = state.devices.filter(d => d.bucket === b && matchesQuery(d, q)).length;
+    const bDevices = state.devices.filter(d => d.bucket === b && matchesQuery(d, q));
+    const count = bDevices.length;
     const accCount = state.accessories.filter(a => a.bucket === b && matchesQuery(a, q)).length;
     const propCount = state.props.filter(p => p.bucket === b && matchesPropQuery(p, q)).length;
     // Locations are shared per bucket across sections; Master groups its
@@ -3808,10 +4034,12 @@ function render(){
             <button class="pin-btn" data-bucket="${b}">📌 Pin to main</button>
           </div>
         </div>
+        ${rtcMigrateBannerHTML(b)}
         ${showHW ? `
           <div class="section-head compact">${ICON_HW} <span class="tab-count">${count}</span></div>
+          ${rtcBarHTML(b, true)}
           <div class="drop-target" data-bucket="${b}" data-kind="hardware">⬇ Drop hardware here</div>
-          <div class="col-labels compact${bHasLocs ? " loc" : ""}"><span></span>${sortLabel("serial","Serial")}${sortLabel("tag","Tag")}${sortLabel("status","Status")}${bHasLocs ? "<span>Location</span>" : ""}</div>
+          <div class="col-labels compact${bHasLocs ? " loc" : ""}">${rtcSelectAllHTML(b, bDevices)}${sortLabel("serial","Serial")}${sortLabel("tag","Tag")}${sortLabel("status","Status")}${bHasLocs ? "<span>Location</span>" : ""}</div>
           <div class="rows-list" data-bucket="${b}" data-kind="hardware"></div>
         ` : ""}
         ${showAcc ? `
@@ -3872,6 +4100,8 @@ function render(){
   });
   wireDropTarget(mainEl);
   wireDropTarget(sidebarEl);
+  wireReturnControls(mainEl);
+  wireReturnControls(sidebarEl);
 
   renderLog();
   qmRefreshDest();
@@ -3899,6 +4129,280 @@ function archivedSectionHTML(){
     </div>
   `;
 }
+
+// --- Returned to Client: panel controls ---
+function rtcSelectedIn(bucket){
+  return state.devices.filter(d => d.bucket === bucket && rtcSelected.has(String(d.id))).map(d => String(d.id));
+}
+
+function rtcSelectAllHTML(bucket, devices){
+  if (!devices.length) return "<span></span>";
+  const sel = devices.filter(d => rtcSelected.has(String(d.id))).length;
+  const st = sel === 0 ? "none" : sel === devices.length ? "all" : "some";
+  return `<span><input type="checkbox" class="rtc-check rtc-all" data-bucket="${escapeHtmlCio(bucket)}" data-state="${st}" ${st === "all" ? "checked" : ""} title="Select all shown" aria-label="Select all shown in ${escapeHtmlCio(bucket)}"></span>`;
+}
+
+function rtcBarHTML(bucket, compact){
+  const n = rtcSelectedIn(bucket).length;
+  if (!n) return "";
+  const off = !returnsActive;
+  return `
+    <div class="rtc-bar${compact ? " compact" : ""}">
+      <span class="rtc-count">${n} selected</span>
+      <button class="rtc-btn" data-bucket="${escapeHtmlCio(bucket)}" ${off ? "disabled" : ""} title="${off ? "Returned list not set up yet" : "Move the selected devices to Returned to Client"}">↩ Return to client</button>
+      ${off ? `<span class="rtc-hint">Returned list not set up yet</span>` : ""}
+      <button class="rtc-clear" data-bucket="${escapeHtmlCio(bucket)}">Clear</button>
+    </div>`;
+}
+
+function rtcArchiveBlockers(bucket){
+  return state.accessories.filter(a => a.bucket === bucket).length + state.props.filter(p => p.bucket === bucket).length;
+}
+
+// One-time move for the stand-in "Returned To Client" project. Admins only,
+// and only once the Returns table is live.
+function rtcMigrateBannerHTML(bucket){
+  if (bucket !== RETURN_WORKAROUND_PROJECT || !returnsActive || !hwIsAdmin()) return "";
+  const n = state.devices.filter(d => d.bucket === bucket).length;
+  if (!n) return "";
+  const blockers = rtcArchiveBlockers(bucket);
+  return `
+    <div class="rtc-migrate">
+      <div>
+        <div class="rtc-migrate-title">This project is standing in for returned devices</div>
+        <div class="rtc-migrate-sub">${blockers
+          ? `Moves all ${n} into the Returned to Client list. The project stays open because it still has accessories or props.`
+          : `Moves all ${n} into the Returned to Client list and archives this project.`}</div>
+      </div>
+      <button class="primary rtc-migrate-btn" data-bucket="${escapeHtmlCio(bucket)}">Move these ${n} devices to Returned to Client</button>
+    </div>`;
+}
+
+function rtcRestoreTarget(r){
+  return state.buckets.includes(r.originalProject) ? r.originalProject : MASTER;
+}
+
+function returnedSectionHTML(q){
+  const all = state.returned || [];
+  if (!returnsActive && all.length === 0) return "";
+  const collapsed = state.returnedCollapsed;
+  const shown = all
+    .filter(r => !q || [r.tag, r.model, r.serial, r.originalProject, r.returnedBy, r.returnNotes].join(" ").toLowerCase().includes(q))
+    .slice()
+    .sort((a, b) => formatReturnDate(b.returnedAt).localeCompare(formatReturnDate(a.returnedAt)) || String(a.serial).localeCompare(String(b.serial)));
+  const off = !returnsActive;
+  const items = shown.map(r => {
+    const target = rtcRestoreTarget(r);
+    const toOriginal = target === r.originalProject;
+    const tip = off ? "Returned list not set up yet"
+      : toOriginal ? `Put back in ${r.originalProject} as In stock`
+      : `${r.originalProject || "Its project"} is archived or gone — goes to ${MASTER} as In stock`;
+    const by = r.returnedBy ? ` by ${escapeHtmlCio(r.returnedBy)}` : "";
+    const date = formatReturnDate(r.returnedAt);
+    return `
+      <div class="archived-item returned-item">
+        <div class="ret-main">
+          <div class="ret-line"><b>${escapeHtmlCio(r.serial)}</b> · ${escapeHtmlCio(r.tag)} · <span class="ret-model">${escapeHtmlCio(r.model)}</span></div>
+          <div class="meta">From <b>${escapeHtmlCio(r.originalProject || "—")}</b>${r.originalLocation ? " · " + escapeHtmlCio(r.originalLocation) : ""} · Returned ${escapeHtmlCio(date || "—")}${by}</div>
+          ${r.returnNotes ? `<div class="meta ret-notes">📝 ${escapeHtmlCio(r.returnNotes)}</div>` : ""}
+        </div>
+        <div class="archived-item-actions">
+          <button class="restore-btn ret-restore-btn" data-id="${escapeHtmlCio(r.id)}" ${off ? "disabled" : ""} title="${escapeHtmlCio(tip)}">↩ Restore</button>
+        </div>
+      </div>`;
+  }).join("");
+  const empty = all.length === 0
+    ? `<div class="archived-item"><div class="meta">Nothing returned yet. Tick devices in a project and press “Return to client”.</div></div>`
+    : (shown.length === 0 ? `<div class="archived-item"><div class="meta">No returned devices match the search.</div></div>` : "");
+  const notice = off ? `<div class="archived-item"><div class="meta">Returned list not set up yet — Restore is off until the Excel side is ready.</div></div>` : "";
+  return `
+    <div class="archived-panel returned-panel${collapsed ? " collapsed" : ""}">
+      <div class="archived-panel-head" id="returnedToggle">
+        <span>${RETURNED_LABEL} (${all.length})</span>
+        <span class="archived-toggle">${collapsed ? "▸" : "▾"}</span>
+      </div>
+      ${notice}${items}${empty}
+    </div>
+  `;
+}
+
+function wireReturnControls(container){
+  container.querySelectorAll(".rtc-all").forEach(cb => {
+    if (cb.getAttribute("data-state") === "some") cb.indeterminate = true;
+    cb.addEventListener("click", e => e.stopPropagation());
+    cb.addEventListener("change", () => {
+      const bucket = cb.getAttribute("data-bucket");
+      const q = document.getElementById("search").value.trim().toLowerCase();
+      const ids = state.devices.filter(d => d.bucket === bucket && matchesQuery(d, q)).map(d => String(d.id));
+      const allOn = ids.length > 0 && ids.every(id => rtcSelected.has(id));
+      ids.forEach(id => { if (allOn) rtcSelected.delete(id); else rtcSelected.add(id); });
+      render();
+    });
+  });
+  container.querySelectorAll(".rtc-btn").forEach(btn => {
+    btn.addEventListener("click", () => openReturnModal("return", btn.getAttribute("data-bucket")));
+  });
+  container.querySelectorAll(".rtc-clear").forEach(btn => {
+    btn.addEventListener("click", () => {
+      rtcSelectedIn(btn.getAttribute("data-bucket")).forEach(id => rtcSelected.delete(id));
+      render();
+    });
+  });
+  container.querySelectorAll(".rtc-migrate-btn").forEach(btn => {
+    btn.addEventListener("click", () => openReturnModal("migrate", btn.getAttribute("data-bucket")));
+  });
+  container.querySelectorAll(".ret-restore-btn").forEach(btn => {
+    btn.addEventListener("click", () => restoreReturnedDevice(btn.getAttribute("data-id")));
+  });
+  const toggle = container.querySelector("#returnedToggle");
+  if (toggle) toggle.addEventListener("click", () => {
+    // A personal view preference: kept in this browser only, no Excel save.
+    state.returnedCollapsed = !state.returnedCollapsed;
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (err){}
+    render();
+  });
+}
+
+// Shared ActivityLog gets these one at a time rather than as a burst of
+// parallel requests (a migration can be 30+ entries). Same fire-and-forget,
+// no-retry behaviour as every other log entry.
+async function pushLogEntriesInOrder(entries){
+  for (const entry of entries){ await pushLogEntryToExcel(entry); }
+}
+
+// Moves devices out of state.devices into state.returned and writes a
+// "move" log entry for each, same shape as a drag-drop move. Caller saves.
+function moveDevicesToReturned(ids, meta){
+  const idSet = new Set(ids.map(String));
+  const moving = state.devices.filter(d => idSet.has(String(d.id)));
+  const ts = new Date().toLocaleString();
+  const entries = [];
+  moving.forEach(d => {
+    state.returned.push(returnedRecordFromDevice(d, meta));
+    markEdited(String(d.id));
+    rtcSelected.delete(String(d.id));
+    const entry = { ts, type: "move", tag: d.serial, deviceId: d.id, from: d.bucket, to: RETURNED_LABEL, model: d.model };
+    logActivity(entry, { holdUntilSaved: true });
+    entries.push(entry);
+  });
+  state.devices = state.devices.filter(d => !idSet.has(String(d.id)));
+  return entries;
+}
+
+let rtcModalCtx = null; // { mode: "return" | "migrate", bucket, ids }
+function openReturnModal(mode, bucket){
+  if (!returnsActive) return;
+  if (mode === "migrate" && !hwIsAdmin()) return;
+  const ids = mode === "migrate"
+    ? state.devices.filter(d => d.bucket === bucket).map(d => String(d.id))
+    : rtcSelectedIn(bucket);
+  if (!ids.length) return;
+  rtcModalCtx = { mode, bucket, ids };
+  const devs = ids.map(id => state.devices.find(d => String(d.id) === id)).filter(Boolean);
+  const n = devs.length;
+  const plural = n === 1 ? "device" : "devices";
+  document.getElementById("rtc-title").textContent = mode === "migrate" ? "Move to Returned to Client" : "Return to client";
+  const blockers = rtcArchiveBlockers(bucket);
+  document.getElementById("rtc-sub").innerHTML = mode === "migrate"
+    ? `Moves all <b>${n}</b> ${plural} from <b>${escapeHtmlCio(bucket)}</b> into the Returned to Client list, dated today and noted “${RETURN_MIGRATION_NOTE}”.${blockers ? " The project stays open because it still has accessories or props." : " The project is then archived."} Each one can be restored later.`
+    : `<b>${n}</b> ${plural} from <b>${escapeHtmlCio(bucket)}</b> will leave active inventory and move to the Returned to Client list. Each one can be restored later.`;
+  document.getElementById("rtc-list").innerHTML = devs.map(d =>
+    `<div>• ${escapeHtmlCio(d.serial)} · ${escapeHtmlCio(d.tag)} · <span style="color:var(--sub);">${escapeHtmlCio(d.model)}</span></div>`).join("");
+  document.getElementById("rtc-fields").style.display = mode === "migrate" ? "none" : "";
+  document.getElementById("rtc-date").value = rtcTodayIso();
+  document.getElementById("rtc-by").value = rtcCurrentUserName();
+  document.getElementById("rtc-notes").value = "";
+  document.getElementById("rtc-error").textContent = "";
+  document.getElementById("rtc-ok").textContent = mode === "migrate" ? `Move ${n} ${plural}` : `Return ${n} ${plural}`;
+  document.getElementById("returnToClientBackdrop").classList.add("open");
+}
+function closeReturnModal(){
+  rtcModalCtx = null;
+  document.getElementById("returnToClientBackdrop").classList.remove("open");
+}
+function confirmReturnModal(){
+  const ctx = rtcModalCtx;
+  if (!ctx) return;
+  const errEl = document.getElementById("rtc-error");
+  if (!returnsActive){ errEl.textContent = "Returned list not set up yet."; return; }
+  if (ctx.mode === "migrate"){
+    closeReturnModal();
+    migrateWorkaroundProject(ctx.bucket);
+    return;
+  }
+  const returnedAt = document.getElementById("rtc-date").value.trim();
+  const returnedBy = document.getElementById("rtc-by").value.trim();
+  const returnNotes = document.getElementById("rtc-notes").value.trim();
+  if (!returnedAt){ errEl.textContent = "Pick the return date."; return; }
+  if (!returnedBy){ errEl.textContent = "Enter who returned them."; return; }
+  closeReturnModal();
+  const entries = moveDevicesToReturned(ctx.ids, { returnedAt, returnedBy, returnNotes });
+  if (!entries.length) return;
+  save();
+  render();
+  renderUnsavedBanner();
+  pushLogEntriesInOrder(entries);
+}
+
+// Everything in the stand-in project goes to the Returned list and the
+// project is archived the same way doArchive does it — all in one save.
+function migrateWorkaroundProject(bucket){
+  if (!returnsActive || !hwIsAdmin() || bucket !== RETURN_WORKAROUND_PROJECT) return;
+  const ids = state.devices.filter(d => d.bucket === bucket).map(d => String(d.id));
+  if (!ids.length) return;
+  const entries = moveDevicesToReturned(ids, {
+    returnedAt: rtcTodayIso(), returnedBy: rtcCurrentUserName(), returnNotes: RETURN_MIGRATION_NOTE
+  });
+  if (rtcArchiveBlockers(bucket) === 0 && state.buckets.includes(bucket)){
+    state.buckets = state.buckets.filter(b => b !== bucket);
+    state.archived.push({ name: bucket, archivedAt: new Date().toLocaleString() });
+    if (state.featured === bucket) state.featured = MASTER;
+    const archiveEntry = { ts: new Date().toLocaleString(), type: "archive", tag: bucket, from: "Active", to: "Archived" };
+    logActivity(archiveEntry, { holdUntilSaved: true });
+    entries.push(archiveEntry);
+  }
+  save();
+  render();
+  renderUnsavedBanner();
+  pushLogEntriesInOrder(entries);
+}
+
+// Back into the original project as In stock, or Master Inventory when that
+// project is archived or gone.
+function restoreReturnedDevice(id){
+  if (!returnsActive) return;
+  const r = (state.returned || []).find(x => String(x.id) === String(id));
+  if (!r) return;
+  if (r.serial && r.serial !== "—"){
+    const dup = state.devices.find(d => d.serial && d.serial.trim().toLowerCase() === r.serial.trim().toLowerCase());
+    if (dup){
+      alert(`Serial "${r.serial}" is already active as ${dup.model}${dup.tag && dup.tag !== "—" ? " (" + dup.tag + ")" : ""} in ${dup.bucket}. Remove that copy first, then restore.`);
+      return;
+    }
+  }
+  const target = rtcRestoreTarget(r);
+  const locs = state.locations[target] || [];
+  const location = locs.includes(r.originalLocation) ? r.originalLocation : (locs[0] || "");
+  let newId = String(r.id);
+  if (state.devices.some(d => String(d.id) === newId)){
+    newId = Date.now().toString();
+    while (state.devices.some(d => String(d.id) === newId) || state.returned.some(x => String(x.id) === newId)) newId = String(Number(newId) + 1);
+  }
+  state.devices.push({
+    id: newId, tag: r.tag || "—", model: r.model, serial: r.serial || "—", status: "instock",
+    bucket: target, location, kit: r.kit || "", notes: (r.notes || []).slice()
+  });
+  state.returned = state.returned.filter(x => x !== r);
+  markEdited(newId);
+  if (newId !== String(r.id)) markEdited(String(r.id));
+  logActivity({ ts: new Date().toLocaleString(), type: "move", tag: r.serial, deviceId: newId, from: RETURNED_LABEL, to: target, model: r.model });
+  save();
+  render();
+  renderUnsavedBanner();
+}
+
+document.getElementById("rtc-cancel").addEventListener("click", closeReturnModal);
+document.getElementById("rtc-ok").addEventListener("click", confirmReturnModal);
 
 function renderModelSummary(){
   const modes = state.viewModes || ["hardware"];
@@ -5160,9 +5664,18 @@ document.getElementById("importFile").addEventListener("change", e => {
       // Recent Activity same as one added through the "+ Asset" modal would.
       const previousDeviceIds = new Set(state.devices.map(d => d.id));
       const previousLog = state.log || [];
+      const previousReturned = state.returned || [];
       state = parsed;
       if (!state.log || state.log.length === 0) state.log = previousLog;
+      // Older exports have no "returned" list. Carry the current one forward
+      // (like the log above) instead of treating every returned device as
+      // gone; a device the file lists as active wins over its returned copy.
+      if (!Array.isArray(state.returned)) state.returned = previousReturned;
       normalizeState();
+      {
+        const liveIds = new Set(state.devices.map(d => String(d.id)));
+        state.returned = state.returned.filter(r => !liveIds.has(String(r.id)));
+      }
       const newlyAddedDevices = state.devices.filter(d => !previousDeviceIds.has(d.id));
       newlyAddedDevices.forEach(d => logAddedDevice(d.id, d.tag, d.model, d.serial, d.bucket));
       save(); render();
