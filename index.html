@@ -66,6 +66,7 @@
   .qm-suggestions .item:hover{background:var(--c-violet-soft);}
   .qm-suggestions .item b{color:var(--ink);}
   .qm-suggestions .item .where{color:var(--sub);}
+  button.qm-return{background:var(--c-pink);border-color:var(--c-pink);color:#fff;}
   .qm-feedback{font-size:12.5px;margin-top:8px;}
   .qm-feedback.ok{color:var(--st-inuse);}
   .qm-feedback.err{color:var(--st-broken);}
@@ -523,6 +524,15 @@
   .restore-btn:hover{filter:brightness(0.97);}
   .restore-btn:disabled{opacity:.45;cursor:not-allowed;filter:none;}
   /* Returned to Client: row checkboxes, bulk bar, returned list, migration banner */
+  .rtc-toolbar{display:flex;justify-content:flex-end;margin:0 0 12px;}
+  .rtc-toolbar.on{position:sticky;top:0;z-index:20;}
+  .rtc-mode-btn{border-color:var(--c-pink);color:var(--c-pink);background:var(--c-pink-soft);font-weight:600;}
+  .rtc-modebar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;width:100%;padding:9px 14px;background:var(--c-pink-soft);border:1px solid var(--c-pink);border-left:4px solid var(--c-pink);border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,.12);font-size:12.5px;}
+  .rtc-modebar .rtc-mode-label{font-weight:700;color:var(--c-pink);}
+  .rtc-modebar .rtc-count{font-weight:700;}
+  .rtc-modebar .rtc-hint{margin-right:auto;}
+  .rtc-go{background:var(--c-pink);border-color:var(--c-pink);color:#fff;font-weight:600;}
+  .rtc-go:disabled{opacity:.45;cursor:not-allowed;}
   .rtc-check{margin:0;cursor:pointer;width:13px;height:13px;accent-color:var(--c-violet);vertical-align:middle;}
   .row .handle .rtc-check,.col-labels .rtc-check{display:block;}
   .rtc-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:7px 16px;background:var(--c-violet-soft);border-top:1px solid var(--border);font-size:12px;}
@@ -537,6 +547,38 @@
   .returned-item .ret-line{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
   .returned-item .ret-notes{white-space:normal;margin-top:2px;}
   .returned-item .ret-model{color:var(--sub);}
+  .returned-panel .archived-panel-head{border-bottom:none;}
+  /* Returned to Client tab */
+  .ret-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:16px;}
+  .ret-kpi{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:14px 16px;min-width:0;}
+  .ret-kpi.accent{background:linear-gradient(135deg,var(--c-violet-soft),var(--panel));}
+  .ret-kpi .l{font-size:11px;font-weight:700;color:var(--sub);text-transform:uppercase;letter-spacing:.04em;}
+  .ret-kpi .v{font-size:28px;font-weight:700;margin-top:4px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .ret-kpi.accent .v{color:var(--c-violet);}
+  .ret-kpi .v.txt{font-size:20px;padding:5px 0 3px;}
+  .ret-kpi .s{font-size:11.5px;color:var(--sub);}
+  .ret-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:16px;align-items:start;}
+  .ret-cols .model-summary{margin-bottom:0;}
+  .ret-filters{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px;}
+  .ret-filters .tab-btn{border-radius:999px;border:1px solid var(--border);}
+  .ret-filters .tab-btn.active{border-color:transparent;}
+  .ret-bar{display:grid;grid-template-columns:minmax(70px,130px) minmax(0,1fr) 30px;gap:10px;align-items:center;font-size:13px;margin:10px 0;}
+  .ret-bar .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .ret-bar .ct{text-align:right;font-weight:700;}
+  .ret-track{display:flex;height:14px;border-radius:999px;overflow:hidden;min-width:6px;}
+  .ret-track span{display:block;height:100%;}
+  .ret-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--sub);margin-top:14px;}
+  .ret-legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px;}
+  .ret-grp{border-top:1px solid var(--border);}
+  .ret-grp-h{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 6px;font-weight:600;font-size:13.5px;cursor:pointer;user-select:none;}
+  .ret-grp-h:hover{background:var(--hover-bg);}
+  .ret-grp-h .car{color:var(--sub);display:inline-block;width:14px;}
+  .ret-grp-h .meta{font-size:11.5px;color:var(--sub);font-weight:400;}
+  .ret-grp-h .count-pill{margin-left:6px;font-size:11px;padding:1px 9px;}
+  .ret-grp .model-table{margin-bottom:10px;}
+  .ret-grp .model-table td{vertical-align:top;}
+  .ret-grp .model-table td.ret-notes-cell{white-space:normal;color:var(--sub);font-size:12px;min-width:90px;}
+  @media (max-width:1000px){.ret-cols{grid-template-columns:1fr;}.ret-kpis{grid-template-columns:repeat(2,minmax(0,1fr));}}
   .rtc-migrate{margin:10px 16px 4px;padding:10px 12px;border:1px solid var(--c-violet);border-left:4px solid var(--c-violet);border-radius:8px;background:var(--c-violet-soft);display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;}
   .rtc-migrate-title{font-weight:700;font-size:12.5px;color:var(--ink);}
   .rtc-migrate-sub{font-size:11.5px;color:var(--sub);margin-top:2px;line-height:1.4;}
@@ -897,6 +939,7 @@
     <button class="page-nav-btn active" type="button" data-page-tab="inventory">Hardware Management</button>
     <button class="page-nav-btn" type="button" data-page-tab="checkinout">Check In/Out</button>
     <button class="page-nav-btn" type="button" data-page-tab="fedex">FedEx Tracker</button>
+    <button class="page-nav-btn" type="button" data-page-tab="returned" style="display:none;">↩ Returned to Client</button>
   </nav>
 
   <div class="page-section" id="page-section-inventory" data-page-section="inventory">
@@ -914,6 +957,7 @@
       </div>
       <select id="qm-dest"></select>
       <select id="qm-location"></select>
+      <input type="text" id="qm-return-notes" maxlength="120" placeholder="Return notes (optional)" style="display:none;">
       <button id="qm-move-btn" class="primary">Move</button>
     </div>
     <div class="qm-feedback" id="qm-feedback"></div>
@@ -953,6 +997,17 @@
         <tbody id="prop-model-table-body"></tbody>
         <tfoot id="prop-model-table-foot"></tfoot>
       </table>
+    </div>
+  </div>
+
+  <div class="rtc-toolbar" id="rtc-toolbar" style="display:none;">
+    <button type="button" class="rtc-mode-btn" id="rtc-mode-btn" title="Tick devices to return them to the client">↩ Return devices</button>
+    <div class="rtc-modebar" id="rtc-modebar" style="display:none;">
+      <span class="rtc-mode-label">↩ Return mode</span>
+      <span class="rtc-hint">Tick the devices to return to the client.</span>
+      <span class="rtc-count" id="rtc-sel-count">0 selected</span>
+      <button type="button" class="rtc-go" id="rtc-go-btn">↩ Return to client</button>
+      <button type="button" class="rtc-clear" id="rtc-cancel-mode">Cancel</button>
     </div>
   </div>
 
@@ -1064,6 +1119,8 @@
       </details>
     </div>
   </div>
+
+  <div class="page-section" id="page-section-returned" data-page-section="returned" style="display:none;"></div>
 
   <div class="page-section" id="page-section-fedex" data-page-section="fedex" style="display:none;">
     <div class="fdx-wrap">
@@ -1849,7 +1906,7 @@ const ICON_HW = `<svg viewBox="0 0 24 24" width="14" height="14" fill="none" str
 // closing exactly the gap that let an old, unpatched tab keep silently
 // wiping Excel even after lastKnownGoodCounts/looksLikeBrokenEmptyRead were
 // added to fix that failure mode for any *newly loaded* tab.
-const APP_VERSION = "2026-12-15-1";
+const APP_VERSION = "2026-12-15-2";
 let versionStale = false;
 
 const EXCEL_LOAD_URL = "https://default9b415834803a4da0afdcfe6b1d52d6.49.environment.api.powerplatform.com:443/powerautomate/automations/direct/workflows/d685d4ce87b14c37897baef1d30041eb/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=tqZieZYCMgpC5imEh0w2ObioFk9tXOiTHPB-3nYmGk0";
@@ -2687,6 +2744,8 @@ var returnsActive = false;
 var lastKnownReturnIds = new Set();
 // Device ids ticked in project panels. Not saved anywhere.
 var rtcSelected = new Set();
+// Selection mode: checkboxes + the return bar only show while this is on.
+var rtcMode = false;
 const RETURNED_LABEL = "Returned to Client";
 // The stand-in project people used before this list existed.
 const RETURN_WORKAROUND_PROJECT = "Returned To Client";
@@ -3538,7 +3597,7 @@ function rowHTML(d, compact, locs){
   const locCell = hasLocs ? `<select class="loc-select" data-id="${d.id}">${locOptions(locs, d.location)}</select>` : "";
   return `
     <div class="row ${sizeClass}" draggable="true" data-id="${d.id}">
-      <span class="handle"><input type="checkbox" class="rtc-check" data-id="${d.id}" ${rtcSelected.has(String(d.id)) ? "checked" : ""} title="Select" aria-label="Select ${d.serial}"></span>
+      <span class="handle">${rtcMode ? `<input type="checkbox" class="rtc-check" data-id="${d.id}" ${rtcSelected.has(String(d.id)) ? "checked" : ""} title="Select" aria-label="Select ${d.serial}">` : ""}</span>
       <span class="cell serial dd-open" data-id="${d.id}" title="View history &amp; notes for ${d.serial}">${d.serial}</span>
       <span class="cell tag" title="${d.tag}">${d.tag}${d.kit ? `<span class="kit-badge" title="Part of ${d.kit}">🧩${d.kit}</span>` : ""}${d.notes && d.notes.length ? `<span class="note-badge">📝${d.notes.length}</span>` : ""}</span>
       ${modelCell}
@@ -3938,6 +3997,7 @@ function renderPropRows(containerEl, props, locs, compact, bucket){
 function render(){
   const q = document.getElementById("search").value.trim().toLowerCase();
 
+  if (!returnsActive) rtcMode = false;
   // Forget ticks for devices that are gone (returned, deleted, or merged away).
   {
     const liveIds = new Set(state.devices.map(d => String(d.id)));
@@ -3982,7 +4042,6 @@ function render(){
     ${rtcMigrateBannerHTML(mainBucket)}
     ${showHW ? `
       <div class="section-head">${ICON_HW} Hardware <span class="tab-count">${mainDevices.length}</span></div>
-      ${rtcBarHTML(mainBucket, false)}
       <div class="drop-target" data-bucket="${mainBucket}" data-kind="hardware">⬇ Drop hardware here to move into ${mainBucket}</div>
       <div class="col-labels full${mainHasLocs ? " loc" : ""}">${rtcSelectAllHTML(mainBucket, mainDevices)}${sortLabel("serial","Serial")}${sortLabel("tag","Tag")}${sortLabel("model","Model")}${sortLabel("status","Status")}${mainHasLocs ? "<span>Location</span>" : ""}</div>
       <div class="rows-list" id="main-rows"></div>
@@ -4037,7 +4096,6 @@ function render(){
         ${rtcMigrateBannerHTML(b)}
         ${showHW ? `
           <div class="section-head compact">${ICON_HW} <span class="tab-count">${count}</span></div>
-          ${rtcBarHTML(b, true)}
           <div class="drop-target" data-bucket="${b}" data-kind="hardware">⬇ Drop hardware here</div>
           <div class="col-labels compact${bHasLocs ? " loc" : ""}">${rtcSelectAllHTML(b, bDevices)}${sortLabel("serial","Serial")}${sortLabel("tag","Tag")}${sortLabel("status","Status")}${bHasLocs ? "<span>Location</span>" : ""}</div>
           <div class="rows-list" data-bucket="${b}" data-kind="hardware"></div>
@@ -4106,6 +4164,8 @@ function render(){
   renderLog();
   qmRefreshDest();
   renderModelSummary();
+  renderReturnsTab();
+  renderRtcToolbar();
 }
 
 function archivedSectionHTML(){
@@ -4136,24 +4196,35 @@ function rtcSelectedIn(bucket){
 }
 
 function rtcSelectAllHTML(bucket, devices){
-  if (!devices.length) return "<span></span>";
+  if (!devices.length || !rtcMode) return "<span></span>";
   const sel = devices.filter(d => rtcSelected.has(String(d.id))).length;
   const st = sel === 0 ? "none" : sel === devices.length ? "all" : "some";
   return `<span><input type="checkbox" class="rtc-check rtc-all" data-bucket="${escapeHtmlCio(bucket)}" data-state="${st}" ${st === "all" ? "checked" : ""} title="Select all shown" aria-label="Select all shown in ${escapeHtmlCio(bucket)}"></span>`;
 }
 
-function rtcBarHTML(bucket, compact){
-  const n = rtcSelectedIn(bucket).length;
-  if (!n) return "";
-  const off = !returnsActive;
-  return `
-    <div class="rtc-bar${compact ? " compact" : ""}">
-      <span class="rtc-count">${n} selected</span>
-      <button class="rtc-btn" data-bucket="${escapeHtmlCio(bucket)}" ${off ? "disabled" : ""} title="${off ? "Returned list not set up yet" : "Move the selected devices to Returned to Client"}">↩ Return to client</button>
-      ${off ? `<span class="rtc-hint">Returned list not set up yet</span>` : ""}
-      <button class="rtc-clear" data-bucket="${escapeHtmlCio(bucket)}">Clear</button>
-    </div>`;
+// Selection mode: the toolbar above the lists holds the toggle and, while on,
+// the sticky return bar (works across every project's selection).
+function rtcSelectedAll(){
+  return state.devices.filter(d => rtcSelected.has(String(d.id))).map(d => String(d.id));
 }
+function rtcSetMode(on){
+  rtcMode = !!on;
+  if (!rtcMode) rtcSelected.clear();
+  render();
+}
+function renderRtcToolbar(){
+  const tb = document.getElementById("rtc-toolbar");
+  tb.style.display = returnsActive ? "" : "none";
+  tb.classList.toggle("on", rtcMode);
+  document.getElementById("rtc-mode-btn").style.display = rtcMode ? "none" : "";
+  document.getElementById("rtc-modebar").style.display = rtcMode ? "" : "none";
+  const n = rtcSelectedAll().length;
+  document.getElementById("rtc-sel-count").textContent = n + " selected";
+  document.getElementById("rtc-go-btn").disabled = n === 0;
+}
+document.getElementById("rtc-mode-btn").addEventListener("click", () => rtcSetMode(true));
+document.getElementById("rtc-cancel-mode").addEventListener("click", () => rtcSetMode(false));
+document.getElementById("rtc-go-btn").addEventListener("click", () => openReturnModal("return", null));
 
 function rtcArchiveBlockers(bucket){
   return state.accessories.filter(a => a.bucket === bucket).length + state.props.filter(p => p.bucket === bucket).length;
@@ -4182,48 +4253,136 @@ function rtcRestoreTarget(r){
   return state.buckets.includes(r.originalProject) ? r.originalProject : MASTER;
 }
 
+// The full returned list now lives in the "Returned to Client" tab; the
+// sidebar only keeps a small link to it.
 function returnedSectionHTML(q){
-  const all = state.returned || [];
-  if (!returnsActive && all.length === 0) return "";
-  const collapsed = state.returnedCollapsed;
-  const shown = all
-    .filter(r => !q || [r.tag, r.model, r.serial, r.originalProject, r.returnedBy, r.returnNotes].join(" ").toLowerCase().includes(q))
-    .slice()
-    .sort((a, b) => formatReturnDate(b.returnedAt).localeCompare(formatReturnDate(a.returnedAt)) || String(a.serial).localeCompare(String(b.serial)));
-  const off = !returnsActive;
-  const items = shown.map(r => {
-    const target = rtcRestoreTarget(r);
-    const toOriginal = target === r.originalProject;
-    const tip = off ? "Returned list not set up yet"
-      : toOriginal ? `Put back in ${r.originalProject} as In stock`
-      : `${r.originalProject || "Its project"} is archived or gone — goes to ${MASTER} as In stock`;
-    const by = r.returnedBy ? ` by ${escapeHtmlCio(r.returnedBy)}` : "";
-    const date = formatReturnDate(r.returnedAt);
-    return `
-      <div class="archived-item returned-item">
-        <div class="ret-main">
-          <div class="ret-line"><b>${escapeHtmlCio(r.serial)}</b> · ${escapeHtmlCio(r.tag)} · <span class="ret-model">${escapeHtmlCio(r.model)}</span></div>
-          <div class="meta">From <b>${escapeHtmlCio(r.originalProject || "—")}</b>${r.originalLocation ? " · " + escapeHtmlCio(r.originalLocation) : ""} · Returned ${escapeHtmlCio(date || "—")}${by}</div>
-          ${r.returnNotes ? `<div class="meta ret-notes">📝 ${escapeHtmlCio(r.returnNotes)}</div>` : ""}
-        </div>
-        <div class="archived-item-actions">
-          <button class="restore-btn ret-restore-btn" data-id="${escapeHtmlCio(r.id)}" ${off ? "disabled" : ""} title="${escapeHtmlCio(tip)}">↩ Restore</button>
-        </div>
-      </div>`;
-  }).join("");
-  const empty = all.length === 0
-    ? `<div class="archived-item"><div class="meta">Nothing returned yet. Tick devices in a project and press “Return to client”.</div></div>`
-    : (shown.length === 0 ? `<div class="archived-item"><div class="meta">No returned devices match the search.</div></div>` : "");
-  const notice = off ? `<div class="archived-item"><div class="meta">Returned list not set up yet — Restore is off until the Excel side is ready.</div></div>` : "";
+  if (!returnsActive) return "";
   return `
-    <div class="archived-panel returned-panel${collapsed ? " collapsed" : ""}">
-      <div class="archived-panel-head" id="returnedToggle">
-        <span>${RETURNED_LABEL} (${all.length})</span>
-        <span class="archived-toggle">${collapsed ? "▸" : "▾"}</span>
+    <div class="archived-panel returned-panel">
+      <div class="archived-panel-head ret-open-tab" title="Open the Returned to Client tab">
+        <span>${RETURNED_LABEL} (${(state.returned || []).length})</span>
+        <span class="archived-toggle">View ↗</span>
       </div>
-      ${notice}${items}${empty}
     </div>
   `;
+}
+
+// --- Returned to Client tab ---
+var retRange = "all"; // "all" | "month" | "90d" — view only, not saved
+const retExpanded = new Set(); // project groups left open — view only
+const RET_PALETTE = ["#6d28d9","#ec4899","#2563eb","#16a34a","#a16207","#0891b2","#dc2626"];
+const RET_OTHER = "#9c98b0";
+
+function retIso(d){
+  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+}
+function retInRange(r, range){
+  if (range === "all") return true;
+  const d = formatReturnDate(r.returnedAt);
+  if (!/^\d{4}-\d{2}-\d{2}/.test(d)) return false;
+  if (range === "month") return d.slice(0, 7) === rtcTodayIso().slice(0, 7);
+  const cut = new Date(); cut.setDate(cut.getDate() - 90);
+  return d.slice(0, 10) >= retIso(cut);
+}
+
+function renderReturnsTab(){
+  const btn = document.querySelector('#page-tabs [data-page-tab="returned"]');
+  const sec = document.getElementById("page-section-returned");
+  if (!btn || !sec) return;
+  btn.style.display = returnsActive ? "" : "none";
+  if (!returnsActive){
+    sec.innerHTML = "";
+    if (btn.classList.contains("active")) switchPageTab("inventory");
+    return;
+  }
+  const q = document.getElementById("search").value.trim().toLowerCase();
+  const all = state.returned || [];
+  const rows = all
+    .filter(r => retInRange(r, retRange))
+    .filter(r => !q || [r.tag, r.model, r.serial, r.originalProject, r.returnedBy, r.returnNotes].join(" ").toLowerCase().includes(q))
+    .sort((a, b) => formatReturnDate(b.returnedAt).localeCompare(formatReturnDate(a.returnedAt)) || String(a.serial).localeCompare(String(b.serial)));
+
+  // Model colours are fixed by overall count so they don't shift with the filter.
+  const overall = {};
+  all.forEach(r => { overall[r.model] = (overall[r.model] || 0) + 1; });
+  const modelOrder = Object.keys(overall).sort((a, b) => overall[b] - overall[a] || a.localeCompare(b));
+  const colorOf = m => { const i = modelOrder.indexOf(m); return i >= 0 && i < RET_PALETTE.length ? RET_PALETTE[i] : RET_OTHER; };
+
+  const groups = {};
+  rows.forEach(r => { (groups[r.originalProject || "—"] = groups[r.originalProject || "—"] || []).push(r); });
+  const names = Object.keys(groups).sort((a, b) => groups[b].length - groups[a].length || a.localeCompare(b, undefined, { sensitivity: "base" }));
+
+  const modelCounts = {};
+  rows.forEach(r => { modelCounts[r.model] = (modelCounts[r.model] || 0) + 1; });
+  const topModel = Object.keys(modelCounts).sort((a, b) => modelCounts[b] - modelCounts[a] || a.localeCompare(b))[0];
+  const thisMonth = rows.filter(r => retInRange(r, "month")).length;
+
+  const kpi = (cls, label, val, sub, txt) => `<div class="ret-kpi${cls}"><div class="l">${label}</div><div class="v${txt ? " txt" : ""}">${val}</div><div class="s">${sub}</div></div>`;
+  const kpis = `<div class="ret-kpis">
+    ${kpi(" accent", "Total returned", rows.length, "across all projects")}
+    ${kpi("", "Projects", names.length, "with returned devices")}
+    ${kpi("", "Returned this month", thisMonth, "by return date")}
+    ${kpi("", "Most-returned model", topModel ? escapeHtmlCio(topModel) : "—", topModel ? modelCounts[topModel] + " device" + (modelCounts[topModel] === 1 ? "" : "s") : "no returns", true)}
+  </div>`;
+
+  const maxN = names.length ? groups[names[0]].length : 1;
+  const bars = names.map(n => {
+    const g = groups[n], mc = {};
+    g.forEach(r => { mc[r.model] = (mc[r.model] || 0) + 1; });
+    const segs = Object.keys(mc).sort((a, b) => mc[b] - mc[a] || a.localeCompare(b))
+      .map(m => `<span style="width:${mc[m] / g.length * 100}%;background:${colorOf(m)}" title="${escapeHtmlCio(m)}: ${mc[m]}"></span>`).join("");
+    return `<div class="ret-bar"><span class="nm" title="${escapeHtmlCio(n)}">${escapeHtmlCio(n)}</span><div class="ret-track" style="width:${g.length / maxN * 100}%">${segs}</div><span class="ct">${g.length}</span></div>`;
+  }).join("");
+  const legend = Object.keys(modelCounts).sort((a, b) => modelCounts[b] - modelCounts[a] || a.localeCompare(b))
+    .map(m => `<span><i style="background:${colorOf(m)}"></i>${escapeHtmlCio(m)}</span>`).join("");
+
+  const ranges = [["all", "All time"], ["month", "This month"], ["90d", "Last 90 days"]];
+  const groupsHTML = names.map(n => {
+    const g = groups[n];
+    const open = retExpanded.has(n) || !!q;
+    const last = g.map(r => formatReturnDate(r.returnedAt)).sort().pop();
+    const body = open ? `
+      <table class="model-table"><thead><tr><th>Tag</th><th>Model</th><th>Serial</th><th>Location</th><th>Returned</th><th>By</th><th>Notes</th><th></th></tr></thead><tbody>
+      ${g.map(r => {
+        const toOriginal = rtcRestoreTarget(r) === r.originalProject;
+        const tip = toOriginal ? `Put back in ${r.originalProject} as In stock`
+          : `${r.originalProject || "Its project"} is archived or gone — goes to ${MASTER} as In stock`;
+        return `<tr>
+          <td>${escapeHtmlCio(r.tag)}</td><td>${escapeHtmlCio(r.model)}</td><td>${escapeHtmlCio(r.serial)}</td>
+          <td>${escapeHtmlCio(r.originalLocation || "—")}</td><td>${escapeHtmlCio(formatReturnDate(r.returnedAt) || "—")}</td>
+          <td>${escapeHtmlCio(r.returnedBy || "—")}</td><td class="ret-notes-cell">${escapeHtmlCio(r.returnNotes)}</td>
+          <td class="num"><button class="restore-btn ret-restore-btn" data-id="${escapeHtmlCio(r.id)}" title="${escapeHtmlCio(tip)}">↩ Restore</button></td>
+        </tr>`;
+      }).join("")}</tbody></table>` : "";
+    return `<div class="ret-grp"><div class="ret-grp-h" data-ret-proj="${escapeHtmlCio(n)}"><span><span class="car">${open ? "▾" : "▸"}</span>${escapeHtmlCio(n)}<span class="count-pill">${g.length}</span></span><span class="meta">Last returned ${escapeHtmlCio(last || "—")}</span></div>${body}</div>`;
+  }).join("");
+  const empty = all.length === 0 ? "Nothing returned yet. Tick devices in a project and press “Return to client”."
+    : rows.length === 0 ? "No returned devices match the current filter or search." : "";
+
+  sec.innerHTML = `
+    <div class="ret-filters" id="ret-range">${ranges.map(([k, l]) => `<button class="tab-btn${retRange === k ? " active" : ""}" data-ret-range="${k}">${l}</button>`).join("")}</div>
+    ${kpis}
+    <div class="ret-cols">
+      <div class="model-summary"><h3>Returned by project</h3>
+        <div class="qm-hint" style="margin:-4px 0 6px;">Bar = devices returned; colours = model mix.</div>
+        ${bars || `<div class="empty-hint small">${empty}</div>`}
+        ${legend ? `<div class="ret-legend">${legend}</div>` : ""}
+      </div>
+      <div class="model-summary"><h3>Devices by project</h3>
+        ${groupsHTML || `<div class="empty-hint small">${empty}</div>`}
+      </div>
+    </div>`;
+
+  sec.querySelectorAll("[data-ret-range]").forEach(b => b.addEventListener("click", () => {
+    retRange = b.getAttribute("data-ret-range");
+    renderReturnsTab();
+  }));
+  sec.querySelectorAll("[data-ret-proj]").forEach(h => h.addEventListener("click", () => {
+    const n = h.getAttribute("data-ret-proj");
+    if (retExpanded.has(n)) retExpanded.delete(n); else retExpanded.add(n);
+    renderReturnsTab();
+  }));
+  sec.querySelectorAll(".ret-restore-btn").forEach(b => b.addEventListener("click", () => restoreReturnedDevice(b.getAttribute("data-id"))));
 }
 
 function wireReturnControls(container){
@@ -4239,27 +4398,11 @@ function wireReturnControls(container){
       render();
     });
   });
-  container.querySelectorAll(".rtc-btn").forEach(btn => {
-    btn.addEventListener("click", () => openReturnModal("return", btn.getAttribute("data-bucket")));
-  });
-  container.querySelectorAll(".rtc-clear").forEach(btn => {
-    btn.addEventListener("click", () => {
-      rtcSelectedIn(btn.getAttribute("data-bucket")).forEach(id => rtcSelected.delete(id));
-      render();
-    });
-  });
   container.querySelectorAll(".rtc-migrate-btn").forEach(btn => {
     btn.addEventListener("click", () => openReturnModal("migrate", btn.getAttribute("data-bucket")));
   });
-  container.querySelectorAll(".ret-restore-btn").forEach(btn => {
-    btn.addEventListener("click", () => restoreReturnedDevice(btn.getAttribute("data-id")));
-  });
-  const toggle = container.querySelector("#returnedToggle");
-  if (toggle) toggle.addEventListener("click", () => {
-    // A personal view preference: kept in this browser only, no Excel save.
-    state.returnedCollapsed = !state.returnedCollapsed;
-    try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (err){}
-    render();
+  container.querySelectorAll(".ret-open-tab").forEach(el => {
+    el.addEventListener("click", () => switchPageTab("returned"));
   });
 }
 
@@ -4295,7 +4438,7 @@ function openReturnModal(mode, bucket){
   if (mode === "migrate" && !hwIsAdmin()) return;
   const ids = mode === "migrate"
     ? state.devices.filter(d => d.bucket === bucket).map(d => String(d.id))
-    : rtcSelectedIn(bucket);
+    : (bucket ? rtcSelectedIn(bucket) : rtcSelectedAll());
   if (!ids.length) return;
   rtcModalCtx = { mode, bucket, ids };
   const devs = ids.map(id => state.devices.find(d => String(d.id) === id)).filter(Boolean);
@@ -4305,7 +4448,7 @@ function openReturnModal(mode, bucket){
   const blockers = rtcArchiveBlockers(bucket);
   document.getElementById("rtc-sub").innerHTML = mode === "migrate"
     ? `Moves all <b>${n}</b> ${plural} from <b>${escapeHtmlCio(bucket)}</b> into the Returned to Client list, dated today and noted “${RETURN_MIGRATION_NOTE}”.${blockers ? " The project stays open because it still has accessories or props." : " The project is then archived."} Each one can be restored later.`
-    : `<b>${n}</b> ${plural} from <b>${escapeHtmlCio(bucket)}</b> will leave active inventory and move to the Returned to Client list. Each one can be restored later.`;
+    : `<b>${n}</b> ${plural} from <b>${escapeHtmlCio(bucket || [...new Set(devs.map(d => d.bucket))].join(", "))}</b> will leave active inventory and move to the Returned to Client list. Each one can be restored later.`;
   document.getElementById("rtc-list").innerHTML = devs.map(d =>
     `<div>• ${escapeHtmlCio(d.serial)} · ${escapeHtmlCio(d.tag)} · <span style="color:var(--sub);">${escapeHtmlCio(d.model)}</span></div>`).join("");
   document.getElementById("rtc-fields").style.display = mode === "migrate" ? "none" : "";
@@ -4337,6 +4480,7 @@ function confirmReturnModal(){
   if (!returnedBy){ errEl.textContent = "Enter who returned them."; return; }
   closeReturnModal();
   const entries = moveDevicesToReturned(ctx.ids, { returnedAt, returnedBy, returnNotes });
+  rtcMode = false; rtcSelected.clear(); // a finished return ends selection mode
   if (!entries.length) return;
   save();
   render();
@@ -5686,12 +5830,15 @@ document.getElementById("importFile").addEventListener("change", e => {
 
 // --- Quick move by serial number (supports tagging multiple devices) ---
 let qmTaggedIds = [];
+// Value of the extra "Returned to Client" choice in the project dropdown.
+const QM_RETURN = "__returned__";
 
 function qmRefreshDest(){
   const sel = document.getElementById("qm-dest");
   const prev = sel.value;
-  sel.innerHTML = state.buckets.map(b => `<option value="${b}">${b}</option>`).join("");
-  if (state.buckets.includes(prev)) sel.value = prev;
+  sel.innerHTML = state.buckets.map(b => `<option value="${b}">${b}</option>`).join("")
+    + (returnsActive ? `<option disabled>──────────</option><option value="${QM_RETURN}">↩ ${RETURNED_LABEL}</option>` : "");
+  if (state.buckets.includes(prev) || (returnsActive && prev === QM_RETURN)) sel.value = prev;
   qmRefreshLocation();
 }
 
@@ -5707,8 +5854,16 @@ function qmRefreshLocation(){
   const label = document.getElementById("qm-location-label");
   const locSel = document.getElementById("qm-location");
   const locs = state.locations[bucket] || [];
-  if (label) label.style.display = "";
-  locSel.style.display = "";
+  // Returning to the client: no location to pick (each device's own project
+  // and location are recorded), but an optional note instead.
+  const ret = bucket === QM_RETURN;
+  const moveBtn = document.getElementById("qm-move-btn");
+  document.getElementById("qm-return-notes").style.display = ret ? "" : "none";
+  moveBtn.textContent = ret ? "Return to client" : "Move";
+  moveBtn.classList.toggle("qm-return", ret);
+  moveBtn.classList.toggle("primary", !ret);
+  if (label) label.style.display = ret ? "none" : "";
+  locSel.style.display = ret ? "none" : "";
   const prev = locSel.value;
   locSel.innerHTML = locOptions(locs, locs.includes(prev) ? prev : (locs[0] || ""));
 }
@@ -5753,13 +5908,53 @@ function qmFindExact(query){
     (d.serial.toLowerCase() === q || (d.tag && d.tag.toLowerCase() === q)));
 }
 
+// A serial / DC tag that is already sitting in the Returned to Client list.
+function qmFindReturned(query){
+  const q = String(query || "").trim().toLowerCase();
+  if (!q) return null;
+  return (state.returned || []).find(r => String(r.serial).toLowerCase() === q || (r.tag && String(r.tag).toLowerCase() === q));
+}
+
+// Return everything chipped, through the same path as the other return
+// buttons: moveDevicesToReturned, then the normal save.
+function qmReturnChipped(feedback, input){
+  const notesEl = document.getElementById("qm-return-notes");
+  const devices = qmTaggedIds.map(id => state.devices.find(x => x.id === id)).filter(Boolean);
+  const returnedIds = new Set((state.returned || []).map(r => String(r.id)));
+  const skipped = devices.filter(d => returnedIds.has(String(d.id)));
+  const ids = devices.filter(d => !returnedIds.has(String(d.id))).map(d => String(d.id));
+  if (!ids.length){
+    feedback.textContent = skipped.length ? `${skipped.map(d => d.serial).join(", ")} already in ${RETURNED_LABEL} — nothing to return.` : "Nothing to return.";
+    feedback.className = "qm-feedback err";
+    return;
+  }
+  if (ids.length > 5 && !confirm(`Return ${ids.length} devices to the client? Each one can be restored later.`)) return;
+  const entries = moveDevicesToReturned(ids, {
+    returnedAt: rtcTodayIso(), returnedBy: rtcCurrentUserName(), returnNotes: notesEl.value.trim()
+  });
+  save();
+  render();
+  renderUnsavedBanner();
+  pushLogEntriesInOrder(entries);
+  feedback.textContent = `Returned ${ids.length} device${ids.length === 1 ? "" : "s"} to the client.` +
+    (skipped.length ? ` Skipped ${skipped.length} already returned (${skipped.map(d => d.serial).join(", ")}).` : "");
+  feedback.className = "qm-feedback ok";
+  qmTaggedIds = [];
+  qmRenderTags();
+  input.value = "";
+  notesEl.value = "";
+  document.getElementById("qm-suggestions").classList.remove("open");
+}
+
 function qmRenderSuggestions(query){
   const box = document.getElementById("qm-suggestions");
   if (!query){ box.classList.remove("open"); box.innerHTML = ""; return; }
   const q = query.trim().toLowerCase();
   const matches = state.devices.filter(d => !qmTaggedIds.includes(d.id) && qmMatchesQuery(d, q)).slice(0, 8);
   if (matches.length === 0){
-    box.innerHTML = `<div class="item">No devices match that serial number or DC asset tag.</div>`;
+    const ret = qmFindReturned(q);
+    box.innerHTML = ret ? `<div class="item">${ret.serial} is already in ${RETURNED_LABEL}.</div>`
+      : `<div class="item">No devices match that serial number or DC asset tag.</div>`;
     box.classList.add("open");
     return;
   }
@@ -5788,6 +5983,11 @@ document.getElementById("qm-serial").addEventListener("input", e => {
       if (!part) return;
       const match = qmFindExact(part);
       if (match) qmAddTag(match.id);
+      else if (qmFindReturned(part)){
+        const fb = document.getElementById("qm-feedback");
+        fb.textContent = `${qmFindReturned(part).serial} is already in ${RETURNED_LABEL}.`;
+        fb.className = "qm-feedback err";
+      }
     });
     e.target.value = tail;
     qmRenderSuggestions(tail);
@@ -5807,7 +6007,8 @@ document.getElementById("qm-serial").addEventListener("keydown", e => {
       qmAddTag(match.id);
     } else {
       const feedback = document.getElementById("qm-feedback");
-      feedback.textContent = `No exact match for "${query}" — pick one from the suggestions list.`;
+      const ret = qmFindReturned(query);
+      feedback.textContent = ret ? `${ret.serial} is already in ${RETURNED_LABEL}.` : `No exact match for "${query}" — pick one from the suggestions list.`;
       feedback.className = "qm-feedback err";
     }
   } else if (e.key === "Backspace" && input.value === "" && qmTaggedIds.length){
@@ -5824,6 +6025,11 @@ document.getElementById("qm-move-btn").addEventListener("click", () => {
   if (leftover){
     const match = qmFindExact(leftover);
     if (match) qmTaggedIds.push(match.id);
+    else if (qmFindReturned(leftover) && qmTaggedIds.length === 0){
+      feedback.textContent = `${qmFindReturned(leftover).serial} is already in ${RETURNED_LABEL}.`;
+      feedback.className = "qm-feedback err";
+      return;
+    }
   }
 
   if (qmTaggedIds.length === 0){
@@ -5833,6 +6039,7 @@ document.getElementById("qm-move-btn").addEventListener("click", () => {
   }
 
   const dest = document.getElementById("qm-dest").value;
+  if (dest === QM_RETURN){ qmReturnChipped(feedback, input); return; }
   const location = document.getElementById("qm-location").value;
   if (!location){
     feedback.textContent = `${dest} needs at least one location before you can move devices into it.`;
