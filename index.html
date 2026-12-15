@@ -1849,7 +1849,7 @@ const ICON_HW = `<svg viewBox="0 0 24 24" width="14" height="14" fill="none" str
 // closing exactly the gap that let an old, unpatched tab keep silently
 // wiping Excel even after lastKnownGoodCounts/looksLikeBrokenEmptyRead were
 // added to fix that failure mode for any *newly loaded* tab.
-const APP_VERSION = "2026-12-11-2";
+const APP_VERSION = "2026-12-15-1";
 let versionStale = false;
 
 const EXCEL_LOAD_URL = "https://default9b415834803a4da0afdcfe6b1d52d6.49.environment.api.powerplatform.com:443/powerautomate/automations/direct/workflows/d685d4ce87b14c37897baef1d30041eb/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=tqZieZYCMgpC5imEh0w2ObioFk9tXOiTHPB-3nYmGk0";
@@ -2690,7 +2690,7 @@ var rtcSelected = new Set();
 const RETURNED_LABEL = "Returned to Client";
 // The stand-in project people used before this list existed.
 const RETURN_WORKAROUND_PROJECT = "Returned To Client";
-const RETURN_MIGRATION_NOTE = "Migrated from workaround project";
+const RETURN_MIGRATION_NOTE = "Migrated from Orbit";
 // returnedAt is left out on purpose: Excel may turn a typed date into a
 // date serial on the round trip, which would read as someone else's change.
 const RETURN_FP_KEYS = ["id","tag","model","serial","originalProject","originalLocation","kit","notes","returnedBy","returnNotes"];
