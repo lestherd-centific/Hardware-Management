@@ -410,6 +410,151 @@
   .cio-timeline-legend i.base{border-radius:2px;opacity:.5;}
   .cio-timeline-legend i.overnight{background:#d97706;box-shadow:0 0 0 1.5px var(--panel),0 0 0 3px var(--st-broken);margin-right:2px;}
 
+  /* ---- Moderator activity, C2 layout (2026-12-16) -------------------------
+     One row per group of people holding gear, not per moderator or per
+     checkout. Checkouts that share any moderator merge into one row, so a
+     mod who checks in alone and goes back out with a partner stays on one
+     line. Bars run checkout -> now (or -> check-in), coloured by age. The
+     right-hand panel (Needs attention + Today) can be hidden; that choice is
+     kept in CIO_SIDE_COLLAPSED_KEY. */
+  .cio-pair{grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);}
+  .cio-pair-side{border-left:1px solid var(--border);padding-left:18px;}
+  .cio-pair.side-collapsed{grid-template-columns:minmax(0,1fr);}
+  .cio-pair.side-collapsed .cio-pair-side{display:none;}
+  @media (max-width:1100px){
+    .cio-pair{grid-template-columns:minmax(0,1fr);}
+    .cio-pair-side{border-left:0;padding-left:0;border-top:1px solid var(--border);padding-top:14px;}
+  }
+  .cio-timeline-controls{flex-wrap:wrap;justify-content:flex-end;}
+  .cio-gt-range{font-size:11.5px;color:var(--sub);white-space:nowrap;}
+  .cio-side-btn,.cio-side-open{border:1px solid var(--border);background:var(--panel);color:var(--sub);border-radius:6px;font:inherit;font-size:11.5px;font-weight:600;padding:3px 9px;cursor:pointer;white-space:nowrap;line-height:1.4;}
+  .cio-side-btn:hover{color:var(--ink);background:var(--hover-bg);}
+  .cio-side-open{background:var(--c-violet-soft);color:var(--c-violet);border-color:transparent;}
+  .cio-side-open[hidden]{display:none;}
+  .cio-side-open .n{margin-left:6px;background:var(--c-violet);color:#fff;border-radius:999px;padding:0 6px;font-size:10.5px;}
+  .cio-side-open .n:empty{display:none;}
+  .cio-side-btn:focus-visible,.cio-side-open:focus-visible{outline:2px solid var(--c-violet);outline-offset:2px;}
+
+  .cio-gt{--gt-name:170px;--gt-dur:150px;--gt-gap:12px;margin-top:8px;}
+  .cio-gt-axis{display:flex;gap:var(--gt-gap);height:30px;align-items:flex-end;border-bottom:1px solid var(--border);}
+  .cio-gt-axis .h{width:var(--gt-name);flex:none;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--sub);padding-bottom:6px;}
+  .cio-gt-axis .ax{position:relative;flex:1;min-width:0;height:100%;}
+  .cio-gt-axis .d{width:var(--gt-dur);flex:none;}
+  .cio-gt-tk{position:absolute;bottom:6px;transform:translateX(-50%);font-size:11px;color:var(--sub);white-space:nowrap;}
+  .cio-gt-tk.first{transform:none;}
+  .cio-gt-tk.last{transform:translateX(-100%);}
+  .cio-gt-nowpill{position:absolute;top:0;transform:translateX(-50%);font-size:10.5px;font-weight:700;color:#fff;background:var(--c-violet);border-radius:999px;padding:2px 8px;white-space:nowrap;z-index:2;}
+  .cio-gt-list{max-height:560px;overflow-y:auto;overflow-x:hidden;}
+  .cio-gt-row{border-bottom:1px solid var(--border);}
+  .cio-gt-main{display:flex;gap:var(--gt-gap);align-items:stretch;min-height:58px;}
+  .cio-gt-who{width:var(--gt-name);flex:none;min-width:0;padding:8px 0;align-self:center;}
+  .cio-gt-names{font-size:12.5px;font-weight:600;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;}
+  .cio-gt-names .amp{color:var(--sub);font-weight:500;}
+  .cio-gt .cio-mod-link{cursor:pointer;}
+  .cio-gt .cio-mod-link:hover{text-decoration:underline;}
+  .cio-gt .cio-mod-link:focus-visible{outline:2px solid var(--c-violet);outline-offset:1px;border-radius:3px;}
+  .cio-gt-sub{font-size:11.5px;color:var(--sub);margin-top:2px;line-height:1.35;}
+  .cio-gt-join{display:block;color:var(--c-violet);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .cio-gt-devbtn{border:none;background:none;padding:0;font:inherit;color:var(--sub);cursor:pointer;text-align:left;}
+  .cio-gt-devbtn:hover{color:var(--c-violet);}
+  .cio-gt-devbtn::after{content:" ▾";font-size:10px;}
+  .cio-gt-devbtn[aria-expanded="true"]::after{content:" ▴";}
+  .cio-gt-track{position:relative;flex:1;min-width:0;overflow:hidden;--by:50%;}
+  .cio-gt-row.has-top .cio-gt-track{--by:60%;}
+  .cio-gt-vl{position:absolute;top:0;bottom:0;width:1px;background:var(--border);opacity:.6;}
+  .cio-gt-bar{position:absolute;top:calc(var(--by) - 8px);height:16px;border-radius:5px;display:flex;align-items:center;overflow:hidden;min-width:3px;}
+  .cio-gt-bar.g{background:var(--st-inuse);}
+  .cio-gt-bar.a{background:#d97706;}
+  .cio-gt-bar.r{background:var(--st-broken);}
+  .cio-gt-bar.done{background:var(--sub);opacity:.35;}
+  .cio-gt-bar.solo{opacity:.5;}
+  .cio-gt-bar.done.solo{opacity:.2;}
+  .cio-gt-bar em{font-style:normal;font-size:10.5px;font-weight:700;color:#fff;margin-left:auto;padding:0 6px;}
+  .cio-gt-bar.solo em{margin-left:0;margin-right:auto;}
+  .cio-gt-since{font-size:10.5px;font-weight:600;color:#fff;margin-left:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;}
+  .cio-gt-ret{position:absolute;top:calc(var(--by) - 21px);height:8px;border-radius:4px;background:repeating-linear-gradient(135deg,rgba(22,163,74,.30) 0 3px,rgba(22,163,74,.08) 3px 6px);border:1px solid rgba(22,163,74,.45);}
+  .cio-gt-pdot{position:absolute;top:calc(var(--by) - 17px);width:12px;height:12px;border-radius:50%;background:var(--st-inuse);border:2px solid var(--panel);transform:translate(-50%,-50%);z-index:2;}
+  .cio-gt-plab{position:absolute;top:calc(var(--by) - 24px);font-size:10.5px;font-weight:600;color:var(--st-inuse);white-space:nowrap;}
+  .cio-gt-ci{position:absolute;top:calc(var(--by) + 16px);width:11px;height:11px;border-radius:50%;background:var(--panel);border:2px solid var(--st-inuse);transform:translate(-50%,-50%);z-index:2;}
+  .cio-gt-stem{position:absolute;top:calc(var(--by) + 8px);height:3px;border-left:1.5px solid var(--st-inuse);transform:translateX(-50%);}
+  .cio-gt-jn{position:absolute;top:var(--by);width:16px;height:16px;border-radius:50%;background:var(--c-violet);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;transform:translate(-50%,-50%);border:2px solid var(--panel);z-index:3;line-height:1;}
+  .cio-gt-jl{position:absolute;top:calc(var(--by) - 26px);font-size:10.5px;font-weight:700;color:var(--c-violet);white-space:nowrap;}
+  .cio-gt-jl .short{display:none;}
+  .cio-gt-now{position:absolute;top:0;bottom:0;width:2px;background:var(--c-violet);transform:translateX(-1px);z-index:1;}
+  .cio-gt-dur{width:var(--gt-dur);flex:none;align-self:center;line-height:1.25;min-width:0;}
+  .cio-gt-dur b{display:block;font-size:12.5px;font-weight:700;white-space:nowrap;}
+  .cio-gt-dur small{display:block;font-size:10.5px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .cio-gt-dur.g b{color:var(--st-inuse);}
+  .cio-gt-dur.a b{color:#d97706;}
+  .cio-gt-dur.r b{color:var(--st-broken);}
+  .cio-gt-dur.done b{color:var(--sub);}
+  .cio-gt-over{display:inline-block;margin-left:5px;font-size:9.5px;font-weight:700;color:var(--st-broken);background:var(--st-broken-bg);border-radius:999px;padding:1px 6px;vertical-align:1px;}
+  .cio-gt-devs{margin:0 0 8px calc(var(--gt-name) + var(--gt-gap));font-size:12px;border:1px solid var(--border);border-radius:8px;background:var(--hover-bg);padding:2px 10px;}
+  .cio-gt-dev{display:flex;gap:10px;justify-content:space-between;align-items:baseline;padding:5px 0;border-bottom:1px solid var(--border);}
+  .cio-gt-dev:last-child{border-bottom:none;}
+  .cio-gt-dev .m{font-weight:600;min-width:0;overflow-wrap:anywhere;}
+  .cio-gt-dev .m span{color:var(--sub);font-weight:400;}
+  .cio-gt-dev .t{color:var(--sub);white-space:nowrap;font-size:11.5px;}
+  .cio-gt-dev .t.out{color:var(--ink);font-weight:600;}
+  .cio-gt-dev .t.over{color:var(--st-broken);font-weight:700;}
+  .cio-gt-idle{margin-top:8px;border:1px dashed var(--border);border-radius:8px;background:var(--hover-bg);font-size:12.5px;color:var(--sub);}
+  .cio-gt-idle>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:9px;padding:9px 12px;}
+  .cio-gt-idle>summary::-webkit-details-marker{display:none;}
+  .cio-gt-idle>summary b{color:var(--ink);font-weight:600;}
+  .cio-gt-idle .chev{flex:none;width:7px;height:7px;border-right:2px solid var(--sub);border-bottom:2px solid var(--sub);transform:rotate(-45deg);transition:transform .15s;}
+  .cio-gt-idle[open] .chev{transform:rotate(45deg);}
+  .cio-gt-idle .peek{margin-left:auto;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:55%;}
+  .cio-gt-idle[open] .peek{display:none;}
+  .cio-gt-idle-list{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 10px;}
+  .cio-gt-idle-list .cio-mod-link{background:var(--panel);border:1px solid var(--border);border-radius:999px;padding:2px 9px;font-size:12px;color:var(--ink);}
+  .cio-gt-empty{padding:18px 4px;font-size:12.5px;color:var(--sub);}
+  .cio-gt-legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:11.5px;color:var(--sub);margin-top:12px;padding-top:10px;border-top:1px solid var(--border);align-items:center;}
+  .cio-gt-legend span{display:inline-flex;align-items:center;gap:6px;}
+  .cio-gt-legend .sw{display:inline-block;width:18px;height:8px;border-radius:4px;}
+  .cio-gt-legend .sw.g{background:var(--st-inuse);}
+  .cio-gt-legend .sw.a{background:#d97706;}
+  .cio-gt-legend .sw.r{background:var(--st-broken);}
+  .cio-gt-legend .sw.solo{opacity:.5;}
+  .cio-gt-legend .sw.done{background:var(--sub);opacity:.35;}
+  .cio-gt-legend .sw.ret{background:repeating-linear-gradient(135deg,rgba(22,163,74,.30) 0 3px,rgba(22,163,74,.08) 3px 6px);border:1px solid rgba(22,163,74,.45);}
+  .cio-gt-legend .ci{display:inline-block;width:11px;height:11px;border-radius:50%;border:2px solid var(--st-inuse);background:var(--panel);box-sizing:border-box;}
+  .cio-gt-legend .jn{display:inline-flex;width:14px;height:14px;border-radius:50%;background:var(--c-violet);color:#fff;font-size:11px;font-weight:700;align-items:center;justify-content:center;line-height:1;font-style:normal;}
+  .cio-side-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2px 0 8px;font-size:12.5px;font-weight:700;color:var(--ink);}
+  .cio-side-head .n{font-weight:600;color:var(--sub);font-size:11.5px;margin-left:6px;}
+  .cio-side-sub{margin-top:16px;}
+  .cio-attn{display:flex;gap:10px;padding:9px 10px;border-radius:8px;margin-bottom:6px;border:1px solid var(--border);background:var(--panel);}
+  .cio-attn .ic{flex:none;width:26px;height:26px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;}
+  .cio-attn.r .ic{background:var(--st-broken-bg);color:var(--st-broken);}
+  .cio-attn.a .ic{background:var(--cond-fair-bg);color:#d97706;}
+  .cio-attn.g .ic,.cio-attn.ok .ic{background:var(--st-inuse-bg);color:var(--st-inuse);}
+  .cio-attn.v .ic{background:var(--c-violet-soft);color:var(--c-violet);}
+  .cio-attn .body{min-width:0;flex:1;}
+  .cio-attn .t{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--sub);}
+  .cio-attn .w{font-size:12.5px;font-weight:600;margin-top:1px;overflow-wrap:anywhere;color:var(--ink);}
+  .cio-attn .d{font-size:11.5px;color:var(--sub);margin-top:1px;}
+  .cio-attn .d + .w{margin-top:6px;}
+  .cio-attn.ok{border-style:dashed;}
+  .cio-attn.ok .w{color:var(--sub);font-weight:500;}
+  .cio-today{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}
+  .cio-today .ts{background:var(--hover-bg);border-radius:8px;padding:9px 10px;min-width:0;}
+  .cio-today .l{font-size:11px;color:var(--sub);}
+  .cio-today .v{font-size:20px;font-weight:700;margin-top:1px;color:var(--ink);}
+  .cio-today .v small{font-size:11px;color:var(--sub);font-weight:500;margin-left:3px;}
+  .cio-today .v.o{color:#d97706;}
+  .cio-today .v.g{color:var(--st-inuse);}
+  .cio-merge{margin-top:8px;font-size:11.5px;color:var(--sub);background:var(--c-violet-soft);border-radius:8px;padding:7px 10px;}
+  .cio-merge b{color:var(--c-violet);}
+  @media (max-width:640px){
+    .cio-gt{--gt-name:104px;--gt-dur:64px;--gt-gap:8px;}
+    .cio-gt-dur small{display:none;}
+    .cio-gt-tk.minor{display:none;}
+    .cio-gt-jl,.cio-gt-plab{font-size:9.5px;}
+    .cio-gt-jl .full{display:none;}
+    .cio-gt-nowpill .t{display:none;}
+    .cio-gt-jl .short{display:inline;}
+    .cio-gt-devs{margin-left:0;}
+  }
+
   /* Damaged-on-return list under the condition donut — newest first, so
      whoever's checking this knows what to look into first. */
   /* One row = 8+8 pad + a ~17px title line + a ~15px meta line + 1px rule.
@@ -1071,32 +1216,42 @@
       <details class="cio-sec" id="cio-sec-activity" data-cio-sec="activity" open>
       <summary><span class="cio-sec-chev"></span>Moderator activity<span class="cio-sec-count" data-cio-count="activity"></span></summary>
       <div class="cio-sec-body">
-      <div class="cio-pair">
+      <div class="cio-pair" id="cio-pair">
       <div class="cio-mini-widget">
         <div class="cio-timeline-head">
           <span class="cio-timeline-overnight" id="cio-timeline-overnight" hidden></span>
           <div class="cio-timeline-controls">
+            <span class="cio-gt-range" id="cio-gt-range"></span>
             <label class="cio-timeline-checkbox"><input type="checkbox" id="cio-timeline-full-day"> Show full 24 hours</label>
             <div class="cio-timeline-nav">
               <button id="cio-day-prev" class="cio-copy-btn" type="button" title="Previous day">‹</button>
               <span class="cio-timeline-day-label" id="cio-day-label"></span>
               <button id="cio-day-next" class="cio-copy-btn" type="button" title="Next day">›</button>
             </div>
+            <button type="button" class="cio-side-open" id="cio-side-open" hidden aria-controls="cio-mini-widget" aria-expanded="false" title="Show Needs attention and Today">‹ Needs attention<span class="n" id="cio-side-open-count"></span></button>
           </div>
         </div>
-        <div class="cio-timeline-axis" id="cio-timeline-axis"></div>
-        <div class="cio-timeline-list" id="cio-timeline-list"></div>
-        <div class="cio-timeline-legend">
-          <span><i class="base" style="background:var(--sub);"></i>No equipment out</span>
-          <span><i style="background:#d97706;"></i>Checked out (hover a dot for the time)</span>
-          <span><i style="background:#16a34a;"></i>Checked back in</span>
-          <span><i style="background:linear-gradient(90deg,#d97706 0 50%,#16a34a 50% 100%);"></i>Partly returned — rest of the batch still out</span>
-          <span><i class="overnight"></i>Overnight — out past midnight (red ring also marks the return)</span>
+        <div class="cio-gt" id="cio-gt">
+          <div class="cio-gt-axis" id="cio-timeline-axis"></div>
+          <div class="cio-gt-list" id="cio-timeline-list"></div>
+          <div id="cio-gt-idle-wrap"></div>
+        </div>
+        <div class="cio-gt-legend">
+          <span><i class="sw g"></i>Out under 8h</span>
+          <span><i class="sw a"></i>8–24h</span>
+          <span><i class="sw r"></i>24h+ (overdue at 48h)</span>
+          <span><i class="sw g solo"></i>Solo stretch</span>
+          <span><i class="ci"></i>Check-in point</span>
+          <span><i class="jn">+</i>Partner joined</span>
+          <span><i class="sw ret"></i>Returned part of the batch</span>
+          <span><i class="sw done"></i>All returned</span>
         </div>
       </div>
       <div class="cio-pair-side" id="cio-mini-widget">
-        <div class="cio-section-label">Currently checked out, by moderator</div>
-        <div class="cio-mini-list" id="cio-mini-list"></div>
+        <div class="cio-side-head"><span>Needs attention<span class="n" id="cio-attn-count"></span></span><button type="button" class="cio-side-btn" id="cio-side-hide" aria-controls="cio-mini-widget" aria-expanded="true" title="Hide this panel so the timeline uses the full width">Hide ›</button></div>
+        <div id="cio-attn-list"></div>
+        <div class="cio-side-head cio-side-sub"><span>Today</span><span class="n">since midnight</span></div>
+        <div id="cio-today"></div>
       </div>
       </div>
       </div>
@@ -1907,6 +2062,8 @@ const RECON_DISMISS_KEY = "hw-tracker-recon-dismissed-v1";
 // Which Check-In/Out sections are expanded. Per-browser, like the other view
 // preferences — it says nothing about the data, so it never goes to Excel.
 const CIO_SECTIONS_KEY = "hw-tracker-cio-sections-v1";
+// Whether the Moderator activity side panel (Needs attention + Today) is hidden.
+const CIO_SIDE_COLLAPSED_KEY = "hw-tracker-cio-side-collapsed-v1";
 
 // Hardware/chip icon — replaces the old 🖥 emoji everywhere. Uses currentColor
 // so it automatically matches whatever text color surrounds it (violet when a
@@ -1926,7 +2083,7 @@ const ICON_HW = `<svg viewBox="0 0 24 24" width="14" height="14" fill="none" str
 // closing exactly the gap that let an old, unpatched tab keep silently
 // wiping Excel even after lastKnownGoodCounts/looksLikeBrokenEmptyRead were
 // added to fix that failure mode for any *newly loaded* tab.
-const APP_VERSION = "2026-12-15-3";
+const APP_VERSION = "2026-12-16-1";
 let versionStale = false;
 
 const EXCEL_LOAD_URL = "https://default9b415834803a4da0afdcfe6b1d52d6.49.environment.api.powerplatform.com:443/powerautomate/automations/direct/workflows/d685d4ce87b14c37897baef1d30041eb/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=tqZieZYCMgpC5imEh0w2ObioFk9tXOiTHPB-3nYmGk0";
@@ -6725,9 +6882,8 @@ function cioShiftTimelineDay(delta){
   cioTimelineDate = next;
   renderCioModTimeline();
 }
-// Default window is 7 AM–12 AM (most real activity), so a normal day isn't
-// squeezed into a sliver of the axis. The checkbox reveals the full 24
-// hours for anyone whose activity falls outside that window.
+// The window is fitted to the day's activity (see cioGtWindow). The
+// checkbox shows the full 24 hours instead.
 let cioTimelineFullDay = false;
 function cioFormatHourLabel(hour){
   const h = Math.round(hour) % 24;
@@ -7897,6 +8053,244 @@ function cioTlApplyGroupReturnState(members, trips, sessions){
 // visible window still gets a small badge on that mod's name rather than
 // silently vanishing. Respects the Project filter and the day picked via
 // the ‹/› buttons (cioTimelineDate, never later than today).
+// ---------------------------------------------------------------------------
+// Moderator activity — grouped by who has gear (C2 layout, 2026-12-16)
+//
+// Rows are groups of people, not moderators and not checkout events. Every
+// session (one device loan, from cioSessionMap — the same pairing the KPI,
+// the profile and the trip index use) that overlaps the day on screen is
+// placed in a group, and two sessions share a group when they share ANY name
+// (modName or partner), transitively. So "Nnamdi alone 9:50–11:00, then
+// Nnamdi + Candace from 11:05" is one row, and a partner joining mid-session
+// is a marker on that row instead of a second row.
+// ---------------------------------------------------------------------------
+const CIO_GT_AMBER_H = 8;
+const CIO_GT_RED_H = 24;
+const CIO_GT_NEAR_H = 36;
+// Scans of one batch land seconds apart. Checkouts or check-ins chained
+// within this gap count as ONE event for the markers and the checkout count.
+const CIO_GT_BATCH_MS = 5 * 60 * 1000;
+const CIO_GT_UNKNOWN = "\u0000unknown";
+let cioGtExpanded = new Set();
+let cioGtIdleOpen = false;
+
+let cioSideCollapsed = false;
+try { cioSideCollapsed = localStorage.getItem(CIO_SIDE_COLLAPSED_KEY) === "1"; } catch (err){ cioSideCollapsed = false; }
+function cioApplySideCollapsed(){
+  const pair = document.getElementById("cio-pair");
+  if (pair) pair.classList.toggle("side-collapsed", cioSideCollapsed);
+  const hideBtn = document.getElementById("cio-side-hide");
+  if (hideBtn) hideBtn.setAttribute("aria-expanded", String(!cioSideCollapsed));
+  const openBtn = document.getElementById("cio-side-open");
+  if (openBtn){ openBtn.hidden = !cioSideCollapsed; openBtn.setAttribute("aria-expanded", String(!cioSideCollapsed)); }
+}
+function cioSetSideCollapsed(v){
+  cioSideCollapsed = !!v;
+  try { localStorage.setItem(CIO_SIDE_COLLAPSED_KEY, cioSideCollapsed ? "1" : "0"); } catch (err){}
+  cioApplySideCollapsed();
+  const target = document.getElementById(cioSideCollapsed ? "cio-side-open" : "cio-side-hide");
+  if (target && document.activeElement && document.activeElement.closest && document.activeElement.closest("#cio-pair")) target.focus();
+}
+(function wireCioSidePanel(){
+  const hideBtn = document.getElementById("cio-side-hide");
+  const openBtn = document.getElementById("cio-side-open");
+  if (hideBtn) hideBtn.addEventListener("click", () => cioSetSideCollapsed(true));
+  if (openBtn) openBtn.addEventListener("click", () => cioSetSideCollapsed(false));
+  cioApplySideCollapsed();
+})();
+
+function cioGtRowNames(e){
+  if (!e) return [];
+  const a = String(e.modName || "").trim();
+  const b = String(e.partner || "").trim();
+  return (b && b.toLowerCase() !== a.toLowerCase() ? [a, b] : [a]).filter(Boolean);
+}
+function cioGtKeys(e){
+  const k = cioGtRowNames(e).map(n => n.toLowerCase());
+  return k.length ? k : [CIO_GT_UNKNOWN];
+}
+function cioGtFirst(name){ return String(name || "").trim().split(/\s+/)[0] || name; }
+function cioGtDur(ms){
+  const mins = Math.max(0, Math.round(ms / 60000));
+  const h = Math.floor(mins / 60), m = mins % 60;
+  if (h >= 48) return Math.floor(h / 24) + "d " + (h % 24) + "h";
+  if (!h) return m + "m";
+  return m ? h + "h " + String(m).padStart(2, "0") + "m" : h + "h";
+}
+// "9:50 AM" on the day being viewed; "Tue 6:30 PM" (or "Dec 3, 6:30 PM" past
+// a week) for a time before it.
+function cioGtTime(ms, dayStart){
+  const d = new Date(ms);
+  const t = d.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" });
+  if (dayStart != null && ms < dayStart){
+    const day = (dayStart - ms) <= 6 * 86400000
+      ? d.toLocaleDateString(undefined, { weekday: "short" })
+      : d.toLocaleDateString(undefined, { month: "short", day: "numeric" }) + ",";
+    return day + " " + t;
+  }
+  return t;
+}
+function cioGtAgeClass(hours){
+  return hours >= CIO_GT_RED_H ? "r" : hours >= CIO_GT_AMBER_H ? "a" : "g";
+}
+function cioGtChain(evs){
+  const out = [];
+  evs.slice().sort((a, b) => a.ms - b.ms).forEach(ev => {
+    const c = out[out.length - 1];
+    if (c && ev.ms - c.end <= CIO_GT_BATCH_MS){ c.items.push(ev); c.end = ev.ms; }
+    else out.push({ start: ev.ms, end: ev.ms, items: [ev] });
+  });
+  return out;
+}
+function cioGtNameList(names){
+  const esc = names.map(escapeHtmlCio);
+  if (esc.length <= 1) return esc.join("");
+  return esc.slice(0, -1).join(", ") + ' <span class="amp">&amp;</span> ' + esc[esc.length - 1];
+}
+function cioGtNameLinks(names){
+  const links = names.map(n => n === "(unknown)" ? escapeHtmlCio(n)
+    : '<span class="cio-mod-link" role="button" tabindex="0" data-mod="' + escapeHtmlCio(n) + '" title="View ' + escapeHtmlCio(n) + '\'s history">' + escapeHtmlCio(n) + '</span>');
+  if (links.length <= 1) return links.join("");
+  return links.slice(0, -1).join(", ") + ' <span class="amp">&amp;</span> ' + links[links.length - 1];
+}
+
+// The groups for one day. viewEnd is "now" on today and midnight on a past
+// day; nothing is drawn past it.
+function cioGtDay(dayStart, dayEnd, now){
+  const viewEnd = Math.min(dayEnd, now);
+  const sessions = cioSessionMap();
+  const trips = cioTripIndex();
+  const endOf = (s) => s.back ? Math.max(s.backMs || 0, s.outMs) : Infinity;
+  const list = Object.values(sessions).filter(s =>
+    s.out && cioMatchesSelectedProject(s.out) && s.outMs < dayEnd && endOf(s) > dayStart
+    // A session that was already back before this day began isn't in it;
+    // one returned the instant it went out (unreadable return time) only
+    // counts on the day it went out.
+    && !(s.back && endOf(s) <= s.outMs && s.outMs < dayStart));
+
+  const parent = new Map();
+  const find = (k) => { while (parent.get(k) !== k){ parent.set(k, parent.get(parent.get(k))); k = parent.get(k); } return k; };
+  const add = (k) => { if (!parent.has(k)) parent.set(k, k); };
+  list.forEach(s => {
+    const ks = cioGtKeys(s.out);
+    ks.forEach(add);
+    for (let i = 1; i < ks.length; i++){
+      const ra = find(ks[0]), rb = find(ks[i]);
+      if (ra !== rb) parent.set(ra, rb);
+    }
+  });
+  const byRoot = new Map();
+  list.forEach(s => {
+    const root = find(cioGtKeys(s.out)[0]);
+    if (!byRoot.has(root)) byRoot.set(root, []);
+    byRoot.get(root).push(s);
+  });
+  const groups = Array.from(byRoot.values()).map(ss => cioGtBuildGroup(ss, { dayStart, dayEnd, viewEnd, now, trips, endOf }));
+  groups.sort((a, b) => ((b.stillOut > 0) - (a.stillOut > 0)) || (a.firstOut - b.firstOut) || a.label.localeCompare(b.label));
+  return { groups, viewEnd, dayStart, dayEnd };
+}
+
+function cioGtBuildGroup(ssIn, ctx){
+  const { dayStart, viewEnd, now, trips, endOf } = ctx;
+  const ss = ssIn.slice().sort((a, b) => (a.outMs - b.outMs) || cioByRowTime(a.out, b.out));
+  const oOf = (s) => Math.min(s.outMs, viewEnd);
+  const eOf = (s) => Math.min(endOf(s), viewEnd);
+  const display = new Map();
+  ss.forEach(s => cioGtRowNames(s.out).forEach(n => { const k = n.toLowerCase(); if (!display.has(k)) display.set(k, n); }));
+  if (!display.size) display.set(CIO_GT_UNKNOWN, "(unknown)");
+  const names = Array.from(display.values());
+  const multi = display.size > 1;
+
+  // Segments: walk every change point; a stretch is "solo" when only one of
+  // the group's people holds anything during it.
+  const pts = new Set([viewEnd]);
+  ss.forEach(s => { pts.add(oOf(s)); pts.add(eOf(s)); });
+  const times = Array.from(pts).filter(t => t <= viewEnd).sort((a, b) => a - b);
+  const activeAt = (t) => ss.filter(s => oOf(s) <= t && eOf(s) > t);
+  const segs = [];
+  for (let i = 0; i < times.length - 1; i++){
+    const a = times[i], b = times[i + 1];
+    if (b <= a) continue;
+    const act = activeAt(a);
+    if (!act.length) continue;
+    const holders = new Set();
+    act.forEach(s => cioGtKeys(s.out).forEach(k => holders.add(k)));
+    const solo = multi && holders.size === 1;
+    const holderNames = Array.from(holders).map(k => display.get(k) || k);
+    const last = segs[segs.length - 1];
+    if (last && last.e === a && last.solo === solo){ last.e = b; last.n = act.length; last.holders = holderNames; }
+    else segs.push({ s: a, e: b, solo, n: act.length, holders: holderNames });
+  }
+
+  const countAt = (t) => activeAt(t).length;
+  const outClusters = cioGtChain(ss.map(s => ({ ms: oOf(s), s })));
+  const inClusters = cioGtChain(ss.filter(s => s.back && endOf(s) <= viewEnd).map(s => ({ ms: eOf(s), s })));
+  const checkins = [], partials = [];
+  inClusters.forEach(c => {
+    const after = countAt(c.end);
+    const who = new Set();
+    c.items.forEach(ev => cioGtRowNames(ev.s.out).forEach(n => who.add(n)));
+    const rec = { ms: c.end, n: c.items.length, after, who: Array.from(who) };
+    if (after === 0) checkins.push(rec); else partials.push(rec);
+  });
+  const seen = new Set();
+  const joins = [];
+  outClusters.forEach((c, idx) => {
+    const fresh = [];
+    c.items.forEach(ev => cioGtRowNames(ev.s.out).forEach(n => {
+      const k = n.toLowerCase();
+      if (!seen.has(k) && !fresh.some(x => x.toLowerCase() === k)) fresh.push(n);
+    }));
+    if (idx > 0 && fresh.length){
+      const before = countAt(c.start - 1);
+      const lastIn = checkins.filter(ci => ci.ms <= c.start).pop() || null;
+      joins.push({ ms: c.start, names: fresh, added: c.items.length, wasHolding: before > 0,
+                   nowOut: countAt(c.end), prior: Array.from(seen).map(k => display.get(k) || k), lastIn });
+    }
+    c.items.forEach(ev => cioGtKeys(ev.s.out).forEach(k => seen.add(k)));
+  });
+
+  const firstOut = ss[0].outMs;
+  const openAtEnd = ss.filter(s => endOf(s) > viewEnd);
+  const openNow = ss.filter(s => !s.back);
+  const backs = ss.filter(s => s.back).map(endOf);
+  const lastBack = backs.length ? Math.max.apply(null, backs) : null;
+  const stillOut = openAtEnd.length;
+  const durMs = stillOut ? viewEnd - firstOut : (lastBack || firstOut) - firstOut;
+  const oldestOpen = openNow.length ? Math.min.apply(null, openNow.map(s => s.outMs)) : null;
+  const overdue = oldestOpen !== null && (now - oldestOpen) > CHECKINOUT_OVERDUE_HOURS * 3600000;
+  const cls = stillOut ? (overdue ? "r" : cioGtAgeClass(durMs / 3600000)) : "done";
+  const tripSet = new Set(ss.map(s => trips[s.key] || s.key));
+  return {
+    key: Array.from(display.keys()).sort().join("\u0001"),
+    label: names.join(" "), names, ss, segs, checkins, partials, joins,
+    firstOut, lastBack, stillOut, total: ss.length, openNow, oldestOpen, overdue, durMs, cls,
+    checkouts: tripSet.size,
+    carried: ss.some(s => s.outMs < dayStart && endOf(s) > dayStart)
+  };
+}
+
+function cioGtWindow(view, today, now){
+  const { groups, dayStart, dayEnd, viewEnd } = view;
+  if (cioTimelineFullDay) return { ws: dayStart, we: dayEnd, fitted: false };
+  const H = 3600000;
+  const evs = [];
+  groups.forEach(g => g.ss.forEach(s => {
+    if (s.outMs >= dayStart && s.outMs <= viewEnd) evs.push(s.outMs);
+    if (s.back){ const e = Math.max(s.backMs || 0, s.outMs); if (e >= dayStart && e <= viewEnd) evs.push(e); }
+  }));
+  if (today) evs.push(now);
+  let lo, hi;
+  if (evs.length){ lo = Math.min.apply(null, evs) - 30 * 60000; hi = Math.max.apply(null, evs) + (today ? H : 30 * 60000); }
+  else { lo = dayStart + 7 * H; hi = dayStart + 19 * H; }
+  if (hi - lo < 6 * H) lo = hi - 6 * H;
+  const fl = new Date(lo); fl.setMinutes(0, 0, 0); lo = fl.getTime();
+  const ce = new Date(hi); if (ce.getMinutes() || ce.getSeconds() || ce.getMilliseconds()){ ce.setMinutes(0, 0, 0); ce.setHours(ce.getHours() + 1); } hi = ce.getTime();
+  lo = Math.max(lo, dayStart); hi = Math.min(hi, dayEnd);
+  if (hi - lo < 6 * H){ if (lo === dayStart) hi = Math.min(dayEnd, lo + 6 * H); else lo = Math.max(dayStart, hi - 6 * H); }
+  return { ws: lo, we: hi, fitted: true };
+}
+
 function renderCioModTimeline(){
   cioHideDotPop();
   cioTlDotPayloads = [];
@@ -7904,333 +8298,308 @@ function renderCioModTimeline(){
   const axisEl = document.getElementById("cio-timeline-axis");
   const labelEl = document.getElementById("cio-day-label");
   const nextBtn = document.getElementById("cio-day-next");
+  const idleEl = document.getElementById("cio-gt-idle-wrap");
+  const rangeEl = document.getElementById("cio-gt-range");
   if (!listEl || !axisEl || !labelEl) return;
 
+  const now = Date.now();
   const dayStart = cioTimelineDate.getTime();
-  const dayEnd = dayStart + 86400000;
+  const endDate = new Date(cioTimelineDate); endDate.setDate(endDate.getDate() + 1);
+  const dayEnd = endDate.getTime();
   const today = cioIsToday(cioTimelineDate);
-
   labelEl.textContent = today ? "Today" : cioTimelineDate.toLocaleDateString(undefined, { month: "short", day: "numeric" });
   if (nextBtn) nextBtn.disabled = today;
 
-  const axisStartHour = cioTimelineFullDay ? 0 : 7;
-  const axisEndHour = 24;
-  const axisStartFrac = axisStartHour / 24;
-  const axisEndFrac = axisEndHour / 24;
-  const axisSpan = axisEndHour - axisStartHour;
-  axisEl.innerHTML = [0, 1, 2, 3, 4]
-    .map(i => axisStartHour + (axisSpan * i / 4))
-    .map((h, i) => `<span style="left:calc(100px + (100% - 100px) * ${i / 4});">${cioFormatHourLabel(h)}</span>`)
-    .join("");
+  const view = cioGtDay(dayStart, dayEnd, now);
+  const { groups, viewEnd } = view;
+  const { ws, we, fitted } = cioGtWindow(view, today, now);
+  const span = Math.max(1, we - ws);
+  const X = (ms) => ((Math.min(Math.max(ms, ws), we) - ws) / span * 100);
+  const pct = (v) => v.toFixed(3) + "%";
+  if (rangeEl) rangeEl.textContent = fitted ? "Fitted to activity · " + cioFormatHourLabel(new Date(ws).getHours()) + " – " + cioFormatHourLabel(we >= dayEnd ? 24 : new Date(we).getHours()) : "";
 
-  const nowRawFrac = (Date.now() - dayStart) / 86400000;
-  const nowAxisFrac = (nowRawFrac - axisStartFrac) / (axisEndFrac - axisStartFrac);
-  const showNowMarker = today && nowAxisFrac >= 0 && nowAxisFrac <= 1;
-
-  // Sessions resolved across the WHOLE log, exactly as the KPI
-  // (cioOpenCheckouts) and the profile (cioModSessions) do: checkoutId alone
-  // for a one-row loan, checkoutId plus device for a shared loan.
-  //
-  // This used to be a +1-per-checkout / -1-per-checkin COUNTER run over a
-  // single moderator's own rows, which was wrong in both directions.
-  // Moderators routinely check in each other's kit, so a return written by a
-  // third party never cancelled the checkout and the row kept a pinned
-  // "Still out" dot at the start of the track forever — while the KPI and
-  // the profile, pairing across the whole log, correctly said nothing was
-  // out. And because it was a bare count rather than a per-session fact, an
-  // unrelated return could cancel a genuinely open checkout and hide it.
-  // Resolving each session independently fixes both.
-  const sessions = cioSessionMap();
-  // Which batch each checkout belongs to, so a return can say whether it
-  // finished the trip or left part of it behind.
-  const trips = cioTripIndex();
-  const returnEnds = cioReturnBatchEnd();
-
-  // Everyone named on a row — the pair share one row, so both names count.
-  const rowNames = (e) => {
-    if (!e) return [];
-    const a = String(e.modName || "").trim();
-    const b = String(e.partner || "").trim();
-    return (b && b.toLowerCase() !== a.toLowerCase() ? [a, b] : [a]).filter(Boolean);
-  };
-  // The OTHER person on a row, from the perspective of the row it is being
-  // placed on — that is what the dot's tooltip names.
-  const otherName = (e, self) => rowNames(e)
-    .find(n => n.toLowerCase() !== String(self || "").trim().toLowerCase()) || "";
-
-  const byMod = {};
-  const slot = (n) => {
-    const name = String(n || "").trim();
-    if (!name) return null;
-    return byMod[name] || (byMod[name] = { held: [], events: [] });
-  };
-  // Register every name in the matching-project log first, so a moderator
-  // with no activity today still gets an (empty) track rather than vanishing.
-  checkInOutLog.filter(cioMatchesSelectedProject).forEach(e => rowNames(e).forEach(slot));
-
-  Object.values(sessions).forEach(s => {
-    const src = s.out || s.back;
-    if (!src || !cioMatchesSelectedProject(src)) return;
-    const outNames = rowNames(s.out);
-    const backNames = rowNames(s.back);
-
-    // Holding belongs to whoever signed it out. This is also the overnight
-    // set: checked out before this day's midnight and not checked back in
-    // before it. dayStart / dayEnd are the same bounds the dots and the row
-    // order already use.
-    if (s.out && s.outMs < dayStart && (!s.back || s.backMs >= dayStart)){
-      outNames.forEach(n => { const m = slot(n); if (m) m.held.push(s); });
-    }
-    if (s.out && s.outMs >= dayStart && s.outMs < dayEnd){
-      outNames.forEach(n => {
-        const m = slot(n);
-        if (!m) return;
-        // Same session copied onto the partner's track. Counts and the
-        // checked-out list read sessions, not these display dots.
-        const side = cioTlSides(s.out, s.out, n);
-        m.events.push({
-          ms: s.outMs, type: "checkout", row: s.out,
-          item: cioTlGearItem(s.out),
-          partner: side.partner,
-          actorName: side.actorName,
-          viewerIsPartner: side.viewerIsPartner,
-          returnedBy: "", partial: false, tripSize: 0, tripBack: 0, overnightClose: false
-        });
-      });
-    }
-    if (s.back && s.backMs >= dayStart && s.backMs < dayEnd){
-      // The return lands on the track of everyone in the session, not just
-      // whoever typed it in — otherwise a moderator whose kit a colleague
-      // returned keeps a checkout dot with nothing closing it, which is the
-      // phantom "still out" this whole block exists to avoid.
-      // Did this return finish the batch it belonged to, or leave part of it
-      // behind? Evaluated AT THE MOMENT of the return, not now — that is what
-      // makes a split return readable left to right: the devices that came
-      // back early are marked partial, and the ones that close the trip go
-      // green. A trip that never completes simply never gets a green dot.
-      const trip = trips[s.key];
-      // Judged at the end of the RETURN BATCH, not at this one row's instant.
-      const judgeAt = returnEnds[s.key] || s.backMs;
-      const backByThen = cioTripReturnedBy(trip, sessions, judgeAt);
-      const isPartial = !!trip && trip.size > 1 && backByThen < trip.size;
-      const seen = new Set();
-      [].concat(backNames, outNames).forEach(n => {
-        const key = String(n || "").trim().toLowerCase();
-        if (!key || seen.has(key)) return;
-        seen.add(key);
-        const m = slot(n);
-        if (!m) return;
-        const byOther = !backNames.some(b => b.toLowerCase() === key);
-        const pairRow = s.out || s.back;
-        const side = cioTlSides(s.back, pairRow, n);
-        m.events.push({ ms: s.backMs, type: "checkin", row: s.back,
-                        item: cioTlGearItem(s.back, s.out || null),
-                        partner: side.partner,
-                        actorName: side.actorName,
-                        viewerIsPartner: side.viewerIsPartner,
-                        returnedBy: byOther ? String(s.back.modName || "").trim() : "",
-                        partial: isPartial, tripSize: trip ? trip.size : 0, tripBack: backByThen,
-                        // Closes a loan that was already out at this day's midnight.
-                        overnightClose: !!(s.out && s.outMs < dayStart) });
-      });
-    }
-  });
-
-  // Deduplicated on a normalised key so the same person can't appear twice
-  // from a spelling difference (stray spaces are trimmed at the source now;
-  // this also folds case variants). The first spelling seen is displayed.
-  const byKey = new Map();
-  const addName = (n) => {
-    const name = String(n || "").trim();
-    if (!name) return;
-    const key = name.toLowerCase();
-    if (!byKey.has(key)) byKey.set(key, name);
-  };
-  checkInOutMods.forEach(m => addName(m.name));
-  Object.keys(byMod).forEach(addName);
-  const names = new Set(byKey.values());
-
-  if (names.size === 0){
-    listEl.innerHTML = '<div class="cio-empty">No moderators added yet.</div>';
-    cioSetOvernightCount(0);
-    return;
+  // Hour ticks. One per hour on a short window, every 2 or 3 on a long one.
+  const hours = span / 3600000;
+  const step = hours <= 10 ? 1 : hours <= 18 ? 2 : 3;
+  const ticks = [];
+  const t = new Date(ws);
+  while (t.getTime() <= we){
+    ticks.push(t.getTime());
+    t.setHours(t.getHours() + step);
   }
+  const showNow = today && now >= ws && now <= we;
+  axisEl.innerHTML = '<div class="h">Who has gear</div><div class="ax">' +
+    ticks.map((ms, i) => {
+      const cls = ["cio-gt-tk"];
+      if (i === 0) cls.push("first");
+      if (i === ticks.length - 1) cls.push("last");
+      if (i % 2 === 1) cls.push("minor");
+      const label = ms >= dayEnd ? "12am" : cioFormatHourLabel(new Date(ms).getHours());
+      return '<span class="' + cls.join(" ") + '" style="left:' + pct(X(ms)) + ';">' + label + '</span>';
+    }).join("") +
+    (showNow ? '<span class="cio-gt-nowpill" style="left:' + pct(X(now)) + ';">Now<span class="t"> · ' + escapeHtmlCio(cioGtTime(now)) + '</span></span>' : "") +
+    '</div><div class="d"></div>';
+  // Hour labels sitting under the "Now" pill are hidden rather than drawn
+  // through it. Measured, so it adapts to any width; a hidden tab measures
+  // 0 and simply hides nothing.
+  const nowPill = axisEl.querySelector(".cio-gt-nowpill");
+  if (nowPill){
+    const pr = nowPill.getBoundingClientRect();
+    if (pr.width) axisEl.querySelectorAll(".cio-gt-tk").forEach(tk => {
+      const r = tk.getBoundingClientRect();
+      if (r.width && r.left < pr.right + 4 && pr.left - 4 < r.right) tk.style.visibility = "hidden";
+    });
+  }
+  const gridLines = ticks.slice(1, -1).map(ms => '<span class="cio-gt-vl" style="left:' + pct(X(ms)) + ';"></span>').join("");
 
-  const timeFmt = (ts) => {
-    const d = parseCioTs(ts);
-    return d ? d.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" }) : ts;
-  };
-
-  // Row order for the day on screen. Recomputed here, so a date step or a
-  // data refresh (both re-enter this function) picks it up; the 24-hour
-  // toggle does not, because it only hides dots, it doesn't change which
-  // events belong to the day. Day bounds are the same dayStart/dayEnd the
-  // dots below are placed with.
-  //   1. Any check-out or check-in on the selected day, earliest event first.
-  //   2. No event that day, but still holding something checked out on an
-  //      earlier day (still out as of this day), earliest of those checkouts first.
-  //   3. Everyone else, A–Z — the order this list used to use for every row.
-  // Ties inside a tier fall through to the same alphabetical compare.
-  const activityRank = (name) => {
-    const m = byMod[name] || { held: [], events: [] };
-    if (m.events.length){
-      let earliest = Infinity;
-      m.events.forEach(ev => { if (ev.ms < earliest) earliest = ev.ms; });
-      return { tier: 0, time: earliest };
-    }
-    // Same "still out" test the pinned marker uses just below: no return,
-    // or the return lands after this day ends.
-    const stillOut = m.held.filter(s => !s.back || s.backMs >= dayEnd);
-    if (stillOut.length){
-      let earliest = Infinity;
-      stillOut.forEach(s => { if (s.outMs < earliest) earliest = s.outMs; });
-      return { tier: 1, time: earliest };
-    }
-    return { tier: 2, time: 0 };
-  };
-  const rows = Array.from(names).filter(Boolean).sort((a, b) => {
-    const ra = activityRank(a);
-    const rb = activityRank(b);
-    if (ra.tier !== rb.tier) return ra.tier - rb.tier;
-    if (ra.tier !== 2 && ra.time !== rb.time) return ra.time - rb.time;
-    return a.localeCompare(b);
-  }).map(name => {
-    const m = byMod[name] || { held: [], events: [] };
-    const dots = [];
-    let hasOffWindow = false;
-
-    if (m.held.length){
-      // Already holding equipment as of midnight — pin a marker at the very
-      // start of the visible axis instead of dropping it, since no NEW event
-      // happens today to place a dot at. One marker however many items; the
-      // tooltip carries the count and the oldest checkout, which is the one
-      // at risk of going overdue.
-      // "Still out" is a claim about NOW, so only make it when something
-      // really is open. A device carried in from a previous day and handed
-      // back during this one is closed by its own green dot further along
-      // the track; saying "still out" there is the false alarm that sent
-      // people looking for kit nobody was holding.
-      const open = m.held.filter(s => !s.back || s.backMs >= dayEnd);
-      const base = (open.length ? open : m.held).slice().sort((a, b) => a.outMs - b.outMs);
-      const oldest = base[0];
-      const n = base.length;
-      const when = parseCioTs(oldest.out.ts);
-      const sameOrPrevDay = when && when.getTime() >= dayStart - 86400000;
-      const whenLabel = !when ? "earlier"
-        : sameOrPrevDay ? timeFmt(oldest.out.ts)
-        : when.toLocaleDateString(undefined, { month: "short", day: "numeric" }) + ", " + timeFmt(oldest.out.ts);
-      const withName = otherName(oldest.out, name);
-      const withLabel = withName ? ` (with ${withName})` : "";
-      const items = `${n} item${n === 1 ? "" : "s"}`;
-      const heldEntries = base.map(s => {
-        const side = cioTlSides(s.out, s.out, name);
-        return {
-          outMs: s.outMs, out: s.out, back: s.back,
-          partner: side.partner, actorName: side.actorName, viewerIsPartner: side.viewerIsPartner
-        };
+  const rowHtml = (g) => {
+    const devWord = (n) => n + " device" + (n === 1 ? "" : "s");
+    const lastSeg = g.segs[g.segs.length - 1];
+    let parts = [gridLines];
+    // Returned part of the batch: hatched lane up to the last partial return.
+    if (g.partials.length){
+      const lastP = g.partials[g.partials.length - 1];
+      const l = X(g.firstOut), r = X(lastP.ms);
+      if (r > l) parts.push('<span class="cio-gt-ret" style="left:' + pct(l) + ';width:' + pct(r - l) + ';"></span>');
+      g.partials.forEach((p, i) => {
+        if (p.ms < ws || p.ms > we) return;
+        const tip = p.n + " back at " + cioGtTime(p.ms, dayStart) + " · " + p.after + " still out";
+        parts.push('<span class="cio-gt-pdot" style="left:' + pct(X(p.ms)) + ';" title="' + escapeHtmlCio(tip) + '"></span>');
+        if (i === g.partials.length - 1) parts.push('<span class="cio-gt-plab" style="left:calc(' + pct(X(p.ms)) + ' + 9px);">' + p.n + ' back ' + escapeHtmlCio(cioGtTime(p.ms, dayStart)) + '</span>');
       });
-      dots.push({ frac: 0, color: "yellow", pinned: true, overnight: true, count: n,
-        label: open.length
-          ? `Still out — ${items}, oldest checked out ${whenLabel}${withLabel}`
-          : `Already out at the start of the day — ${items} checked out ${whenLabel}${withLabel}, returned ${today ? "today" : "later that day"}`,
-        payload: cioTlPayloadFromHeld(heldEntries, name, dayStart) });
     }
-
-    const eventDots = [];
-    m.events.slice().sort((a, b) => a.ms - b.ms).forEach(ev => {
-      const rawFrac = (ev.ms - dayStart) / 86400000;
-      const axisFrac = (rawFrac - axisStartFrac) / (axisEndFrac - axisStartFrac);
-      if (axisFrac < 0 || axisFrac > 1){ hasOffWindow = true; return; }
-      const withName = otherName(ev.row, name);
-      let label;
-      let color;
-      if (ev.type === "checkout"){
-        label = `Checked out ${timeFmt(ev.row.ts)}${withName ? ` (with ${withName})` : ""}`;
-        color = "yellow";
-      } else {
-        label = `Checked back in ${timeFmt(ev.row.ts)}`
-          + (ev.returnedBy ? ` by ${ev.returnedBy}` : (withName ? ` (with ${withName})` : ""));
-        if (ev.partial){
-          label += ` — ${ev.tripBack} of ${ev.tripSize} returned, ${ev.tripSize - ev.tripBack} still out`;
-        } else if (ev.tripSize > 1){
-          label += ` — completes the batch of ${ev.tripSize}`;
-        }
-        color = ev.partial ? "partial" : "green";
-      }
-      eventDots.push({ frac: axisFrac, color, label, overnight: !!ev.overnightClose, ev });
+    g.segs.forEach(sg => {
+      if (sg.e <= ws || sg.s >= we) return;
+      const l = X(sg.s), w = Math.max(0.3, X(sg.e) - l);
+      const cls = ["cio-gt-bar", g.cls];
+      if (sg.solo) cls.push("solo");
+      const clipped = sg.s < ws;
+      const endLabel = (sg === lastSeg && g.stillOut) ? (today ? "now" : "midnight") : cioGtTime(sg.e, dayStart);
+      const tip = (sg.solo ? sg.holders.join(", ") + " alone" : sg.holders.join(" & ")) + " · " + devWord(sg.n) + " · " + cioGtTime(sg.s, dayStart) + " – " + endLabel;
+      const since = clipped && w > 16 ? '<span class="cio-gt-since">‹ since ' + escapeHtmlCio(cioGtTime(sg.s, dayStart)) + '</span>' : "";
+      const showN = sg.solo ? w > 9 : w > 3.5;
+      parts.push('<div class="' + cls.join(" ") + '" style="left:' + pct(l) + ';width:' + pct(w) + ';" title="' + escapeHtmlCio(tip) + '">' + since + (showN ? '<em>' + sg.n + '</em>' : "") + '</div>');
     });
-    // One numbered dot per run of the same action. Chained on
-    // CIO_TIMELINE_DOT_GAP_MS against the previous event in the group, so a
-    // shared checkoutId and a legacy row drawn ten minutes apart are one
-    // dot, and a scan eleven minutes later is not. A checkout and a check-in
-    // stay two dots even inside that window; cioSpreadTimelineDots keeps
-    // those from painting over each other. The dot sits on the earliest scan.
-    // The pinned start-of-day marker was pushed above and is not in this walk.
-    cioTlChainEventDots(eventDots).forEach(members => {
-      members.sort((a, b) => a.ev.ms - b.ev.ms);
-      cioTlApplyGroupReturnState(members, trips, sessions);
-      const count = members.length;
-      const payload = cioTlPayloadFromEvents(members.map(d => d.ev), name);
-      const overnight = members.some(d => d.overnight);
-      // A mixed group (one trip finished, another still partly out) keeps
-      // the half-dot, since "everything came back" would be the wrong read.
-      const color = members[0].ev.type === "checkout" ? "yellow"
-        : (members.some(d => d.color === "partial") ? "partial" : "green");
-      let label;
-      if (count > 1){
-        label = count + " items, " + cioTlTipRange(members.map(d => d.ev.ms));
-        if (members[0].ev.type === "checkin"){
-          const flagged = members.filter(d => d.ev.partial && d.ev.tripSize > 1);
-          if (flagged.length && flagged.every(d => d.ev.tripSize === flagged[0].ev.tripSize && d.ev.tripBack === flagged[0].ev.tripBack)){
-            const p = flagged[0].ev;
-            label += " — " + p.tripBack + " of " + p.tripSize + " returned, " + (p.tripSize - p.tripBack) + " still out";
-          } else if (!flagged.length && members[0].ev.tripSize > 1 && members.every(d => d.ev.tripSize === members[0].ev.tripSize && !d.ev.partial)){
-            label += " — completes the batch of " + members[0].ev.tripSize;
-          }
-        }
-      } else if (members[0].ev.type === "checkin"){
-        const ev = members[0].ev;
-        const withName = otherName(ev.row, name);
-        label = `Checked back in ${timeFmt(ev.row.ts)}`
-          + (ev.returnedBy ? ` by ${ev.returnedBy}` : (withName ? ` (with ${withName})` : ""));
-        if (ev.partial && ev.tripSize > 1){
-          label += ` — ${ev.tripBack} of ${ev.tripSize} returned, ${ev.tripSize - ev.tripBack} still out`;
-        } else if (ev.tripSize > 1){
-          label += ` — completes the batch of ${ev.tripSize}`;
-        }
-      } else {
-        label = members[0].label;
-      }
-      dots.push({ frac: members[0].frac, color, label, overnight, count, payload });
+    g.checkins.forEach(c => {
+      if (c.ms < ws || c.ms > we) return;
+      const tip = "Checked in " + devWord(c.n) + " at " + cioGtTime(c.ms, dayStart) + (c.who.length ? " (" + c.who.join(" & ") + ")" : "");
+      parts.push('<span class="cio-gt-stem" style="left:' + pct(X(c.ms)) + ';"></span><span class="cio-gt-ci" style="left:' + pct(X(c.ms)) + ';" title="' + escapeHtmlCio(tip) + '"></span>');
     });
-    return { name, dots, hasOffWindow, overnight: m.held.length > 0 };
-  });
+    g.joins.forEach(j => {
+      if (j.ms < ws || j.ms > we) return;
+      const who = j.names.join(", ");
+      const tip = who + " joined at " + cioGtTime(j.ms, dayStart) + (j.wasHolding ? " · +" + devWord(j.added) + ", " + j.nowOut + " out" : "");
+      parts.push('<span class="cio-gt-jn" style="left:' + pct(X(j.ms)) + ';" title="' + escapeHtmlCio(tip) + '">+</span>');
+      parts.push('<span class="cio-gt-jl" style="left:calc(' + pct(X(j.ms)) + ' + 4px);">+ <span class="full">' + escapeHtmlCio(who) + '</span><span class="short">' + escapeHtmlCio(j.names.map(cioGtFirst).join(", ")) + '</span>' + (j.wasHolding ? ' · +' + j.added : "") + '</span>');
+    });
+    if (showNow) parts.push('<span class="cio-gt-now" style="left:' + pct(X(now)) + ';"></span>');
 
-  const dotHtml = (d) => {
-    const idx = cioTlDotPayloads.length;
-    cioTlDotPayloads.push(d.payload || { groups: [] });
-    const count = d.count || 0;
-    const cls = ["cio-timeline-dot", d.color];
-    if (d.overnight) cls.push("overnight");
-    if (d.pinned) cls.push("pinned");
-    // No digit on a single item — the plain dot already says "one".
-    if (count > 1) cls.push("counted");
-    if (count >= 10) cls.push("wide");
-    if (count >= 100) cls.push("xwide");
-    const num = count > 1 ? String(count) : "";
-    return `<span class="${cls.join(" ")}" style="left:${(d.frac * 100).toFixed(3)}%;" data-frac="${d.frac}" data-count="${count}" data-tip="${escapeHtmlCio(d.label)}" data-dot="${idx}" role="button" tabindex="0" aria-label="${escapeHtmlCio(d.label)}">${num}</span>`;
+    const lastJoin = g.joins[g.joins.length - 1];
+    // "3 of 6 still out" only when part of a batch came back while the rest
+    // is still out. Gear checked in in full before a re-checkout isn't
+    // "returned" from the gear that's out now.
+    const partBack = g.stillOut ? g.partials.reduce((n, p) => n + p.n, 0) : 0;
+    const countText = g.stillOut
+      ? (partBack ? g.stillOut + " of " + (g.stillOut + partBack) + " still out" : devWord(g.stillOut))
+      : "All " + g.total + " returned";
+    const open = cioGtExpanded.has(g.key);
+    const sub = (lastJoin ? '<span class="cio-gt-join">' + escapeHtmlCio(cioGtFirst(lastJoin.names[0])) + (lastJoin.names.length > 1 ? " +" + (lastJoin.names.length - 1) : "") + ' joined ' + escapeHtmlCio(cioGtTime(lastJoin.ms, dayStart)) + '</span>' : "") +
+      '<button type="button" class="cio-gt-devbtn" data-gt="' + escapeHtmlCio(g.key) + '" aria-expanded="' + open + '">' + escapeHtmlCio(countText) + '</button>';
+
+    let durTxt, note;
+    if (g.stillOut){
+      durTxt = cioGtDur(g.durMs) + (today ? "" : "+");
+      note = g.checkouts > 1 ? "since " + cioGtTime(g.firstOut, dayStart) + " · " + g.checkouts + " checkouts"
+           : today ? "since " + cioGtTime(g.firstOut, dayStart) : "still out at midnight";
+    } else {
+      durTxt = cioGtDur(g.durMs);
+      note = (g.checkouts > 1 ? g.checkouts + " checkouts · " : "") + "back " + cioGtTime(g.lastBack, dayStart);
+    }
+    const over = g.overdue && g.stillOut ? '<span class="cio-gt-over">Overdue</span>' : "";
+    const durTip = g.stillOut ? "Out " + cioGtDur(g.durMs) + " since the first checkout at " + cioGtTime(g.firstOut, dayStart) : "Held " + cioGtDur(g.durMs) + " in total";
+
+    let devs = "";
+    if (open){
+      devs = '<div class="cio-gt-devs">' + g.ss.map(s => {
+        const o = s.out;
+        const out = !s.back;
+        const age = now - s.outMs;
+        const over = out && age > CHECKINOUT_OVERDUE_HOURS * 3600000;
+        const when = out ? "out " + cioGtTime(s.outMs, dayStart) + " · " + cioGtDur(age) + (over ? " · overdue" : "")
+                         : cioGtTime(s.outMs, dayStart) + " → " + cioGtTime(Math.max(s.backMs || 0, s.outMs), dayStart);
+        const where = [o.project, o.location].filter(Boolean).join(" / ");
+        return '<div class="cio-gt-dev"><span class="m">' + escapeHtmlCio(o.model || "(unknown)") + (o.tag ? ' <span>· ' + escapeHtmlCio(o.tag) + '</span>' : "") +
+          (where ? ' <span>· ' + escapeHtmlCio(where) + '</span>' : "") + ' <span>· ' + escapeHtmlCio(cioGtRowNames(o).join(" & ") || "(unknown)") + '</span></span>' +
+          '<span class="t ' + (over ? "over" : out ? "out" : "") + '">' + escapeHtmlCio(when) + '</span></div>';
+      }).join("") + '</div>';
+    }
+    const hasTop = g.joins.length || g.partials.length;
+    return '<div class="cio-gt-row' + (hasTop ? " has-top" : "") + '" data-gt-row="' + escapeHtmlCio(g.key) + '"><div class="cio-gt-main">' +
+      '<div class="cio-gt-who"><div class="cio-gt-names">' + cioGtNameLinks(g.names) + '</div><div class="cio-gt-sub">' + sub + '</div></div>' +
+      '<div class="cio-gt-track">' + parts.join("") + '</div>' +
+      '<div class="cio-gt-dur ' + g.cls + '" title="' + escapeHtmlCio(durTip) + '"><b>' + escapeHtmlCio(durTxt) + over + '</b><small>' + escapeHtmlCio(note) + '</small></div>' +
+      '</div>' + devs + '</div>';
   };
-  listEl.innerHTML = rows.map(r => `
-    <div class="cio-timeline-row">
-      <span class="cio-timeline-name cio-mod-link" role="button" tabindex="0" data-mod="${escapeHtmlCio(r.name)}" title="View ${escapeHtmlCio(r.name)}'s history">${escapeHtmlCio(r.name)}${r.hasOffWindow ? ` <span class="cio-timeline-offhours" title="Has activity outside the hours shown — check &quot;Show full 24 hours&quot;">⏱</span>` : ""}</span>
-      <div class="cio-timeline-track">
-        <div class="cio-timeline-baseline"></div>
-        ${r.dots.map(dotHtml).join("")}
-        ${showNowMarker ? `<span class="cio-timeline-now" style="left:${(nowAxisFrac * 100).toFixed(3)}%;"></span>` : ""}
-      </div>
-    </div>`).join("");
-  cioSetOvernightCount(rows.filter(r => r.overnight).length);
-  cioSpreadTimelineDots();
+
+  // Idle: everyone on the roster (or anywhere in the filtered log) who isn't
+  // in a row today.
+  const active = new Set();
+  groups.forEach(g => g.ss.forEach(s => cioGtKeys(s.out).forEach(k => active.add(k))));
+  const roster = new Map();
+  const addName = (n) => { const name = String(n || "").trim(); if (name && !roster.has(name.toLowerCase())) roster.set(name.toLowerCase(), name); };
+  checkInOutMods.forEach(m => addName(m.name));
+  checkInOutLog.filter(cioMatchesSelectedProject).forEach(e => cioGtRowNames(e).forEach(addName));
+  const idle = Array.from(roster.entries()).filter(([k]) => !active.has(k)).map(([, n]) => n).sort((a, b) => a.localeCompare(b));
+
+  if (!groups.length){
+    listEl.innerHTML = '<div class="cio-gt-empty">' + (roster.size ? (today ? "Nothing checked out or returned yet today." : "No check-outs or check-ins on this day.") : "No moderators added yet.") + '</div>';
+  } else {
+    listEl.innerHTML = groups.map(rowHtml).join("");
+  }
+  if (idleEl){
+    idleEl.innerHTML = idle.length
+      ? '<details class="cio-gt-idle"' + (cioGtIdleOpen ? " open" : "") + '><summary><span class="chev"></span><span><b>' + idle.length + ' moderator' + (idle.length === 1 ? "" : "s") + '</b> with ' + (today ? "nothing out" : "no activity that day") + '</span><span class="peek">' + escapeHtmlCio(idle.slice(0, 4).join(" · ") + (idle.length > 4 ? " · +" + (idle.length - 4) : "")) + '</span></summary>' +
+        '<div class="cio-gt-idle-list">' + idle.map(n => '<span class="cio-mod-link" role="button" tabindex="0" data-mod="' + escapeHtmlCio(n) + '">' + escapeHtmlCio(n) + '</span>').join("") + '</div></details>'
+      : "";
+    const det = idleEl.querySelector("details");
+    if (det) det.addEventListener("toggle", () => { cioGtIdleOpen = det.open; });
+  }
+  cioSetOvernightCount(groups.filter(g => g.carried).length);
+  cioSafeRender("needs attention", () => renderCioSidePanel(today ? view : null, now));
+}
+
+(function wireCioGroupTimeline(){
+  const list = document.getElementById("cio-timeline-list");
+  if (list){
+    list.addEventListener("click", e => {
+      const btn = e.target.closest && e.target.closest(".cio-gt-devbtn");
+      if (!btn) return;
+      const key = btn.getAttribute("data-gt");
+      if (cioGtExpanded.has(key)) cioGtExpanded.delete(key); else cioGtExpanded.add(key);
+      renderCioModTimeline();
+      const again = Array.from(list.querySelectorAll(".cio-gt-devbtn")).find(b => b.getAttribute("data-gt") === key);
+      if (again) again.focus();
+    });
+  }
+  // The idle list sits outside #cio-timeline-list, so its names need their
+  // own (delegated) handler to open the profile.
+  const idle = document.getElementById("cio-gt-idle-wrap");
+  if (idle){
+    const open = el => { const n = el.getAttribute("data-mod"); if (n) openCioModProfile(n); };
+    idle.addEventListener("click", e => { const el = e.target.closest && e.target.closest(".cio-mod-link"); if (el) open(el); });
+    idle.addEventListener("keydown", e => {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      const el = e.target.closest && e.target.closest(".cio-mod-link");
+      if (el){ e.preventDefault(); open(el); }
+    });
+  }
+})();
+
+// Needs attention + Today. Always about NOW (today's groups), whichever day
+// the timeline is showing, and follows the Project filter like the KPIs.
+function renderCioSidePanel(todayView, now){
+  const listEl = document.getElementById("cio-attn-list");
+  const todayEl = document.getElementById("cio-today");
+  const countEl = document.getElementById("cio-attn-count");
+  const openCountEl = document.getElementById("cio-side-open-count");
+  if (!listEl || !todayEl) return;
+  const t0 = new Date(now); t0.setHours(0, 0, 0, 0);
+  const todayStart = t0.getTime();
+  const t1 = new Date(t0); t1.setDate(t1.getDate() + 1);
+  const todayEnd = t1.getTime();
+  const view = todayView || cioGtDay(todayStart, todayEnd, now);
+  const groups = view.groups;
+  const sessions = cioSessionMap();
+  const trips = cioTripIndex();
+  const H = 3600000;
+  const overdueH = CHECKINOUT_OVERDUE_HOURS;
+  const devWord = (n) => n + " device" + (n === 1 ? "" : "s");
+  const nameText = (g) => cioGtNameList(g.names);
+  const card = (cls, icon, title, body) =>
+    '<div class="cio-attn ' + cls + '"><div class="ic">' + icon + '</div><div class="body"><div class="t">' + title + '</div>' + body + '</div></div>';
+  const cards = [];
+
+  const holding = groups.filter(g => g.openNow.length);
+  // 1. Oldest out.
+  if (holding.length){
+    const g = holding.slice().sort((a, b) => a.oldestOpen - b.oldestOpen)[0];
+    const ageH = (now - g.oldestOpen) / H;
+    const isOver = ageH > overdueH;
+    const cls = isOver ? "r" : cioGtAgeClass(ageH);
+    const tail = isOver ? cioGtDur((ageH - overdueH) * H) + " past the " + overdueH + "h mark" : "overdue in " + cioGtDur((overdueH - ageH) * H);
+    cards.push({ cls, html: card(cls, "!", isOver ? "Overdue" : "Oldest out",
+      '<div class="w">' + nameText(g) + '</div><div class="d">' + devWord(g.openNow.length) + " · " + cioGtDur(now - g.oldestOpen) + " out · " + tail + '</div>') });
+  }
+  // 2. Partly returned: a batch with some devices back and some still out.
+  const partial = [];
+  holding.forEach(g => {
+    const seen = new Set();
+    let size = 0, back = 0, lastBack = 0;
+    g.openNow.forEach(s => {
+      const trip = trips[s.key];
+      if (!trip || trip.size < 2 || seen.has(trip)) return;
+      seen.add(trip);
+      const b = cioTripReturnedBy(trip, sessions, Infinity);
+      if (b <= 0 || b >= trip.size) return;
+      size += trip.size; back += b;
+      trip.ids.forEach(id => { const x = sessions[id]; if (x && x.back && x.backMs > lastBack) lastBack = x.backMs; });
+    });
+    if (size) partial.push({ g, size, back, lastBack });
+  });
+  if (partial.length){
+    const shown = partial.slice(0, 3);
+    cards.push({ cls: "a", html: card("a", "½", "Partly returned", shown.map(p =>
+      '<div class="w">' + nameText(p.g) + '</div><div class="d">' + (p.size - p.back) + " of " + p.size + " still out · " + p.back + " back" + (p.lastBack ? " at " + escapeHtmlCio(cioGtTime(p.lastBack, todayStart)) : "") + '</div>').join("") +
+      (partial.length > 3 ? '<div class="d">+' + (partial.length - 3) + " more</div>" : "")) });
+  }
+  // 3. Partner changes today.
+  const changes = [];
+  groups.forEach(g => g.joins.forEach(j => { if (j.ms >= todayStart) changes.push({ g, j }); }));
+  changes.sort((a, b) => a.j.ms - b.j.ms);
+  if (changes.length){
+    const shown = changes.slice(-4);
+    cards.push({ cls: "v", html: card("v", "+", "Partner changes today", shown.map(({ j }) => {
+      const joined = j.names.map(cioGtFirst).join(" & ");
+      const withWho = j.prior.length ? " joined " + j.prior.map(cioGtFirst).join(" & ") : " joined";
+      const detail = j.wasHolding ? "added " + devWord(j.added) + ", " + j.nowOut + " now out"
+        : j.lastIn ? "after " + j.lastIn.who.map(cioGtFirst).join(" & ") + " checked in " + j.lastIn.n + " at " + cioGtTime(j.lastIn.ms, todayStart)
+        : "went out together";
+      return '<div class="w">' + escapeHtmlCio(joined + withWho) + " · " + escapeHtmlCio(cioGtTime(j.ms, todayStart)) + '</div><div class="d">' + escapeHtmlCio(detail) + '</div>';
+    }).join("") + (changes.length > 4 ? '<div class="d">+' + (changes.length - 4) + " earlier</div>" : "")) });
+  }
+  // 4. Nearing overdue: anything 36h+ that isn't overdue yet.
+  const near = holding.map(g => {
+    const ss = g.openNow.filter(s => { const h = (now - s.outMs) / H; return h >= CIO_GT_NEAR_H && h <= overdueH; });
+    return ss.length ? { g, n: ss.length, oldest: Math.min.apply(null, ss.map(s => s.outMs)) } : null;
+  }).filter(Boolean).sort((a, b) => a.oldest - b.oldest);
+  if (near.length){
+    cards.push({ cls: "r", html: card("r", "⏱", "Nearing overdue (" + CIO_GT_NEAR_H + "h+)", near.slice(0, 3).map(x =>
+      '<div class="w">' + nameText(x.g) + '</div><div class="d">' + devWord(x.n) + " · overdue in " + cioGtDur(overdueH * H - (now - x.oldest)) + '</div>').join("")) });
+  }
+  let html = cards.map(c => c.html).join("");
+  if (!near.length){
+    html += card("ok", "✓", "Nearing overdue (" + CIO_GT_NEAR_H + "h+)", '<div class="w">Nothing within ' + (overdueH - CIO_GT_NEAR_H) + "h of the " + overdueH + "h mark</div>");
+  }
+  listEl.innerHTML = html;
+  const n = cards.length;
+  if (countEl) countEl.textContent = n ? n + (n === 1 ? " item" : " items") : "";
+  if (openCountEl) openCountEl.textContent = n ? String(n) : "";
+
+  // Today summary.
+  const all = Object.values(sessions).filter(s => s.out && cioMatchesSelectedProject(s.out));
+  const outToday = all.filter(s => s.outMs >= todayStart && s.outMs < todayEnd).length;
+  const backToday = all.filter(s => s.back && s.backMs >= todayStart && s.backMs < todayEnd).length;
+  const stillOut = all.filter(s => !s.back).length;
+  const checkouts = groups.reduce((sum, g) => sum + g.checkouts, 0);
+  const rows = groups.length;
+  const stat = (l, v, cls) => '<div class="ts"><div class="l">' + l + '</div><div class="v ' + (cls || "") + '">' + v + '<small>devices</small></div></div>';
+  let note = "";
+  if (checkouts > rows){
+    note = '<div class="cio-merge"><b>' + checkouts + " checkouts → " + rows + " row" + (rows === 1 ? "" : "s") + ".</b> Checkouts that share a moderator are merged into one row, so a check-in and re-checkout doesn't split the people.</div>";
+  } else if (rows){
+    note = '<div class="cio-merge"><b>' + checkouts + " checkout" + (checkouts === 1 ? "" : "s") + " on today's timeline.</b> No repeat checkouts to merge.</div>";
+  }
+  todayEl.innerHTML = '<div class="cio-today">' + stat("Checked out", outToday, "o") + stat("Returned", backToday, "g") + stat("Still out", stillOut) + '</div>' + note;
 }
 
 const cioProjectFilterEl = document.getElementById("cio-project-filter");
