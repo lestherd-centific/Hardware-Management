@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hardware Tracker — Demo</title>
+<title>Centific Hardware Tracker</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -547,9 +547,8 @@
   .returned-item .ret-line{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
   .returned-item .ret-notes{white-space:normal;margin-top:2px;}
   .returned-item .ret-model{color:var(--sub);}
-  .returned-panel .archived-panel-head{border-bottom:none;}
   /* Returned to Client tab */
-  .ret-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:16px;}
+  .ret-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:16px;}
   .ret-kpi{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:14px 16px;min-width:0;}
   .ret-kpi.accent{background:linear-gradient(135deg,var(--c-violet-soft),var(--panel));}
   .ret-kpi .l{font-size:11px;font-weight:700;color:var(--sub);text-transform:uppercase;letter-spacing:.04em;}
@@ -557,11 +556,25 @@
   .ret-kpi.accent .v{color:var(--c-violet);}
   .ret-kpi .v.txt{font-size:20px;padding:5px 0 3px;}
   .ret-kpi .s{font-size:11.5px;color:var(--sub);}
-  .ret-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:16px;align-items:start;}
+  .ret-cols{display:grid;grid-template-columns:minmax(0,0.85fr) minmax(0,2.15fr);gap:16px;align-items:start;}
   .ret-cols .model-summary{margin-bottom:0;}
-  .ret-filters{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px;}
+  .ret-filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:10px 14px;margin:0 0 16px;}
+  .ret-filters .lbl{font-size:11px;font-weight:700;color:var(--sub);text-transform:uppercase;letter-spacing:.04em;margin-right:4px;}
+  .ret-filters .sep{width:1px;align-self:stretch;background:var(--border);margin:0 6px;}
   .ret-filters .tab-btn{border-radius:999px;border:1px solid var(--border);}
   .ret-filters .tab-btn.active{border-color:transparent;}
+  .ret-fchip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);border-radius:999px;padding:5px 11px;font-size:12.5px;font-weight:600;background:var(--panel);color:var(--ink);cursor:pointer;font-family:inherit;}
+  .ret-fchip i{width:8px;height:8px;border-radius:50%;display:inline-block;}
+  .ret-fchip b{font-size:11px;color:var(--sub);}
+  .ret-fchip.on{border-color:transparent;}
+  .ret-fchip.dim{opacity:.55;}
+  .ret-chip{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:2px 9px 2px 7px;font-size:11.5px;font-weight:700;white-space:nowrap;}
+  .ret-chip i{width:7px;height:7px;border-radius:50%;display:inline-block;}
+  button.ret-chip{border:none;cursor:pointer;font-family:inherit;}
+  .rtc-recent{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;min-height:0;}
+  .rtc-bar-to{min-width:0;width:210px;padding:5px 9px;font-size:12.5px;}
+  .rtc-bar-to.rtc-need{border-color:var(--st-broken);box-shadow:0 0 0 3px rgba(220,38,38,.15);}
+  .ret-grp .model-table td small{display:block;color:var(--sub);font-size:11px;}
   .ret-bar{display:grid;grid-template-columns:minmax(70px,130px) minmax(0,1fr) 30px;gap:10px;align-items:center;font-size:13px;margin:10px 0;}
   .ret-bar .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
   .ret-bar .ct{text-align:right;font-weight:700;}
@@ -578,7 +591,8 @@
   .ret-grp .model-table{margin-bottom:10px;}
   .ret-grp .model-table td{vertical-align:top;}
   .ret-grp .model-table td.ret-notes-cell{white-space:normal;color:var(--sub);font-size:12px;min-width:90px;}
-  @media (max-width:1000px){.ret-cols{grid-template-columns:1fr;}.ret-kpis{grid-template-columns:repeat(2,minmax(0,1fr));}}
+  @media (max-width:1000px){.ret-cols{grid-template-columns:1fr;}}
+  @media (max-width:640px){.ret-kpis{grid-template-columns:1fr;}}
   .rtc-migrate{margin:10px 16px 4px;padding:10px 12px;border:1px solid var(--c-violet);border-left:4px solid var(--c-violet);border-radius:8px;background:var(--c-violet-soft);display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;}
   .rtc-migrate-title{font-weight:700;font-size:12.5px;color:var(--ink);}
   .rtc-migrate-sub{font-size:11.5px;color:var(--sub);margin-top:2px;line-height:1.4;}
@@ -957,6 +971,7 @@
       </div>
       <select id="qm-dest"></select>
       <select id="qm-location"></select>
+      <input type="text" id="qm-return-to" list="rtc-dest-list" autocomplete="off" maxlength="60" placeholder="Returned to (client project)" style="display:none;">
       <input type="text" id="qm-return-notes" maxlength="120" placeholder="Return notes (optional)" style="display:none;">
       <button id="qm-move-btn" class="primary">Move</button>
     </div>
@@ -1000,12 +1015,14 @@
     </div>
   </div>
 
+  <datalist id="rtc-dest-list"></datalist>
   <div class="rtc-toolbar" id="rtc-toolbar" style="display:none;">
     <button type="button" class="rtc-mode-btn" id="rtc-mode-btn" title="Tick devices to return them to the client">↩ Return devices</button>
     <div class="rtc-modebar" id="rtc-modebar" style="display:none;">
       <span class="rtc-mode-label">↩ Return mode</span>
       <span class="rtc-hint">Tick the devices to return to the client.</span>
       <span class="rtc-count" id="rtc-sel-count">0 selected</span>
+      <input type="text" id="rtc-bar-to" class="rtc-bar-to" list="rtc-dest-list" autocomplete="off" maxlength="60" placeholder="Returned to… (client project)">
       <button type="button" class="rtc-go" id="rtc-go-btn">↩ Return to client</button>
       <button type="button" class="rtc-clear" id="rtc-cancel-mode">Cancel</button>
     </div>
@@ -1434,7 +1451,7 @@
     </div>
   </div>
 
-  <footer class="brand">Internal prototype · Centific</footer>
+  <footer class="brand">Centific Hardware Tracker</footer>
 </main>
 
 <!-- FedEx Label preview lightbox -->
@@ -1775,6 +1792,9 @@
     <div id="rtc-sub" style="font-size:12.5px;color:var(--sub);margin:-8px 0 6px;line-height:1.45;"></div>
     <div id="rtc-list" class="rtc-list"></div>
     <div id="rtc-fields">
+      <label for="rtc-to">Returned to (client project)</label>
+      <input id="rtc-to" list="rtc-dest-list" autocomplete="off" maxlength="60" placeholder="e.g. Orbit">
+      <div id="rtc-to-chips" class="rtc-recent"></div>
       <label for="rtc-date">Return date</label>
       <input type="date" id="rtc-date">
       <label for="rtc-by">Returned by</label>
@@ -1906,7 +1926,7 @@ const ICON_HW = `<svg viewBox="0 0 24 24" width="14" height="14" fill="none" str
 // closing exactly the gap that let an old, unpatched tab keep silently
 // wiping Excel even after lastKnownGoodCounts/looksLikeBrokenEmptyRead were
 // added to fix that failure mode for any *newly loaded* tab.
-const APP_VERSION = "2026-12-15-2";
+const APP_VERSION = "2026-12-15-3";
 let versionStale = false;
 
 const EXCEL_LOAD_URL = "https://default9b415834803a4da0afdcfe6b1d52d6.49.environment.api.powerplatform.com:443/powerautomate/automations/direct/workflows/d685d4ce87b14c37897baef1d30041eb/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=tqZieZYCMgpC5imEh0w2ObioFk9tXOiTHPB-3nYmGk0";
@@ -2752,7 +2772,18 @@ const RETURN_WORKAROUND_PROJECT = "Returned To Client";
 const RETURN_MIGRATION_NOTE = "Migrated from Orbit";
 // returnedAt is left out on purpose: Excel may turn a typed date into a
 // date serial on the round trip, which would read as someone else's change.
-const RETURN_FP_KEYS = ["id","tag","model","serial","originalProject","originalLocation","kit","notes","returnedBy","returnNotes"];
+const RETURN_FP_KEYS = ["id","tag","model","serial","originalProject","originalLocation","kit","notes","returnedBy","returnNotes","returnedTo"];
+// Client project the devices were returned TO (e.g. Orbit). Rows that were
+// migrated before this field existed have no value, so they read as Orbit.
+const RETURN_MIGRATION_DEST = "Orbit";
+// (Plain function with literals: normalizeState can call it before the
+// constants above this point have been initialised.)
+function retDestOf(r){
+  const v = String((r && r.returnedTo) ?? "").trim();
+  if (v) return v;
+  const note = String((r && r.returnNotes) ?? "").trim();
+  return note === "Migrated from Orbit" || note === "Migrated from workaround project" ? "Orbit" : "";
+}
 
 function normalizeReturnedRecord(r){
   return {
@@ -2766,7 +2797,8 @@ function normalizeReturnedRecord(r){
     notes: Array.isArray(r.notes) ? r.notes : parseNotesColumn(r.notes),
     returnedAt: String(r.returnedAt ?? ""),
     returnedBy: String(r.returnedBy ?? ""),
-    returnNotes: String(r.returnNotes ?? "")
+    returnNotes: String(r.returnNotes ?? ""),
+    returnedTo: retDestOf(r)
   };
 }
 
@@ -2775,7 +2807,7 @@ function returnedRecordFromDevice(d, meta){
     id: d.id, tag: d.tag, model: d.model, serial: d.serial,
     originalProject: d.bucket, originalLocation: d.location, kit: d.kit,
     notes: (d.notes || []).slice(),
-    returnedAt: meta.returnedAt, returnedBy: meta.returnedBy, returnNotes: meta.returnNotes
+    returnedAt: meta.returnedAt, returnedBy: meta.returnedBy, returnNotes: meta.returnNotes, returnedTo: meta.returnedTo
   });
 }
 
@@ -2859,7 +2891,7 @@ function computeFleetFingerprint(data){
     norm(data.locations, ["bucket","name"]),
     // Only once this tab knows the Returns table exists, so a Load flow
     // updated mid-session doesn't read as someone else's change.
-    ...(returnsActive ? [norm(data.returns, RETURN_FP_KEYS)] : [])
+    ...(returnsActive ? [norm((data.returns || []).map(r => Object.assign({}, r, { returnedTo: retDestOf(r) })), RETURN_FP_KEYS)] : [])
   ].join("\n---\n");
 }
 
@@ -3256,7 +3288,8 @@ async function doPushToExcel(){
       id: String(r.id || ""), tag: String(r.tag || ""), model: String(r.model || ""), serial: String(r.serial || ""),
       originalProject: String(r.originalProject || ""), originalLocation: String(r.originalLocation || ""),
       kit: String(r.kit || ""), notes: buildNotesColumn(r.notes),
-      returnedAt: String(r.returnedAt || ""), returnedBy: String(r.returnedBy || ""), returnNotes: String(r.returnNotes || "")
+      returnedAt: String(r.returnedAt || ""), returnedBy: String(r.returnedBy || ""), returnNotes: String(r.returnNotes || ""),
+      returnedTo: String(r.returnedTo || "")
     })) : null;
     const outgoingDeviceIdSet = new Set(outgoingDevices.map(d => d.id));
     const returnsWouldVanish = sendReturns && outgoingReturns.length === 0 &&
@@ -4069,7 +4102,7 @@ function render(){
 
   // Sidebar — archived projects header first, then everything not currently pinned to main
   const sidebarEl = document.getElementById("sidebar-panel");
-  sidebarEl.innerHTML = archivedSectionHTML() + returnedSectionHTML(q) + sidebarBuckets.map(b => {
+  sidebarEl.innerHTML = archivedSectionHTML() + sidebarBuckets.map(b => {
     const isMaster = b === MASTER;
     const isMin = state.minimized.includes(b);
     const bDevices = state.devices.filter(d => d.bucket === b && matchesQuery(d, q));
@@ -4164,6 +4197,7 @@ function render(){
   renderLog();
   qmRefreshDest();
   renderModelSummary();
+  rtcRefreshDestList();
   renderReturnsTab();
   renderRtcToolbar();
 }
@@ -4209,7 +4243,7 @@ function rtcSelectedAll(){
 }
 function rtcSetMode(on){
   rtcMode = !!on;
-  if (!rtcMode) rtcSelected.clear();
+  if (!rtcMode){ rtcSelected.clear(); document.getElementById("rtc-bar-to").value = ""; }
   render();
 }
 function renderRtcToolbar(){
@@ -4224,7 +4258,12 @@ function renderRtcToolbar(){
 }
 document.getElementById("rtc-mode-btn").addEventListener("click", () => rtcSetMode(true));
 document.getElementById("rtc-cancel-mode").addEventListener("click", () => rtcSetMode(false));
-document.getElementById("rtc-go-btn").addEventListener("click", () => openReturnModal("return", null));
+document.getElementById("rtc-go-btn").addEventListener("click", () => {
+  const to = document.getElementById("rtc-bar-to");
+  if (!rtcCanonDest(to.value)){ to.classList.add("rtc-need"); to.focus(); return; }
+  openReturnModal("return", null);
+});
+document.getElementById("rtc-bar-to").addEventListener("input", e => e.target.classList.remove("rtc-need"));
 
 function rtcArchiveBlockers(bucket){
   return state.accessories.filter(a => a.bucket === bucket).length + state.props.filter(p => p.bucket === bucket).length;
@@ -4253,25 +4292,65 @@ function rtcRestoreTarget(r){
   return state.buckets.includes(r.originalProject) ? r.originalProject : MASTER;
 }
 
-// The full returned list now lives in the "Returned to Client" tab; the
-// sidebar only keeps a small link to it.
-function returnedSectionHTML(q){
-  if (!returnsActive) return "";
-  return `
-    <div class="archived-panel returned-panel">
-      <div class="archived-panel-head ret-open-tab" title="Open the Returned to Client tab">
-        <span>${RETURNED_LABEL} (${(state.returned || []).length})</span>
-        <span class="archived-toggle">View ↗</span>
-      </div>
-    </div>
-  `;
-}
-
 // --- Returned to Client tab ---
 var retRange = "all"; // "all" | "month" | "90d" — view only, not saved
-const retExpanded = new Set(); // project groups left open — view only
+const RET_NONE = "__none__"; // chip / group key for rows with no returnedTo
+var retDest = ""; // "" = All, RET_NONE, or a client project name — view only
+const retExpanded = new Set(); // client groups left open — view only
 const RET_PALETTE = ["#6d28d9","#ec4899","#2563eb","#16a34a","#a16207","#0891b2","#dc2626"];
 const RET_OTHER = "#9c98b0";
+// Each client project gets a colour from its name, so it never changes.
+// Colours go out in order of each client's first return, so they stay put as
+// more returns come in (and two clients never share one until there are more
+// than ten).
+const RET_DEST_COLORS = ["#7c3aed","#db2777","#2563eb","#16a34a","#d97706","#0891b2","#dc2626","#65a30d","#0d9488","#64748b"];
+var retColorMap = {};
+function retBuildColors(){
+  const first = {};
+  (state.returned || []).forEach(r => {
+    const v = String(r.returnedTo || "").trim();
+    if (!v) return;
+    const d = formatReturnDate(r.returnedAt) || "9999";
+    if (!(v in first) || d < first[v]) first[v] = d;
+  });
+  retColorMap = {};
+  Object.keys(first).sort((a, b) => first[a].localeCompare(first[b]) || a.localeCompare(b)).forEach((n, i) => {
+    retColorMap[n] = RET_DEST_COLORS[i % RET_DEST_COLORS.length];
+  });
+}
+function retDestColor(name){
+  if (!name || name === RET_NONE) return RET_OTHER;
+  return retColorMap[name] || RET_OTHER;
+}
+function retChipHTML(name, asButton){
+  const c = retDestColor(name);
+  const label = name && name !== RET_NONE ? name : "(not set)";
+  const tag = asButton ? "button type=\"button\"" : "span";
+  return `<${tag} class="ret-chip" style="color:${c};background:${c}22" ${asButton ? `data-dest="${escapeHtmlCio(name)}"` : ""}><i style="background:${c}"></i>${escapeHtmlCio(label)}</${asButton ? "button" : "span"}>`;
+}
+
+// Client projects seen so far, most recently used first — feeds every picker.
+function rtcDestOptions(){
+  const m = {};
+  (state.returned || []).forEach(r => {
+    const v = String(r.returnedTo || "").trim();
+    if (!v) return;
+    const e = m[v.toLowerCase()] || (m[v.toLowerCase()] = { name: v, n: 0, last: "" });
+    e.n++;
+    const d = formatReturnDate(r.returnedAt);
+    if (d > e.last) e.last = d;
+  });
+  return Object.values(m).sort((a, b) => b.last.localeCompare(a.last) || b.n - a.n || a.name.localeCompare(b.name)).map(e => e.name);
+}
+// Trim, and reuse the existing spelling/case of a client project when it matches.
+function rtcCanonDest(v){
+  const t = String(v || "").trim().replace(/\s+/g, " ").slice(0, 60);
+  if (!t) return "";
+  return rtcDestOptions().find(o => o.toLowerCase() === t.toLowerCase()) || t;
+}
+function rtcRefreshDestList(){
+  document.getElementById("rtc-dest-list").innerHTML = rtcDestOptions().map(o => `<option value="${escapeHtmlCio(o)}">`).join("");
+}
 
 function retIso(d){
   return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
@@ -4286,6 +4365,7 @@ function retInRange(r, range){
 }
 
 function renderReturnsTab(){
+  retBuildColors();
   const btn = document.querySelector('#page-tabs [data-page-tab="returned"]');
   const sec = document.getElementById("page-section-returned");
   if (!btn || !sec) return;
@@ -4297,32 +4377,40 @@ function renderReturnsTab(){
   }
   const q = document.getElementById("search").value.trim().toLowerCase();
   const all = state.returned || [];
-  const rows = all
+  const keyOf = r => String(r.returnedTo || "").trim() || RET_NONE;
+  const byDate = (a, b) => formatReturnDate(b.returnedAt).localeCompare(formatReturnDate(a.returnedAt)) || String(a.serial).localeCompare(String(b.serial));
+  // Time filter + search first; the client chips then count within that.
+  const base = all
     .filter(r => retInRange(r, retRange))
-    .filter(r => !q || [r.tag, r.model, r.serial, r.originalProject, r.returnedBy, r.returnNotes].join(" ").toLowerCase().includes(q))
-    .sort((a, b) => formatReturnDate(b.returnedAt).localeCompare(formatReturnDate(a.returnedAt)) || String(a.serial).localeCompare(String(b.serial)));
+    .filter(r => !q || [r.tag, r.model, r.serial, r.originalProject, r.returnedBy, r.returnNotes, r.returnedTo].join(" ").toLowerCase().includes(q))
+    .sort(byDate);
+  const overall = {};
+  all.forEach(r => { overall[keyOf(r)] = (overall[keyOf(r)] || 0) + 1; });
+  const chipCounts = {};
+  base.forEach(r => { chipCounts[keyOf(r)] = (chipCounts[keyOf(r)] || 0) + 1; });
+  const chipKeys = Object.keys(overall).sort((a, b) => a === RET_NONE ? 1 : b === RET_NONE ? -1 : overall[b] - overall[a] || a.localeCompare(b));
+  if (retDest && !(retDest in overall)) retDest = ""; // that client has nothing left
+  const rows = retDest ? base.filter(r => keyOf(r) === retDest) : base;
 
   // Model colours are fixed by overall count so they don't shift with the filter.
-  const overall = {};
-  all.forEach(r => { overall[r.model] = (overall[r.model] || 0) + 1; });
-  const modelOrder = Object.keys(overall).sort((a, b) => overall[b] - overall[a] || a.localeCompare(b));
+  const modelTotals = {};
+  all.forEach(r => { modelTotals[r.model] = (modelTotals[r.model] || 0) + 1; });
+  const modelOrder = Object.keys(modelTotals).sort((a, b) => modelTotals[b] - modelTotals[a] || a.localeCompare(b));
   const colorOf = m => { const i = modelOrder.indexOf(m); return i >= 0 && i < RET_PALETTE.length ? RET_PALETTE[i] : RET_OTHER; };
 
   const groups = {};
-  rows.forEach(r => { (groups[r.originalProject || "—"] = groups[r.originalProject || "—"] || []).push(r); });
-  const names = Object.keys(groups).sort((a, b) => groups[b].length - groups[a].length || a.localeCompare(b, undefined, { sensitivity: "base" }));
-
+  rows.forEach(r => { (groups[keyOf(r)] = groups[keyOf(r)] || []).push(r); });
+  const names = Object.keys(groups).sort((a, b) => a === RET_NONE ? 1 : b === RET_NONE ? -1 : groups[b].length - groups[a].length || a.localeCompare(b, undefined, { sensitivity: "base" }));
   const modelCounts = {};
   rows.forEach(r => { modelCounts[r.model] = (modelCounts[r.model] || 0) + 1; });
-  const topModel = Object.keys(modelCounts).sort((a, b) => modelCounts[b] - modelCounts[a] || a.localeCompare(b))[0];
   const thisMonth = rows.filter(r => retInRange(r, "month")).length;
+  const clients = names.filter(n => n !== RET_NONE).length;
 
-  const kpi = (cls, label, val, sub, txt) => `<div class="ret-kpi${cls}"><div class="l">${label}</div><div class="v${txt ? " txt" : ""}">${val}</div><div class="s">${sub}</div></div>`;
+  const kpi = (cls, label, val, sub) => `<div class="ret-kpi${cls}"><div class="l">${label}</div><div class="v">${val}</div><div class="s">${sub}</div></div>`;
   const kpis = `<div class="ret-kpis">
-    ${kpi(" accent", "Total returned", rows.length, "across all projects")}
-    ${kpi("", "Projects", names.length, "with returned devices")}
+    ${kpi(" accent", "Total returned", rows.length, "in this view")}
+    ${kpi("", "Client projects", clients, "returned to")}
     ${kpi("", "Returned this month", thisMonth, "by return date")}
-    ${kpi("", "Most-returned model", topModel ? escapeHtmlCio(topModel) : "—", topModel ? modelCounts[topModel] + " device" + (modelCounts[topModel] === 1 ? "" : "s") : "no returns", true)}
   </div>`;
 
   const maxN = names.length ? groups[names[0]].length : 1;
@@ -4331,50 +4419,64 @@ function renderReturnsTab(){
     g.forEach(r => { mc[r.model] = (mc[r.model] || 0) + 1; });
     const segs = Object.keys(mc).sort((a, b) => mc[b] - mc[a] || a.localeCompare(b))
       .map(m => `<span style="width:${mc[m] / g.length * 100}%;background:${colorOf(m)}" title="${escapeHtmlCio(m)}: ${mc[m]}"></span>`).join("");
-    return `<div class="ret-bar"><span class="nm" title="${escapeHtmlCio(n)}">${escapeHtmlCio(n)}</span><div class="ret-track" style="width:${g.length / maxN * 100}%">${segs}</div><span class="ct">${g.length}</span></div>`;
+    return `<div class="ret-bar"><span class="nm">${retChipHTML(n)}</span><div class="ret-track" style="width:${g.length / maxN * 100}%">${segs}</div><span class="ct">${g.length}</span></div>`;
   }).join("");
   const legend = Object.keys(modelCounts).sort((a, b) => modelCounts[b] - modelCounts[a] || a.localeCompare(b))
     .map(m => `<span><i style="background:${colorOf(m)}"></i>${escapeHtmlCio(m)}</span>`).join("");
 
+  const chipBtn = (key, label, count, on, color) => `<button type="button" class="ret-fchip${on ? " on" : ""}${count ? "" : " dim"}" data-ret-dest="${escapeHtmlCio(key)}" style="${on ? `background:${color}22;color:${color};border-color:${color}` : ""}"><i style="background:${color}"></i>${label} <b>${count}</b></button>`;
   const ranges = [["all", "All time"], ["month", "This month"], ["90d", "Last 90 days"]];
+  const filterBar = `<div class="ret-filters"><span class="lbl">Returned to</span>
+    <button type="button" class="ret-fchip${retDest ? "" : " on"}" data-ret-dest="" style="${retDest ? "" : "background:var(--c-violet-soft);color:var(--c-violet)"}">All <b style="${retDest ? "" : "color:var(--c-violet)"}">${base.length}</b></button>
+    ${chipKeys.map(k => chipBtn(k, escapeHtmlCio(k === RET_NONE ? "(not set)" : k), chipCounts[k] || 0, retDest === k, retDestColor(k))).join("")}
+    <span class="sep"></span>
+    ${ranges.map(([k, l]) => `<button type="button" class="tab-btn${retRange === k ? " active" : ""}" data-ret-range="${k}">${l}</button>`).join("")}
+  </div>`;
+
   const groupsHTML = names.map(n => {
     const g = groups[n];
     const open = retExpanded.has(n) || !!q;
     const last = g.map(r => formatReturnDate(r.returnedAt)).sort().pop();
     const body = open ? `
-      <table class="model-table"><thead><tr><th>Tag</th><th>Model</th><th>Serial</th><th>Location</th><th>Returned</th><th>By</th><th>Notes</th><th></th></tr></thead><tbody>
+      <table class="model-table"><thead><tr><th>Device</th><th>Model</th><th>From project</th><th>Returned to</th><th>Returned</th><th>Notes</th><th></th></tr></thead><tbody>
       ${g.map(r => {
         const toOriginal = rtcRestoreTarget(r) === r.originalProject;
         const tip = toOriginal ? `Put back in ${r.originalProject} as In stock`
           : `${r.originalProject || "Its project"} is archived or gone — goes to ${MASTER} as In stock`;
         return `<tr>
-          <td>${escapeHtmlCio(r.tag)}</td><td>${escapeHtmlCio(r.model)}</td><td>${escapeHtmlCio(r.serial)}</td>
-          <td>${escapeHtmlCio(r.originalLocation || "—")}</td><td>${escapeHtmlCio(formatReturnDate(r.returnedAt) || "—")}</td>
-          <td>${escapeHtmlCio(r.returnedBy || "—")}</td><td class="ret-notes-cell">${escapeHtmlCio(r.returnNotes)}</td>
+          <td><b>${escapeHtmlCio(r.serial)}</b><small>${escapeHtmlCio(r.tag)}</small></td><td>${escapeHtmlCio(r.model)}</td>
+          <td>${escapeHtmlCio(r.originalProject || "—")}${r.originalLocation ? `<small>${escapeHtmlCio(r.originalLocation)}</small>` : ""}</td>
+          <td>${retChipHTML(keyOf(r))}</td>
+          <td>${escapeHtmlCio(formatReturnDate(r.returnedAt) || "—")}<small>${escapeHtmlCio(r.returnedBy || "—")}</small></td>
+          <td class="ret-notes-cell">${escapeHtmlCio(r.returnNotes)}</td>
           <td class="num"><button class="restore-btn ret-restore-btn" data-id="${escapeHtmlCio(r.id)}" title="${escapeHtmlCio(tip)}">↩ Restore</button></td>
         </tr>`;
       }).join("")}</tbody></table>` : "";
-    return `<div class="ret-grp"><div class="ret-grp-h" data-ret-proj="${escapeHtmlCio(n)}"><span><span class="car">${open ? "▾" : "▸"}</span>${escapeHtmlCio(n)}<span class="count-pill">${g.length}</span></span><span class="meta">Last returned ${escapeHtmlCio(last || "—")}</span></div>${body}</div>`;
+    return `<div class="ret-grp"><div class="ret-grp-h" data-ret-proj="${escapeHtmlCio(n)}"><span><span class="car">${open ? "▾" : "▸"}</span>${retChipHTML(n)}<span class="count-pill">${g.length}</span></span><span class="meta">Last returned ${escapeHtmlCio(last || "—")}</span></div>${body}</div>`;
   }).join("");
   const empty = all.length === 0 ? "Nothing returned yet. Tick devices in a project and press “Return to client”."
     : rows.length === 0 ? "No returned devices match the current filter or search." : "";
 
   sec.innerHTML = `
-    <div class="ret-filters" id="ret-range">${ranges.map(([k, l]) => `<button class="tab-btn${retRange === k ? " active" : ""}" data-ret-range="${k}">${l}</button>`).join("")}</div>
+    ${filterBar}
     ${kpis}
     <div class="ret-cols">
-      <div class="model-summary"><h3>Returned by project</h3>
-        <div class="qm-hint" style="margin:-4px 0 6px;">Bar = devices returned; colours = model mix.</div>
+      <div class="model-summary"><h3>Returned by client project</h3>
+        <div class="qm-hint" style="margin:-4px 0 6px;">Colours = model mix. Click a chip above to filter.</div>
         ${bars || `<div class="empty-hint small">${empty}</div>`}
         ${legend ? `<div class="ret-legend">${legend}</div>` : ""}
       </div>
-      <div class="model-summary"><h3>Devices by project</h3>
+      <div class="model-summary"><h3>Devices by client project</h3>
         ${groupsHTML || `<div class="empty-hint small">${empty}</div>`}
       </div>
     </div>`;
 
   sec.querySelectorAll("[data-ret-range]").forEach(b => b.addEventListener("click", () => {
     retRange = b.getAttribute("data-ret-range");
+    renderReturnsTab();
+  }));
+  sec.querySelectorAll("[data-ret-dest]").forEach(b => b.addEventListener("click", () => {
+    retDest = b.getAttribute("data-ret-dest");
     renderReturnsTab();
   }));
   sec.querySelectorAll("[data-ret-proj]").forEach(h => h.addEventListener("click", () => {
@@ -4400,9 +4502,6 @@ function wireReturnControls(container){
   });
   container.querySelectorAll(".rtc-migrate-btn").forEach(btn => {
     btn.addEventListener("click", () => openReturnModal("migrate", btn.getAttribute("data-bucket")));
-  });
-  container.querySelectorAll(".ret-open-tab").forEach(el => {
-    el.addEventListener("click", () => switchPageTab("returned"));
   });
 }
 
@@ -4452,6 +4551,13 @@ function openReturnModal(mode, bucket){
   document.getElementById("rtc-list").innerHTML = devs.map(d =>
     `<div>• ${escapeHtmlCio(d.serial)} · ${escapeHtmlCio(d.tag)} · <span style="color:var(--sub);">${escapeHtmlCio(d.model)}</span></div>`).join("");
   document.getElementById("rtc-fields").style.display = mode === "migrate" ? "none" : "";
+  const barTo = document.getElementById("rtc-bar-to");
+  document.getElementById("rtc-to").value = mode === "return" && barTo ? rtcCanonDest(barTo.value) : "";
+  retBuildColors();
+  document.getElementById("rtc-to-chips").innerHTML = rtcDestOptions().slice(0, 5).map(o => retChipHTML(o, true)).join("");
+  document.getElementById("rtc-to-chips").querySelectorAll("[data-dest]").forEach(b => b.addEventListener("click", () => {
+    document.getElementById("rtc-to").value = b.getAttribute("data-dest");
+  }));
   document.getElementById("rtc-date").value = rtcTodayIso();
   document.getElementById("rtc-by").value = rtcCurrentUserName();
   document.getElementById("rtc-notes").value = "";
@@ -4478,9 +4584,12 @@ function confirmReturnModal(){
   const returnNotes = document.getElementById("rtc-notes").value.trim();
   if (!returnedAt){ errEl.textContent = "Pick the return date."; return; }
   if (!returnedBy){ errEl.textContent = "Enter who returned them."; return; }
+  const returnedTo = rtcCanonDest(document.getElementById("rtc-to").value);
+  if (!returnedTo){ errEl.textContent = "Enter which client project they're returned to."; return; }
   closeReturnModal();
-  const entries = moveDevicesToReturned(ctx.ids, { returnedAt, returnedBy, returnNotes });
+  const entries = moveDevicesToReturned(ctx.ids, { returnedAt, returnedBy, returnNotes, returnedTo });
   rtcMode = false; rtcSelected.clear(); // a finished return ends selection mode
+  document.getElementById("rtc-bar-to").value = "";
   if (!entries.length) return;
   save();
   render();
@@ -4495,7 +4604,7 @@ function migrateWorkaroundProject(bucket){
   const ids = state.devices.filter(d => d.bucket === bucket).map(d => String(d.id));
   if (!ids.length) return;
   const entries = moveDevicesToReturned(ids, {
-    returnedAt: rtcTodayIso(), returnedBy: rtcCurrentUserName(), returnNotes: RETURN_MIGRATION_NOTE
+    returnedAt: rtcTodayIso(), returnedBy: rtcCurrentUserName(), returnNotes: RETURN_MIGRATION_NOTE, returnedTo: RETURN_MIGRATION_DEST
   });
   if (rtcArchiveBlockers(bucket) === 0 && state.buckets.includes(bucket)){
     state.buckets = state.buckets.filter(b => b !== bucket);
@@ -5859,6 +5968,7 @@ function qmRefreshLocation(){
   const ret = bucket === QM_RETURN;
   const moveBtn = document.getElementById("qm-move-btn");
   document.getElementById("qm-return-notes").style.display = ret ? "" : "none";
+  document.getElementById("qm-return-to").style.display = ret ? "" : "none";
   moveBtn.textContent = ret ? "Return to client" : "Move";
   moveBtn.classList.toggle("qm-return", ret);
   moveBtn.classList.toggle("primary", !ret);
@@ -5919,6 +6029,14 @@ function qmFindReturned(query){
 // buttons: moveDevicesToReturned, then the normal save.
 function qmReturnChipped(feedback, input){
   const notesEl = document.getElementById("qm-return-notes");
+  const toEl = document.getElementById("qm-return-to");
+  const returnedTo = rtcCanonDest(toEl.value);
+  if (!returnedTo){
+    feedback.textContent = "Enter which client project these are being returned to.";
+    feedback.className = "qm-feedback err";
+    toEl.focus();
+    return;
+  }
   const devices = qmTaggedIds.map(id => state.devices.find(x => x.id === id)).filter(Boolean);
   const returnedIds = new Set((state.returned || []).map(r => String(r.id)));
   const skipped = devices.filter(d => returnedIds.has(String(d.id)));
@@ -5930,7 +6048,7 @@ function qmReturnChipped(feedback, input){
   }
   if (ids.length > 5 && !confirm(`Return ${ids.length} devices to the client? Each one can be restored later.`)) return;
   const entries = moveDevicesToReturned(ids, {
-    returnedAt: rtcTodayIso(), returnedBy: rtcCurrentUserName(), returnNotes: notesEl.value.trim()
+    returnedAt: rtcTodayIso(), returnedBy: rtcCurrentUserName(), returnNotes: notesEl.value.trim(), returnedTo
   });
   save();
   render();
@@ -5943,6 +6061,7 @@ function qmReturnChipped(feedback, input){
   qmRenderTags();
   input.value = "";
   notesEl.value = "";
+  toEl.value = "";
   document.getElementById("qm-suggestions").classList.remove("open");
 }
 
