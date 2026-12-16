@@ -1069,6 +1069,110 @@
     .fdx-filter-bar .fdx-field{flex:1 1 100%;min-width:0;}
     .fdx-toast-container{left:12px;right:12px;bottom:12px;max-width:none;}
   }
+
+  /* Purchase Requests tab (pr-*) and access key (ak-*) */
+  .pr-newbadge{font-size:9.5px;font-weight:700;background:var(--c-pink);color:#fff;border-radius:999px;padding:1px 6px;margin-left:4px;}
+  .pr-kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:14px;}
+  .pr-kpi{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:10px 12px;min-width:0;}
+  .pr-kpi .l{font-size:11.5px;color:var(--sub);}
+  .pr-kpi .v{font-size:22px;font-weight:600;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .pr-card{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:14px 16px;margin-bottom:16px;min-width:0;}
+  .pr-card h3{margin:0 0 10px;font-size:13px;font-weight:600;color:var(--sub);text-transform:uppercase;letter-spacing:.03em;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;}
+  .pr-card h3 .pr-hint{text-transform:none;letter-spacing:0;font-weight:400;}
+  .pr-cols{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:16px;align-items:start;}
+  .pr-cols.form{grid-template-columns:minmax(0,1fr) 430px;}
+  .pr-filters{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:10px;}
+  .pr-chip{border:1px solid var(--border);border-radius:999px;padding:5px 11px;font-size:12px;font-weight:600;color:var(--sub);background:var(--panel);cursor:pointer;font-family:inherit;}
+  .pr-chip.active{background:var(--c-violet-soft);color:var(--c-violet);border-color:transparent;}
+  .pr-chip .n{font-weight:700;margin-left:4px;opacity:.8;}
+  .pr-spacer{flex:1;}
+  .pr-tablewrap{overflow-x:auto;}
+  .pr-table{width:100%;border-collapse:collapse;font-size:13px;}
+  .pr-table th{text-align:left;font-size:11px;font-weight:600;color:var(--sub);text-transform:uppercase;letter-spacing:.03em;padding:6px 10px;border-bottom:1px solid var(--border);white-space:nowrap;}
+  .pr-table td{padding:9px 10px;border-bottom:1px solid var(--border);vertical-align:top;}
+  .pr-table td small{display:block;color:var(--sub);font-size:11px;margin-top:1px;}
+  .pr-table tbody tr{cursor:pointer;}
+  .pr-table tbody tr:hover td{background:var(--hover-bg);}
+  .pr-table tr.sel td{background:var(--c-violet-soft);}
+  .pr-table .num{text-align:right;white-space:nowrap;}
+  .pr-pill{display:inline-block;border-radius:999px;padding:2px 9px;font-size:11px;font-weight:700;white-space:nowrap;}
+  .pr-p-draft{background:var(--hover-bg);color:var(--sub);border:1px solid var(--border);}
+  .pr-p-sent{background:var(--st-instock-bg);color:var(--st-instock);}
+  .pr-p-approved{background:var(--c-violet-soft);color:var(--c-violet);}
+  .pr-p-ordered{background:var(--cond-fair-bg);color:var(--cond-fair);}
+  .pr-p-shipped{background:var(--c-pink-soft);color:var(--c-pink);}
+  .pr-p-received{background:var(--st-inuse-bg);color:var(--st-inuse);}
+  .pr-p-cancelled{background:var(--st-broken-bg);color:var(--st-broken);}
+  .pr-proj{display:inline-block;background:var(--hover-bg);border:1px solid var(--border);border-radius:6px;padding:1px 7px;font-size:12px;font-weight:600;}
+  .pr-empty{color:var(--sub);font-size:12.5px;padding:16px 4px;}
+  .pr-err{color:var(--st-broken);font-size:12.5px;margin:6px 0;}
+  .pr-ok{color:var(--st-inuse);font-size:12.5px;margin:6px 0;}
+  .pr-steps{display:flex;margin:6px 0 14px;}
+  .pr-step{flex:1;text-align:center;font-size:10.5px;color:var(--sub);position:relative;padding-top:18px;}
+  .pr-step:before{content:"";position:absolute;top:5px;left:50%;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--border);}
+  .pr-step:after{content:"";position:absolute;top:9px;left:calc(50% + 7px);right:calc(-50% + 7px);height:2px;background:var(--border);}
+  .pr-step:last-child:after{display:none;}
+  .pr-step.done:before,.pr-step.done:after{background:var(--c-violet);}
+  .pr-step.cur:before{background:var(--c-pink);box-shadow:0 0 0 3px var(--c-pink-soft);}
+  .pr-step.done,.pr-step.cur{color:var(--ink);font-weight:600;}
+  .pr-steps.cancelled .pr-step{opacity:.45;}
+  .pr-kv{display:grid;grid-template-columns:110px minmax(0,1fr);gap:5px 10px;font-size:12.5px;margin-bottom:10px;}
+  .pr-kv .k{color:var(--sub);}
+  .pr-kv .v{overflow-wrap:anywhere;}
+  .pr-dest{border:1px solid var(--border);border-radius:8px;padding:10px 12px;margin-bottom:10px;background:var(--hover-bg);}
+  .pr-dest .dh{font-weight:700;font-size:12px;margin-bottom:4px;display:flex;justify-content:space-between;gap:8px;}
+  .pr-dest .addr{color:var(--sub);font-size:12px;margin-bottom:6px;overflow-wrap:anywhere;}
+  .pr-line{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;padding:3px 0;}
+  .pr-line a{color:var(--c-violet);text-decoration:none;font-weight:600;overflow-wrap:anywhere;}
+  .pr-line .q{white-space:nowrap;}
+  .pr-tot{display:flex;justify-content:space-between;font-weight:700;padding-top:8px;border-top:2px solid var(--border);font-size:14px;}
+  .pr-btnrow{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;align-items:center;}
+  .pr-btnrow button{font-size:12px;padding:6px 10px;}
+  .pr-danger{color:var(--st-broken) !important;}
+  .pr-inline{margin-top:10px;padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:var(--hover-bg);}
+  .pr-inline label{display:block;font-size:11.5px;font-weight:600;color:var(--sub);margin-bottom:4px;}
+  .pr-inline input{width:100%;margin-bottom:6px;}
+  .pr-tags{display:flex;gap:5px;flex-wrap:wrap;}
+  .pr-tag{font-size:11px;font-weight:700;background:var(--st-inuse-bg);color:var(--st-inuse);border-radius:6px;padding:2px 7px;}
+  .pr-callout{margin:10px 0 0;padding:9px 11px;border:1px solid var(--border);border-left:4px solid var(--c-violet);border-radius:8px;background:var(--c-violet-soft);font-size:12px;}
+  .pr-log{font-size:11.5px;color:var(--sub);line-height:1.6;border-top:1px solid var(--border);margin-top:12px;padding-top:8px;}
+  .pr-hint{font-size:11.5px;color:var(--sub);}
+  .pr-f label{display:block;font-size:11.5px;font-weight:600;color:var(--sub);margin-bottom:3px;}
+  .pr-f input,.pr-f select,.pr-f textarea{width:100%;}
+  .pr-card input,.pr-card select,.pr-card textarea{padding:8px 10px;border:1px solid var(--border);border-radius:7px;font-size:13px;font-family:inherit;background:var(--panel);color:var(--ink);box-sizing:border-box;}
+  .pr-card textarea{resize:vertical;}
+  .pr-card .invalid{border-color:var(--st-broken) !important;background:var(--st-broken-bg) !important;}
+  .pr-grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;}
+  .pr-grid3.dest{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) minmax(0,1fr);}
+  .pr-irow{display:grid;grid-template-columns:minmax(0,2.2fr) 70px 100px 90px minmax(0,1.6fr) 24px;gap:8px;align-items:center;margin-bottom:8px;}
+  .pr-irow.head{margin-bottom:2px;}
+  .pr-irow.head span{font-size:11.5px;font-weight:600;color:var(--sub);}
+  .pr-irow .lt{font-weight:700;white-space:nowrap;}
+  .pr-x{border:none !important;background:none !important;color:var(--st-broken) !important;font-size:18px;line-height:1;padding:2px 4px !important;cursor:pointer;}
+  .pr-addbtn{font-size:12px;padding:6px 10px;color:var(--c-violet);border-style:dashed !important;}
+  .pr-preview{background:var(--hover-bg);border:1px solid var(--border);border-radius:8px;padding:12px 14px;font-size:12.5px;line-height:1.55;overflow-wrap:anywhere;}
+  .pr-preview a{color:var(--c-violet);}
+  .pr-sugg{display:flex;gap:6px;flex-wrap:wrap;margin-top:5px;}
+  .pr-sugg button{font-size:11px;border:1px solid var(--border);border-radius:999px;padding:2px 8px;background:var(--panel);color:var(--sub);cursor:pointer;}
+  .pr-formfoot{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+  .pr-banner{background:var(--cond-fair-bg);color:var(--cond-fair);border:1px solid var(--cond-fair-line);border-radius:8px;padding:8px 12px;margin-bottom:14px;font-size:12.5px;}
+  .pr-fdx-flash td{outline:2px solid var(--c-pink);outline-offset:-2px;}
+  @media (max-width:1100px){ .pr-cols,.pr-cols.form{grid-template-columns:minmax(0,1fr);} .pr-kpis{grid-template-columns:repeat(3,minmax(0,1fr));} }
+  @media (max-width:640px){
+    .pr-kpis{grid-template-columns:repeat(2,minmax(0,1fr));}
+    .pr-grid3,.pr-grid3.dest{grid-template-columns:minmax(0,1fr);}
+    .pr-irow{grid-template-columns:minmax(0,1fr) 64px 84px 24px;}
+    .pr-irow.head{display:none;}
+    .pr-irow .i-name{grid-column:1 / -1;}
+    .pr-irow .i-link{grid-column:1 / span 3;}
+    .pr-irow .lt{grid-column:3 / span 2;text-align:right;}
+    .pr-table th.hide-sm,.pr-table td.hide-sm{display:none;}
+  }
+  .ak-hint{font-size:11.5px;color:var(--sub);margin-top:4px;}
+  .ak-err{color:var(--st-broken);font-size:12.5px;margin-top:6px;min-height:16px;}
+  .ak-row{display:flex;gap:6px;align-items:center;}
+  .ak-row input{flex:1;min-width:0;}
+  .pr-card button:disabled,.pr-kpis button:disabled{opacity:.5;cursor:not-allowed;}
 </style>
 </head>
 <body>
@@ -1099,6 +1203,7 @@
     <button class="page-nav-btn" type="button" data-page-tab="checkinout">Check In/Out</button>
     <button class="page-nav-btn" type="button" data-page-tab="fedex">FedEx Tracker</button>
     <button class="page-nav-btn" type="button" data-page-tab="returned" style="display:none;">↩ Returned to Client</button>
+    <button class="page-nav-btn" type="button" data-page-tab="requests" style="display:none;">🧾 Purchase Requests<span class="pr-newbadge">NEW</span></button>
   </nav>
 
   <div class="page-section" id="page-section-inventory" data-page-section="inventory">
@@ -1293,6 +1398,8 @@
   </div>
 
   <div class="page-section" id="page-section-returned" data-page-section="returned" style="display:none;"></div>
+
+  <div class="page-section" id="page-section-requests" data-page-section="requests" style="display:none;"></div>
 
   <div class="page-section" id="page-section-fedex" data-page-section="fedex" style="display:none;">
     <div class="fdx-wrap">
@@ -1648,9 +1755,36 @@
       <label>Login</label>
       <input id="auth-login-input" placeholder="Enter your login" autocomplete="off">
       <div id="auth-login-error" style="color:var(--st-broken);font-size:12.5px;margin-top:6px;min-height:16px;"></div>
-      <div class="modal-actions">
-        <button id="auth-login-submit" class="primary" style="width:100%;">Enter</button>
-      </div>
+    </div>
+    <div id="auth-key-block">
+      <label for="auth-key-input">Access key</label>
+      <input id="auth-key-input" type="password" autocomplete="off" placeholder="Enter the team access key" style="width:100%;">
+      <div id="auth-key-hint" class="ak-hint">Entered once on this browser. Ask an admin for it.</div>
+      <div id="auth-key-error" class="ak-err"></div>
+    </div>
+    <div class="modal-actions">
+      <button id="auth-login-submit" class="primary" style="width:100%;">Enter</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="accessKeyBackdrop" style="z-index:55;">
+  <div class="modal" style="width:360px;max-width:92vw;">
+    <h3 id="ak-modal-title">Access key</h3>
+    <div id="ak-modal-state" class="ak-hint" style="margin:-8px 0 10px;"></div>
+    <label for="ak-modal-input">Access key</label>
+    <div class="ak-row">
+      <input id="ak-modal-input" type="password" autocomplete="off" placeholder="Enter the team access key">
+      <button id="ak-modal-show" type="button" title="Show or hide what you typed">Show</button>
+    </div>
+    <div class="ak-hint">Stored only in this browser. It's sent to the Hardware Tracker flows, never to Check In/Out.</div>
+    <div id="ak-modal-error" class="ak-err"></div>
+    <div class="modal-actions" style="display:flex;gap:6px;justify-content:space-between;flex-wrap:wrap;">
+      <button id="ak-modal-clear" type="button" class="pr-danger">Clear key</button>
+      <span style="display:flex;gap:6px;">
+        <button id="ak-modal-cancel" type="button">Cancel</button>
+        <button id="ak-modal-save" type="button" class="primary">Save key</button>
+      </span>
     </div>
   </div>
 </div>
@@ -2083,7 +2217,7 @@ const ICON_HW = `<svg viewBox="0 0 24 24" width="14" height="14" fill="none" str
 // closing exactly the gap that let an old, unpatched tab keep silently
 // wiping Excel even after lastKnownGoodCounts/looksLikeBrokenEmptyRead were
 // added to fix that failure mode for any *newly loaded* tab.
-const APP_VERSION = "2026-12-16-1";
+const APP_VERSION = "2026-12-16-2";
 let versionStale = false;
 
 const EXCEL_LOAD_URL = "https://default9b415834803a4da0afdcfe6b1d52d6.49.environment.api.powerplatform.com:443/powerautomate/automations/direct/workflows/d685d4ce87b14c37897baef1d30041eb/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=tqZieZYCMgpC5imEh0w2ObioFk9tXOiTHPB-3nYmGk0";
@@ -2095,6 +2229,120 @@ const EXCEL_SAVE_URL = "https://default9b415834803a4da0afdcfe6b1d52d6.49.environ
 // Automate — until then this stays a placeholder and activity logging is
 // simply skipped over the network (still works locally).
 const EXCEL_LOG_URL = "https://default9b415834803a4da0afdcfe6b1d52d6.49.environment.api.powerplatform.com:443/powerautomate/automations/direct/workflows/8e26bfc93c874f6c8246a3979cb8a7e7/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=3ilEBQM-a_67fQBi3yWNIBNo7-lxWk2rs7nQWfj0J8U";
+
+// Purchase Requests has its own pair of flows (NOT the shared Load/Save), so
+// ship-to addresses, phones and the CCC never travel through anything the
+// Check In/Out site reads. Both stay empty until the flows exist; while either
+// is empty the Purchase Requests tab is hidden and nothing is ever sent.
+// Load: GET, returns { "requests": [ one row per item line ] }.
+// Save: POST JSON { op:"replace", requestId, rows:[...] } and replaces only
+// that request's rows. See the flow spec for the exact shapes.
+const PR_LOAD_URL = "";
+const PR_SAVE_URL = "";
+
+// ---------------------------------------------------------------------------
+// Access key. The flows below are being locked with a shared key: each one
+// checks the key first and answers 401 {"error":"unauthorized"} without it.
+// The key is typed once per browser (Sign in popup, or the "Access key" link
+// under the header) and lives only in this browser's localStorage, never in
+// the code. It rides along as:
+//   - GET  (Load flows):  an extra query parameter, ?…&hwkey=<key>
+//   - POST (Save / Log):  an extra "accessKey" field in the JSON body
+// Neither adds a request header, so no request becomes "non-simple" and no new
+// CORS preflight is triggered: the GETs stay simple, and the POSTs already
+// send Content-Type: application/json today. A flow that doesn't check the key
+// yet just ignores the extra field/parameter, so this can ship before any
+// flow changes.
+// Only flows in KEYED_FLOW_URLS ever get the key. The Check In/Out flows stay
+// open and never see it. Phase 2 (FedEx): add the three FedEx URLs here and
+// have fedex-tracker.js call window.hwFlowFetch instead of fetch.
+// ---------------------------------------------------------------------------
+const ACCESS_KEY_STORE = "hw-tracker-access-key-v1";
+const ACCESS_KEY_PARAM = "hwkey";
+const ACCESS_KEY_FIELD = "accessKey";
+const KEYED_FLOW_URLS = [
+  EXCEL_LOAD_URL,
+  EXCEL_SAVE_URL,
+  EXCEL_LOG_URL,
+  PR_LOAD_URL,
+  PR_SAVE_URL
+  // phase 2: FedEx read / write / delete (fedex-tracker.js)
+];
+function flowPathOf(url){ return String(url || "").split("?")[0].trim().toLowerCase(); }
+function isKeyedFlow(url){
+  const p = flowPathOf(url);
+  if (!p) return false;
+  return KEYED_FLOW_URLS.some(k => k && k.indexOf("PASTE_") !== 0 && flowPathOf(k) === p);
+}
+function getAccessKey(){
+  try { return String(localStorage.getItem(ACCESS_KEY_STORE) || ""); } catch (e){ return ""; }
+}
+function setAccessKey(value){
+  const v = String(value || "").trim();
+  try {
+    if (v) localStorage.setItem(ACCESS_KEY_STORE, v);
+    else localStorage.removeItem(ACCESS_KEY_STORE);
+  } catch (e){}
+  accessKeyRejected = false;
+  accessKeyPromptShown = false;
+}
+// True once a keyed flow has said 401 to this browser's key (or to no key).
+// While it's set, saves to Excel are held (see doPushToExcel) and the
+// prompt stays up until a key is entered and a Load succeeds.
+let accessKeyRejected = false;
+let accessKeyPromptShown = false;
+function isUnauthorizedStatus(status){ return status === 401 || status === 403; }
+// Belt and braces: a key check that answers 200 with {"error":"unauthorized"}
+// (a Response action left on the default status) must not be read as data.
+function responseSaysUnauthorized(data){
+  return !!(data && typeof data === "object" && !Array.isArray(data) &&
+    /unauthori[sz]ed/i.test(String(data.error || "")));
+}
+function unauthorizedError(status){
+  const e = new Error("Access key missing or wrong (HTTP " + status + ")");
+  e.unauthorized = true;
+  e.status = status;
+  return e;
+}
+// The one way the app calls a Power Automate flow. opts: { method, json }.
+// GET sends no headers and no body (a simple request, like before). POST sends
+// the same Content-Type: application/json the app has always sent.
+async function hwFlowFetch(url, opts){
+  const o = opts || {};
+  const method = String(o.method || "GET").toUpperCase();
+  const keyed = isKeyedFlow(url);
+  const key = keyed ? getAccessKey() : "";
+  let target = String(url);
+  const init = { method };
+  if (method === "GET" || method === "HEAD"){
+    if (key) target += (target.indexOf("?") >= 0 ? "&" : "?") + ACCESS_KEY_PARAM + "=" + encodeURIComponent(key);
+  } else {
+    init.headers = { "Content-Type": "application/json" };
+    const body = Object.assign({}, o.json || {});
+    if (key) body[ACCESS_KEY_FIELD] = key;
+    init.body = JSON.stringify(body);
+  }
+  const res = await fetch(target, init);
+  if (keyed && isUnauthorizedStatus(res.status)){
+    noteAccessKeyRejected();
+    throw unauthorizedError(res.status);
+  }
+  return res;
+}
+window.hwFlowFetch = hwFlowFetch;
+window.HWAccessKey = { get: getAccessKey, isKeyedFlow, keyedUrls: KEYED_FLOW_URLS };
+
+function noteAccessKeyRejected(){
+  accessKeyRejected = true;
+  setSyncStatus(getAccessKey()
+    ? "Access key wrong — enter the current key to load and save shared data (your changes are safe on this computer)"
+    : "Access key missing — enter it to load and save shared data (your changes are safe on this computer)");
+  if (typeof renderAccessKeyUi === "function") renderAccessKeyUi();
+  if (!accessKeyPromptShown && typeof showAccessKeyPrompt === "function"){
+    accessKeyPromptShown = true;
+    showAccessKeyPrompt();
+  }
+}
 
 // Read-only view into the separate Check-In/Out site's log — this main
 // tracker never writes to that workbook, only displays it for leadership.
@@ -2523,19 +2771,20 @@ function releasePendingAddLogs(savedDeviceIds){
 async function pushLogEntryToExcel(entry){
   if (!EXCEL_LOG_URL || EXCEL_LOG_URL.indexOf("PASTE_YOUR") === 0) return;
   try {
-    const res = await fetch(EXCEL_LOG_URL, {
+    const res = await hwFlowFetch(EXCEL_LOG_URL, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
+      json: {
         id: String(entry.id || ""), ts: String(entry.ts || ""), type: String(entry.type || ""),
         tag: String(entry.tag || ""), deviceId: String(entry.deviceId || ""),
         from: String(entry.from || ""), to: String(entry.to || ""), by: String(entry.by || ""),
         model: String(entry.model || "")
-      })
+      }
     });
     if (!res.ok) throw new Error("HTTP " + res.status);
   } catch (err){
-    console.error("Activity log sync failed (kept locally only):", err);
+    // A rejected key already raised the access-key prompt; no need to shout.
+    if (err && err.unauthorized) console.warn("Activity log not sent (access key missing or wrong); kept locally.");
+    else console.error("Activity log sync failed (kept locally only):", err);
   }
 }
 
@@ -3081,16 +3330,20 @@ function authGateActive(){ return credentialsList.length > 0; }
 function renderAuthStatus(){
   const el = document.getElementById("authStatus");
   if (!el) return;
+  const keyLink = `<button id="ak-status-link" class="link-btn" type="button">🔑 Access key</button>`;
   if (authInfo){
-    el.innerHTML = `Logged in as <b>${authInfo.name || authInfo.login}</b>${authInfo.role ? " (" + authInfo.role + ")" : ""} · <button id="logout-btn" class="link-btn">Log out</button>`;
+    el.innerHTML = `Logged in as <b>${authInfo.name || authInfo.login}</b>${authInfo.role ? " (" + authInfo.role + ")" : ""} · <button id="logout-btn" class="link-btn">Log out</button> · ${keyLink}`;
     const btn = document.getElementById("logout-btn");
     if (btn) btn.addEventListener("click", () => {
       localStorage.removeItem(AUTH_KEY);
       location.reload();
     });
   } else {
-    el.textContent = "";
+    el.innerHTML = keyLink;
   }
+  const kl = document.getElementById("ak-status-link");
+  if (kl) kl.addEventListener("click", () => openAccessKeyModal());
+  renderAccessKeyUi();
 }
 
 function showAuthGate(){ document.getElementById("authGateBackdrop").classList.add("open"); }
@@ -3111,8 +3364,97 @@ function attemptLogin(){
   hideAuthGate();
   renderAuthStatus();
 }
-document.getElementById("auth-login-submit").addEventListener("click", attemptLogin);
-document.getElementById("auth-login-input").addEventListener("keydown", e => { if (e.key === "Enter") attemptLogin(); });
+
+// --- Access key: Sign in popup field + change/clear modal -------------------
+const accessKeyModal = document.getElementById("accessKeyBackdrop");
+function authGateIsOpen(){ return document.getElementById("authGateBackdrop").classList.contains("open"); }
+function renderAccessKeyUi(){
+  const has = !!getAccessKey();
+  const gateInput = document.getElementById("auth-key-input");
+  const gateHint = document.getElementById("auth-key-hint");
+  const gateErr = document.getElementById("auth-key-error");
+  if (gateInput) gateInput.placeholder = has ? "Saved on this browser (leave blank to keep)" : "Enter the team access key";
+  if (gateHint) gateHint.textContent = has ? "A key is saved on this browser. Type a new one only if it changed." : "Entered once on this browser. Ask an admin for it.";
+  if (gateErr) gateErr.textContent = accessKeyRejected ? (has ? "Access key wrong. Enter the current key." : "Access key missing. Enter it to load the tracker.") : "";
+  const loading = document.getElementById("auth-login-loading");
+  if (loading && accessKeyRejected && loading.style.display !== "none") loading.textContent = "Enter the access key below to load the access list.";
+  const st = document.getElementById("ak-modal-state");
+  if (st) st.textContent = has ? "A key is saved on this browser." : "No key saved on this browser yet.";
+  const title = document.getElementById("ak-modal-title");
+  if (title) title.textContent = accessKeyRejected ? "Access key missing or wrong" : "Access key";
+  const msg = document.getElementById("ak-modal-error");
+  if (msg) msg.textContent = accessKeyRejected
+    ? (has ? "The flows didn't accept the key saved on this browser. Enter the current key." : "The flows need the team access key. Enter it once and this browser remembers it.")
+    : "";
+  const clr = document.getElementById("ak-modal-clear");
+  if (clr) clr.disabled = !has;
+  const link = document.getElementById("ak-status-link");
+  if (link){
+    link.textContent = accessKeyRejected ? "🔑 Access key missing or wrong" : (has ? "🔑 Access key" : "🔑 Add access key");
+    link.classList.toggle("pr-danger", accessKeyRejected);
+  }
+}
+function showAccessKeyPrompt(){
+  renderAccessKeyUi();
+  if (authGateIsOpen()){
+    const i = document.getElementById("auth-key-input");
+    if (i) i.focus();
+    return;
+  }
+  openAccessKeyModal();
+}
+function openAccessKeyModal(){
+  renderAccessKeyUi();
+  const i = document.getElementById("ak-modal-input");
+  i.value = "";
+  i.type = "password";
+  accessKeyModal.classList.add("open");
+  setTimeout(() => i.focus(), 0);
+}
+function closeAccessKeyModal(){ accessKeyModal.classList.remove("open"); }
+// A new key: forget the rejection, then re-read everything that's keyed.
+// Saves stay held until that Load succeeds (lastLoadSnapshot / saveHoldReason).
+function applyNewAccessKey(value){
+  setAccessKey(value);
+  renderAccessKeyUi();
+  loadFromExcel();
+  if (typeof prLoad === "function") prLoad();
+}
+document.getElementById("ak-modal-save").addEventListener("click", () => {
+  const v = document.getElementById("ak-modal-input").value.trim();
+  if (!v){ document.getElementById("ak-modal-error").textContent = "Type the key first, or use Clear key."; return; }
+  closeAccessKeyModal();
+  applyNewAccessKey(v);
+});
+document.getElementById("ak-modal-input").addEventListener("keydown", e => { if (e.key === "Enter") document.getElementById("ak-modal-save").click(); });
+document.getElementById("ak-modal-clear").addEventListener("click", () => {
+  if (!confirm("Remove the access key from this browser? Shared data won't load or save until it's entered again.")) return;
+  setAccessKey("");
+  renderAccessKeyUi();
+  closeAccessKeyModal();
+  setSyncStatus("Access key removed from this browser");
+});
+document.getElementById("ak-modal-cancel").addEventListener("click", closeAccessKeyModal);
+document.getElementById("ak-modal-show").addEventListener("click", () => {
+  const i = document.getElementById("ak-modal-input");
+  i.type = i.type === "password" ? "text" : "password";
+});
+// One Enter button for the Sign in popup: saves a typed key (and re-loads),
+// then checks the login if the login list is available.
+function authSubmit(){
+  const keyInput = document.getElementById("auth-key-input");
+  const loginInput = document.getElementById("auth-login-input");
+  const loginShown = document.getElementById("auth-login-form").style.display !== "none";
+  const typedKey = keyInput.value.trim();
+  if (typedKey){
+    keyInput.value = "";
+    applyNewAccessKey(typedKey);
+  }
+  if (loginShown && (loginInput.value.trim() || !typedKey)) attemptLogin();
+}
+document.getElementById("auth-login-submit").addEventListener("click", authSubmit);
+document.getElementById("auth-login-input").addEventListener("keydown", e => { if (e.key === "Enter") authSubmit(); });
+document.getElementById("auth-key-input").addEventListener("keydown", e => { if (e.key === "Enter") authSubmit(); });
 
 // Called every time fresh credentials arrive (initial load, periodic refresh,
 // or refocus refresh) — decides whether the gate should be showing at all,
@@ -3158,9 +3500,22 @@ function looksLikeBrokenEmptyRead(lastKnownCount, incomingRows){
 async function loadFromExcel(){
   setSyncStatus("Loading shared data from Excel…");
   try {
-    const res = await fetch(EXCEL_LOAD_URL);
+    const res = await hwFlowFetch(EXCEL_LOAD_URL);
     if (!res.ok) throw new Error("HTTP " + res.status);
     const data = await res.json();
+    // A key check that said no (even with a 200), or anything that isn't the
+    // tracker's normal shape, is never merged: merging an empty or error body
+    // here is exactly what could later let a save blank the tables.
+    if (responseSaysUnauthorized(data)){
+      noteAccessKeyRejected();
+      return;
+    }
+    if (!data || typeof data !== "object" || !Array.isArray(data.devices) || !Array.isArray(data.projects)){
+      console.error("Excel load returned an unexpected response (no devices/projects lists) — ignoring it and keeping local data.");
+      setSyncStatus("Excel returned something unexpected — kept your local copy safe, will retry shortly");
+      return;
+    }
+    if (accessKeyRejected){ accessKeyRejected = false; renderAccessKeyUi(); }
 
     // Count active+archived projects the same way mergeRemoteProjects would,
     // without actually merging yet — needed to check this table too before
@@ -3250,6 +3605,8 @@ async function loadFromExcel(){
       pushToExcel();
     }
   } catch (err){
+    // hwFlowFetch already raised the access-key prompt for a 401.
+    if (err && err.unauthorized) return;
     console.error("Excel load failed:", err);
     setSyncStatus("Couldn't reach Excel — showing local data only");
   }
@@ -3360,6 +3717,14 @@ async function doPushToExcel(){
   // No trusted read of Excel yet means nothing to check a conflict against —
   // the check below would pass whatever it read, and this tab's cached copy
   // (possibly days old) would replace the shared table.
+  // A keyed flow turned this browser's key down. Nothing goes out until a
+  // correct key is in and a Load has succeeded with it.
+  if (accessKeyRejected){
+    setSyncStatus("Access key missing or wrong — saving paused (change is safe locally)");
+    holdSavesForReadBack("The access key was missing or wrong, so saving waits until the right key is entered and Excel loads again.", 0);
+    showAccessKeyPrompt();
+    return;
+  }
   if (lastLoadSnapshot === null){
     setSyncStatus("Waiting for Excel to load before saving (change is safe locally)");
     holdSavesForReadBack("Excel hasn't loaded in this tab yet, so saving waits for it.", 0);
@@ -3386,10 +3751,17 @@ async function doPushToExcel(){
       setSyncStatus("Checking for changes before saving…");
       let freshData;
       try {
-        const checkRes = await fetch(EXCEL_LOAD_URL);
+        const checkRes = await hwFlowFetch(EXCEL_LOAD_URL);
         if (!checkRes.ok) throw new Error("HTTP " + checkRes.status);
         freshData = await checkRes.json();
+        if (responseSaysUnauthorized(freshData)){ noteAccessKeyRejected(); throw unauthorizedError(200); }
+        if (!freshData || !Array.isArray(freshData.devices)) throw new Error("unexpected response");
       } catch (err){
+        if (err && err.unauthorized){
+          setSyncStatus("Access key missing or wrong — saving paused (change is safe locally)");
+          holdSavesForReadBack("The access key was missing or wrong, so saving waits until the right key is entered and Excel loads again.", 0);
+          return;
+        }
         console.error("Conflict check couldn't read Excel — not saving blind:", err);
         setSyncStatus("Couldn't check Excel for changes — saving paused until the next refresh (change is safe locally)");
         holdSavesForReadBack("Excel couldn't be read to check for other people's changes, so saving waits for the next refresh.", 0);
@@ -3476,16 +3848,15 @@ async function doPushToExcel(){
     }
 
     try {
-      const res = await fetch(EXCEL_SAVE_URL, {
+      const res = await hwFlowFetch(EXCEL_SAVE_URL, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(Object.assign({
+        json: Object.assign({
           devices: outgoingDevices,
           accessories: outgoingAccessories,
           props: outgoingProps,
           projects: projectsPayload,
           locations: locationsPayload
-        }, sendReturns ? { returns: outgoingReturns } : {}))
+        }, sendReturns ? { returns: outgoingReturns } : {})
       });
       if (!res.ok){ const httpErr = new Error("HTTP " + res.status); httpErr.status = res.status; throw httpErr; }
       setSyncStatus("Saved to Excel");
@@ -3530,6 +3901,14 @@ async function doPushToExcel(){
       releasePendingAddLogs(new Set(outgoingDevices.map(d => d.id)));
       renderUnsavedBanner();
     } catch (err){
+      // Key turned down: no retry loop. Hold until a correct key + fresh Load.
+      if (err && err.unauthorized){
+        clearTimeout(retryTimer);
+        retryTimer = null;
+        setSyncStatus("Access key missing or wrong — not saved (change is safe locally)");
+        holdSavesForReadBack("The access key was missing or wrong, so saving waits until the right key is entered and Excel loads again.", 0);
+        return;
+      }
       console.error("Excel save failed:", err);
       // A 504/408 means Power Automate stopped waiting, not that the Office
       // Script stopped — it may still be replacing the table. Resending now
@@ -6383,6 +6762,7 @@ function switchPageTab(tab){
   // which reports a 0px track. Re-spread once it has a real width.
   if (tab === "checkinout") cioSpreadTimelineDots();
   if (tab === "fedex" && window.FedexTracker) window.FedexTracker.onTabShown();
+  if (tab === "requests") prOnTabShown();
 }
 applyTheme(localStorage.getItem(THEME_KEY) || "light");
 
@@ -8829,6 +9209,853 @@ document.addEventListener("keydown", e => {
   const ro = new ResizeObserver(() => cioSpreadTimelineDots());
   ro.observe(list);
 })();
+
+
+// ---------------------------------------------------------------------------
+// Purchase Requests — the local "Hardware Purchase Request" tool, moved into
+// the tracker. Same form and the same Teams/Outlook message (rich + plain
+// text), but every request is saved to the PurchaseRequests table through its
+// own two flows (PR_LOAD_URL / PR_SAVE_URL), one row per item line, and moves
+// through Draft → Sent → Approved → Ordered → Shipped → Received (or
+// Cancelled). Saving a request replaces only that request's rows, so it can
+// never collide with device saves or blank anyone else's requests.
+// Approving or receiving never needs hardware attached: many purchases aren't
+// tracked assets. "Add to inventory" on a received request is only a shortcut
+// to + Asset; nothing is created automatically.
+// No CCC lives in this code. It's prefilled from the most recent request for
+// the same project, otherwise left blank to type.
+// ---------------------------------------------------------------------------
+const PR_FLOW = ["draft","sent","approved","ordered","shipped","received"];
+const PR_LABEL = { draft:"Draft", sent:"Sent", approved:"Approved", ordered:"Ordered", shipped:"Shipped", received:"Received", cancelled:"Cancelled" };
+const PR_HEADERS = ["id","requestId","requestNo","createdAt","createdBy","project","addressedTo","ccc","status","statusAt","statusBy","destNo","destName","destAddress","destPhone","itemNo","itemName","itemLink","qty","unitPrice","lineTotal","poNumber","trackingNumber","linkedTags","notes","history"];
+const PR_ADDRESSED_KEY = "hw-tracker-pr-addressed-v1";
+const PR_RULE = "\u2500".repeat(28);
+let prRequests = [];
+let prLoadedOk = false;
+let prLoadError = "";
+let prLoading = false;
+let prView = "list";          // "list" | "form"
+let prFilter = "open";        // status chip
+let prProjectFilter = "";
+let prSearch = "";
+let prSelectedId = "";
+let prForm = null;            // the request being created/edited (plain object)
+let prFormMsg = { text: "", ok: false };
+let prGenerated = null;       // { text, html } once Generate passed validation
+let prSaving = false;
+let prInline = "";            // "ordered" | "shipped" | "tags" — inline prompt on the detail card
+let prDetailMsg = { text: "", ok: false };
+let prCccAuto = "";           // the CCC value we last prefilled (so a typed one isn't overwritten)
+
+function prEnabled(){ return !!(PR_LOAD_URL && PR_SAVE_URL); }
+function prEsc(s){ return escapeHtmlCio(s); }
+function prS(v){ return v === null || v === undefined ? "" : String(v).trim(); }
+function prFmt(n){ return "$" + Number(n || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+function prRound2(n){ return Math.round(n * 100) / 100; }
+function prParsePrice(v){ const s = String(v ?? "").replace(/[$,\s]/g, ""); if (!/^\d*\.?\d+$/.test(s)) return NaN; return Number(s); }
+function prParseQty(v){ const s = String(v ?? "").trim(); return /^\d+$/.test(s) && Number(s) >= 1 ? Number(s) : NaN; }
+function prNormUrl(v){ const s = String(v ?? "").trim(); if (!s) return ""; return /^https?:\/\//i.test(s) ? s : "https://" + s; }
+function prValidUrl(v){ try { const u = new URL(prNormUrl(v)); return /^https?:$/.test(u.protocol) && !!u.hostname && u.hostname.includes("."); } catch (e){ return false; } }
+function prOneLine(s){ return String(s || "").split(/\r?\n/).map(l => l.trim()).filter(Boolean).join(", "); }
+function prItemTotal(it){ const q = prParseQty(it.qty), p = prParsePrice(it.unitPrice); return (isNaN(q) || isNaN(p)) ? NaN : prRound2(q * p); }
+function prDestSub(d){ return prRound2((d.items || []).reduce((s, it) => { const t = prItemTotal(it); return s + (isNaN(t) ? 0 : t); }, 0)); }
+function prTotal(q){ return prRound2((q.dests || []).reduce((s, d) => s + prDestSub(d), 0)); }
+function prUser(){ return rtcCurrentUserName() || "Unknown"; }
+function prNowIso(){ return new Date().toISOString(); }
+function prDate(iso, withTime){
+  const d = new Date(iso);
+  if (isNaN(d)) return "";
+  return withTime
+    ? d.toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })
+    : d.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+}
+function prAgo(iso){
+  const t = new Date(iso).getTime();
+  if (isNaN(t)) return "";
+  const m = Math.max(0, Math.round((Date.now() - t) / 60000));
+  if (m < 60) return m + "m ago";
+  const h = Math.round(m / 60);
+  if (h < 24) return h + "h ago";
+  return Math.round(h / 24) + "d ago";
+}
+function prIsOpen(q){ return q.status !== "received" && q.status !== "cancelled"; }
+function prBlankItem(){ return { name: "", qty: "", unitPrice: "", link: "" }; }
+function prBlankDest(){ return { name: "", address: "", phone: "", items: [prBlankItem()] }; }
+
+// --- rows <-> requests ------------------------------------------------------
+function prEncodeHistory(h){
+  return (h || []).map(e => [e.at, e.status, e.by, e.note].map(x => String(x || "").replace(/[|\r\n]+/g, " ").trim()).join("|")).join("\n");
+}
+function prParseHistory(s){
+  return String(s || "").split(/\r?\n/).map(l => l.trim()).filter(Boolean).map(l => {
+    const p = l.split("|");
+    return { at: p[0] || "", status: p[1] || "", by: p[2] || "", note: p.slice(3).join(" ").trim() };
+  });
+}
+function prRowsToRequests(rows){
+  const by = new Map();
+  (rows || []).forEach(r => {
+    if (!r || typeof r !== "object") return;
+    const rid = prS(r.requestId);
+    if (!rid) return;
+    let q = by.get(rid);
+    const destNo = parseInt(r.destNo, 10) || 1, itemNo = parseInt(r.itemNo, 10) || 1;
+    if (!q){
+      q = { requestId: rid, _first: Infinity, _d: new Map() };
+      by.set(rid, q);
+    }
+    const order = destNo * 10000 + itemNo;
+    if (order < q._first){
+      // Request-level fields are repeated on every line; the first line wins.
+      q._first = order;
+      Object.assign(q, {
+        requestNo: prS(r.requestNo), createdAt: prS(r.createdAt), createdBy: prS(r.createdBy),
+        project: prS(r.project), addressedTo: prS(r.addressedTo), ccc: prS(r.ccc),
+        status: (prS(r.status).toLowerCase() in PR_LABEL) ? prS(r.status).toLowerCase() : "draft",
+        statusAt: prS(r.statusAt), statusBy: prS(r.statusBy),
+        poNumber: prS(r.poNumber), trackingNumber: prS(r.trackingNumber),
+        linkedTags: prS(r.linkedTags).split(/[;,]/).map(t => t.trim()).filter(Boolean),
+        notes: prS(r.notes), history: prParseHistory(r.history)
+      });
+    }
+    let d = q._d.get(destNo);
+    if (!d){ d = { no: destNo, name: "", address: "", phone: "", _items: [] }; q._d.set(destNo, d); }
+    if (!d.name) d.name = prS(r.destName);
+    if (!d.address) d.address = String(r.destAddress ?? "").trim();
+    if (!d.phone) d.phone = prS(r.destPhone);
+    d._items.push({ no: itemNo, name: prS(r.itemName), link: prS(r.itemLink), qty: prS(r.qty), unitPrice: prS(r.unitPrice) });
+  });
+  return [...by.values()].map(q => {
+    const dests = [...q._d.values()].sort((a, b) => a.no - b.no).map(d => ({
+      name: d.name, address: d.address, phone: d.phone,
+      items: d._items.sort((a, b) => a.no - b.no).map(({ no, ...it }) => it)
+    }));
+    const { _first, _d, ...rest } = q;
+    return Object.assign(rest, { dests });
+  }).sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
+}
+function prRequestToRows(q){
+  const rows = [];
+  (q.dests.length ? q.dests : [prBlankDest()]).forEach((d, di) => {
+    (d.items.length ? d.items : [prBlankItem()]).forEach((it, ii) => {
+      const qty = prParseQty(it.qty), price = prParsePrice(it.unitPrice), total = prItemTotal(it);
+      rows.push({
+        id: q.requestId + "-" + (di + 1) + "-" + (ii + 1),
+        requestId: q.requestId, requestNo: q.requestNo, createdAt: q.createdAt, createdBy: q.createdBy,
+        project: q.project, addressedTo: q.addressedTo, ccc: q.ccc,
+        status: q.status, statusAt: q.statusAt, statusBy: q.statusBy,
+        destNo: String(di + 1), destName: prS(d.name), destAddress: String(d.address || "").trim(), destPhone: prS(d.phone),
+        itemNo: String(ii + 1), itemName: prS(it.name),
+        itemLink: prS(it.link) ? (prValidUrl(it.link) ? prNormUrl(it.link) : prS(it.link)) : "",
+        qty: isNaN(qty) ? prS(it.qty) : String(qty),
+        unitPrice: isNaN(price) ? prS(it.unitPrice) : String(price),
+        lineTotal: isNaN(total) ? "" : total.toFixed(2),
+        poNumber: prS(q.poNumber), trackingNumber: prS(q.trackingNumber),
+        linkedTags: (q.linkedTags || []).join(";"), notes: prS(q.notes),
+        history: prEncodeHistory(q.history)
+      });
+    });
+  });
+  // Every row carries exactly the table's headers, all as text.
+  return rows.map(r => { const o = {}; PR_HEADERS.forEach(h => { o[h] = String(r[h] ?? ""); }); return o; });
+}
+function prNextNo(){
+  let max = 0;
+  prRequests.forEach(q => { const m = /(\d+)\s*$/.exec(q.requestNo || ""); if (m) max = Math.max(max, Number(m[1])); });
+  return "PR-" + String(max + 1).padStart(4, "0");
+}
+function prNewId(){ return "pr" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+
+// --- flows ------------------------------------------------------------------
+async function prLoad(){
+  if (!prEnabled() || prLoading) return;
+  prLoading = true;
+  try {
+    const res = await hwFlowFetch(PR_LOAD_URL);
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const data = await res.json();
+    if (responseSaysUnauthorized(data)){ noteAccessKeyRejected(); throw unauthorizedError(200); }
+    if (!data || !Array.isArray(data.requests)) throw new Error("Load didn't return a requests list");
+    prRequests = prRowsToRequests(data.requests);
+    prLoadedOk = true;
+    prLoadError = "";
+  } catch (err){
+    if (err && err.unauthorized) prLoadError = "Access key missing or wrong, so purchase requests can't load. Use 🔑 Access key under the header.";
+    else { console.error("Purchase requests load failed:", err); prLoadError = "Couldn't load purchase requests from Excel. Showing what this tab last loaded."; }
+  } finally {
+    prLoading = false;
+    prRender();
+  }
+}
+// Saves ONE request: the flow deletes that requestId's rows and adds these.
+// Never sends an empty rows list, and never runs before a successful Load.
+async function prSaveRequest(q){
+  if (!prEnabled()) throw new Error("Purchase Requests flows aren't set up yet");
+  if (!prLoadedOk) throw new Error("Requests haven't loaded from Excel yet, so saving waits");
+  const rows = prRequestToRows(q);
+  if (!q.requestId || !rows.length || rows.some(r => r.requestId !== q.requestId)) throw new Error("Nothing valid to save");
+  const res = await hwFlowFetch(PR_SAVE_URL, { method: "POST", json: {
+    op: "replace", requestId: q.requestId, rows, savedBy: prUser(), appVersion: APP_VERSION
+  }});
+  if (!res.ok) throw new Error("HTTP " + res.status);
+  let data = null;
+  try { data = await res.json(); } catch (e){}
+  if (responseSaysUnauthorized(data)){ noteAccessKeyRejected(); throw unauthorizedError(200); }
+  if (data && data.ok === false) throw new Error(String(data.error || "Save refused"));
+  const i = prRequests.findIndex(x => x.requestId === q.requestId);
+  const copy = JSON.parse(JSON.stringify(q));
+  if (i >= 0) prRequests[i] = copy; else prRequests.unshift(copy);
+  prRequests.sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
+  return copy;
+}
+function prSaveErrorText(err){
+  if (err && err.unauthorized) return "Not saved: access key missing or wrong. Enter it with 🔑 Access key, then try again.";
+  return "Not saved: " + (err && err.message ? err.message : "Excel didn't answer") + ". Your form is still here; try again.";
+}
+
+// --- message (same text as the local tool) ----------------------------------
+function prBuildText(q){
+  const multi = q.dests.length > 1;
+  const L = [
+    "Hey " + q.addressedTo + "! Looking to create a hardware purchase for Project " + q.project + ". Location addresses and item details are below.",
+    "", PR_RULE, "HARDWARE PURCHASE REQUEST", "Project: " + q.project, "CCC: " + q.ccc
+  ];
+  q.dests.forEach((d, di) => {
+    L.push(PR_RULE, multi ? "DESTINATION " + (di + 1) : "DESTINATION",
+      "Name: " + d.name, "Address: " + prOneLine(d.address), "Phone: " + d.phone, "", "Items:");
+    d.items.forEach((it, i) => {
+      L.push((i + 1) + ". " + it.name, "    Qty " + prParseQty(it.qty) + " \u00d7 " + prFmt(prParsePrice(it.unitPrice)) + " = " + prFmt(prItemTotal(it)), "    " + prNormUrl(it.link));
+    });
+    L.push("", "Subtotal: " + prFmt(prDestSub(d)));
+  });
+  L.push(PR_RULE, "GRAND TOTAL: " + prFmt(prTotal(q)) + " USD (before tax and shipping)");
+  return L.join("\n");
+}
+function prBuildHtml(q){
+  const multi = q.dests.length > 1;
+  const rule = '<span style="color:#8a8a8a">' + PR_RULE + '</span>';
+  const L = [
+    "Hey " + prEsc(q.addressedTo) + "! Looking to create a hardware purchase for <b>Project " + prEsc(q.project) + "</b>. Location addresses and item details are below.",
+    "", rule, "<b>HARDWARE PURCHASE REQUEST</b>", "<b>Project:</b> " + prEsc(q.project), "<b>CCC:</b> " + prEsc(q.ccc)
+  ];
+  q.dests.forEach((d, di) => {
+    L.push(rule, "<b><u>" + (multi ? "DESTINATION " + (di + 1) : "DESTINATION") + "</u></b>",
+      "<b>Name:</b> " + prEsc(d.name), "<b>Address:</b> " + prEsc(prOneLine(d.address)), "<b>Phone:</b> " + prEsc(d.phone), "", "<b>Items:</b>");
+    d.items.forEach((it, i) => {
+      L.push("<b>" + (i + 1) + ".</b> <a href=\"" + prEsc(prNormUrl(it.link)) + "\" target=\"_blank\" rel=\"noopener noreferrer\">" + prEsc(it.name) + "</a>",
+        "&nbsp;&nbsp;&nbsp;&nbsp;Qty " + prParseQty(it.qty) + " \u00d7 " + prFmt(prParsePrice(it.unitPrice)) + " = <b>" + prFmt(prItemTotal(it)) + "</b>");
+    });
+    L.push("", "<b>Subtotal:</b> " + prFmt(prDestSub(d)));
+  });
+  L.push(rule, "<b>GRAND TOTAL: " + prFmt(prTotal(q)) + " USD</b> (before tax and shipping)");
+  return L.join("<br>");
+}
+// Live preview while typing: same layout, blanks shown as "—".
+function prPreviewHtml(q){
+  const f = v => prS(v) ? prEsc(v) : '<span style="color:var(--sub)">—</span>';
+  const multi = q.dests.length > 1;
+  const rule = '<span style="color:#8a8a8a">' + PR_RULE + '</span>';
+  const L = [
+    "Hey " + f(q.addressedTo) + "! Looking to create a hardware purchase for <b>Project " + f(q.project) + "</b>. Location addresses and item details are below.",
+    "", rule, "<b>HARDWARE PURCHASE REQUEST</b>", "<b>Project:</b> " + f(q.project), "<b>CCC:</b> " + f(q.ccc)
+  ];
+  q.dests.forEach((d, di) => {
+    L.push(rule, "<b><u>" + (multi ? "DESTINATION " + (di + 1) : "DESTINATION") + "</u></b>",
+      "<b>Name:</b> " + f(d.name), "<b>Address:</b> " + f(prOneLine(d.address)), "<b>Phone:</b> " + f(d.phone), "", "<b>Items:</b>");
+    d.items.forEach((it, i) => {
+      const t = prItemTotal(it);
+      const name = prS(it.name) ? (prValidUrl(it.link) ? '<a href="' + prEsc(prNormUrl(it.link)) + '" target="_blank" rel="noopener noreferrer">' + prEsc(it.name) + "</a>" : prEsc(it.name)) : f("");
+      L.push("<b>" + (i + 1) + ".</b> " + name,
+        "&nbsp;&nbsp;&nbsp;&nbsp;Qty " + f(it.qty) + " \u00d7 " + (isNaN(prParsePrice(it.unitPrice)) ? f("") : prFmt(prParsePrice(it.unitPrice))) + " = <b>" + (isNaN(t) ? "$0.00" : prFmt(t)) + "</b>");
+    });
+    L.push("", "<b>Subtotal:</b> " + prFmt(prDestSub(d)));
+  });
+  L.push(rule, "<b>GRAND TOTAL: " + prFmt(prTotal(q)) + " USD</b> (before tax and shipping)");
+  return L.join("<br>");
+}
+// Rich + plain on the clipboard (Teams/Outlook take the rich one), falling
+// back to plain text the same way the local tool did.
+async function prCopy(text, html){
+  try {
+    if (window.ClipboardItem && navigator.clipboard && navigator.clipboard.write){
+      await navigator.clipboard.write([new ClipboardItem({
+        "text/plain": new Blob([text], { type: "text/plain" }),
+        "text/html": new Blob(["<div>" + html + "</div>"], { type: "text/html" })
+      })]);
+      return "rich";
+    }
+    await navigator.clipboard.writeText(text);
+    return "plain";
+  } catch (e){
+    const ta = document.createElement("textarea");
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    let ok = false;
+    try { ok = document.execCommand("copy"); } catch (e2){}
+    ta.remove();
+    return ok ? "plain" : "";
+  }
+}
+// What's missing before a request can be sent (same rules as the local tool).
+function prProblems(q){
+  const bad = [];
+  if (!prS(q.addressedTo)) bad.push("addressedTo");
+  if (!prS(q.project)) bad.push("project");
+  if (!prS(q.ccc)) bad.push("ccc");
+  q.dests.forEach((d, di) => {
+    ["name","address","phone"].forEach(k => { if (!prS(d[k])) bad.push("d" + di + "." + k); });
+    d.items.forEach((it, ii) => {
+      if (!prS(it.name)) bad.push("d" + di + ".i" + ii + ".name");
+      if (isNaN(prParseQty(it.qty))) bad.push("d" + di + ".i" + ii + ".qty");
+      if (isNaN(prParsePrice(it.unitPrice))) bad.push("d" + di + ".i" + ii + ".unitPrice");
+      if (!prValidUrl(it.link)) bad.push("d" + di + ".i" + ii + ".link");
+    });
+  });
+  return bad;
+}
+
+// --- lookups ----------------------------------------------------------------
+function prProjects(extra){
+  const list = (state.buckets || []).filter(b => b && b !== MASTER);
+  if (extra && !list.includes(extra)) list.push(extra);
+  return list;
+}
+function prLastCcc(project){
+  const p = prS(project).toLowerCase();
+  if (!p) return "";
+  const hit = prRequests.filter(q => prS(q.project).toLowerCase() === p && prS(q.ccc))
+    .sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)))[0];
+  return hit ? hit.ccc : "";
+}
+function prRememberedAddressee(){
+  try { const v = localStorage.getItem(PR_ADDRESSED_KEY); if (v) return v; } catch (e){}
+  const last = prRequests.find(q => prS(q.addressedTo));
+  return last ? last.addressedTo : "";
+}
+// Previous ship-to destinations, most recent first, one per name.
+function prShipTos(){
+  const seen = new Map();
+  prRequests.forEach(q => (q.dests || []).forEach(d => {
+    const k = prS(d.name).toLowerCase();
+    if (!k || seen.has(k)) return;
+    seen.set(k, { name: prS(d.name), address: d.address || "", phone: prS(d.phone) });
+  }));
+  return [...seen.values()];
+}
+
+// --- form -------------------------------------------------------------------
+function prOpenForm(q, mode){
+  prForm = JSON.parse(JSON.stringify(q));
+  prForm._mode = mode || "new";
+  if (!prForm.dests || !prForm.dests.length) prForm.dests = [prBlankDest()];
+  prForm.dests.forEach(d => { if (!d.items || !d.items.length) d.items = [prBlankItem()]; });
+  prCccAuto = "";
+  if (!prS(prForm.ccc) && prS(prForm.project)){ prForm.ccc = prLastCcc(prForm.project); prCccAuto = prForm.ccc; }
+  prGenerated = null;
+  prFormMsg = { text: "", ok: false };
+  prView = "form";
+  prRender();
+  const sec = document.getElementById("page-section-requests");
+  if (sec && sec.scrollIntoView) sec.scrollIntoView({ block: "start" });
+}
+function prNewForm(){
+  if (!prLoadedOk) return;
+  prOpenForm({ requestId: "", requestNo: "", status: "draft", project: "", addressedTo: prRememberedAddressee(), ccc: "", notes: "",
+    poNumber: "", trackingNumber: "", linkedTags: [], history: [], dests: [prBlankDest()] }, "new");
+}
+function prRepeat(q){
+  if (!prLoadedOk) return;
+  prOpenForm({ requestId: "", requestNo: "", status: "draft", project: q.project, addressedTo: q.addressedTo || prRememberedAddressee(), ccc: q.ccc, notes: "",
+    poNumber: "", trackingNumber: "", linkedTags: [], history: [],
+    // qty and price intentionally left blank, same as the local tool
+    dests: q.dests.map(d => ({ name: d.name, address: d.address, phone: d.phone, items: d.items.map(it => ({ name: it.name, link: it.link, qty: "", unitPrice: "" })) }))
+  }, "repeat");
+  prFormMsg = { text: "Previous order loaded (" + (q.requestNo || "") + "). Enter quantity and price for each item, then Generate.", ok: true };
+  prRender();
+}
+function prEdit(q){ prOpenForm(q, "edit"); }
+function prFormTitle(){
+  if (!prForm) return "";
+  if (prForm._mode === "edit") return "Edit " + (prForm.requestNo || "request");
+  return prForm._mode === "repeat" ? "Repeat order" : "New purchase request";
+}
+function prProjectOptions(sel){
+  const opts = prProjects(sel);
+  return '<option value="">Pick a project…</option>' + opts.map(p => '<option value="' + prEsc(p) + '"' + (p === sel ? " selected" : "") + ">" + prEsc(p) + "</option>").join("");
+}
+function prFormHtml(){
+  const q = prForm;
+  const lastCcc = prLastCcc(q.project);
+  const cccLabel = !q.project ? "CCC" : (lastCcc ? "CCC · last used for " + q.project : "CCC · type it (none on file for " + q.project + ")");
+  const shipTos = prShipTos();
+  const isDraftish = !q.requestId || q.status === "draft";
+  const destHtml = q.dests.map((d, di) => {
+    const sugg = !prS(d.name) && shipTos.length
+      ? '<div class="pr-sugg">' + shipTos.slice(0, 3).map((s, si) => '<button type="button" data-pr-sugg="' + di + ":" + si + '">↺ ' + prEsc(s.name) + "</button>").join("") + "</div>" : "";
+    const items = d.items.map((it, ii) => {
+      const t = prItemTotal(it);
+      return '<div class="pr-irow">' +
+        '<input class="i-name" data-pr-d="' + di + '" data-pr-i="' + ii + '" data-pr-k="name" placeholder="Item" value="' + prEsc(it.name) + '">' +
+        '<input class="i-qty" data-pr-d="' + di + '" data-pr-i="' + ii + '" data-pr-k="qty" placeholder="Qty" inputmode="numeric" value="' + prEsc(it.qty) + '">' +
+        '<input class="i-price" data-pr-d="' + di + '" data-pr-i="' + ii + '" data-pr-k="unitPrice" placeholder="0.00" inputmode="decimal" value="' + prEsc(it.unitPrice) + '">' +
+        '<div class="lt" data-pr-lt="' + di + ":" + ii + '">' + (isNaN(t) ? "$0.00" : prFmt(t)) + "</div>" +
+        '<input class="i-link" data-pr-d="' + di + '" data-pr-i="' + ii + '" data-pr-k="link" placeholder="https://…" value="' + prEsc(it.link) + '">' +
+        '<button type="button" class="pr-x" title="Remove item" data-pr-rm-item="' + di + ":" + ii + '">×</button></div>';
+    }).join("");
+    return '<div class="pr-card pr-destcard">' +
+      "<h3>Destination " + (di + 1) + ' <button type="button" class="pr-x" title="Remove destination" data-pr-rm-dest="' + di + '">×</button></h3>' +
+      '<div class="pr-grid3 dest">' +
+        '<div class="pr-f"><label>Name</label><input class="d-name" list="pr-shipto-list" data-pr-d="' + di + '" data-pr-k="name" value="' + prEsc(d.name) + '">' + sugg + "</div>" +
+        '<div class="pr-f"><label>Address</label><textarea class="d-addr" rows="2" data-pr-d="' + di + '" data-pr-k="address">' + prEsc(d.address) + "</textarea></div>" +
+        '<div class="pr-f"><label>Phone</label><input class="d-phone" data-pr-d="' + di + '" data-pr-k="phone" value="' + prEsc(d.phone) + '"></div>' +
+      "</div><div style=\"height:8px\"></div>" +
+      '<div class="pr-irow head"><span>Item</span><span>Qty</span><span>Unit price ($)</span><span>Line total</span><span>Item link</span><span></span></div>' +
+      items +
+      '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><button type="button" class="pr-addbtn" data-pr-add-item="' + di + '">+ Add item</button>' +
+      '<span><span class="pr-hint">Subtotal</span> <b data-pr-sub="' + di + '">' + prFmt(prDestSub(d)) + "</b></span></div></div>";
+  }).join("");
+  const badge = q.requestId ? (PR_LABEL[q.status] || "Draft") + " · " + (q.requestNo || "") : "Draft · " + prNextNo();
+  const canCopy = !!prGenerated;
+  return '<div class="pr-cols form"><div>' +
+    '<div class="pr-card"><h3>' + prEsc(prFormTitle()) + ' <span class="pr-hint">' + (isDraftish ? "Saves as a Draft until you copy it" : "Saving keeps its status (" + prEsc(PR_LABEL[q.status]) + ")") + "</span></h3>" +
+      '<div class="pr-grid3">' +
+        '<div class="pr-f"><label>Project · from the tracker</label><select id="pr-f-project" data-pr-f="project">' + prProjectOptions(q.project) + "</select></div>" +
+        '<div class="pr-f"><label>Addressed to · remembered</label><input id="pr-f-addressed" data-pr-f="addressedTo" value="' + prEsc(q.addressedTo) + '" placeholder="Approver first name"></div>' +
+        '<div class="pr-f"><label id="pr-f-ccc-label">' + prEsc(cccLabel) + '</label><input id="pr-f-ccc" data-pr-f="ccc" value="' + prEsc(q.ccc) + '" placeholder="Cost center"></div>' +
+      "</div>" +
+      '<div class="pr-f" style="margin-top:10px;"><label>Notes · optional, not in the message</label><input id="pr-f-notes" data-pr-f="notes" value="' + prEsc(q.notes) + '"></div>' +
+    "</div>" +
+    destHtml +
+    '<datalist id="pr-shipto-list">' + shipTos.map(s => '<option value="' + prEsc(s.name) + '">').join("") + "</datalist>" +
+    '<div class="pr-formfoot"><button type="button" class="pr-addbtn" id="pr-add-dest">+ Add destination</button><button type="button" id="pr-form-cancel">Back to list</button><span class="pr-spacer"></span>' +
+      '<b style="font-size:15px">Grand total <span id="pr-grand">' + prFmt(prTotal(q)) + "</span></b>" +
+      '<button type="button" id="pr-save-draft"' + (prSaving ? " disabled" : "") + ">" + (isDraftish ? "Save draft" : "Save changes") + "</button>" +
+      '<button type="button" class="primary" id="pr-generate">Generate</button></div>' +
+    '<div id="pr-form-msg" class="' + (prFormMsg.ok ? "pr-ok" : "pr-err") + '">' + prEsc(prFormMsg.text) + "</div>" +
+    "</div>" +
+    '<div class="pr-card"><h3>Request preview <span class="pr-pill pr-p-' + prEsc(q.status || "draft") + '" style="text-transform:none;letter-spacing:0">' + prEsc(badge) + "</span></h3>" +
+      '<div class="pr-preview" id="pr-preview">' + prPreviewHtml(q) + "</div>" +
+      '<div class="pr-btnrow"><button type="button" class="primary" id="pr-copy-sent"' + (canCopy && !prSaving ? "" : " disabled") + ">📋 Copy &amp; mark Sent</button>" +
+      '<button type="button" id="pr-copy-only"' + (canCopy ? "" : " disabled") + ">Copy only</button></div>" +
+      '<div class="pr-hint" style="margin-top:8px">' + (canCopy ? "Ready to copy. The same Teams/Outlook-friendly text as the local tool." : "Press Generate to check every field, then copy.") +
+      " Copy &amp; mark Sent also saves the request to the shared Purchase Requests table so everyone sees it.</div>" +
+    "</div></div>";
+}
+function prReadFormInput(el){
+  if (!prForm) return;
+  const f = el.getAttribute("data-pr-f");
+  if (f){ prForm[f] = el.value; return f; }
+  const di = Number(el.getAttribute("data-pr-d")), k = el.getAttribute("data-pr-k");
+  const ii = el.getAttribute("data-pr-i");
+  if (ii === null) prForm.dests[di][k] = el.value;
+  else prForm.dests[di].items[Number(ii)][k] = el.value;
+  return k;
+}
+// Light refresh while typing (keeps focus): totals + preview only.
+function prRefreshFormTotals(){
+  const sec = document.getElementById("page-section-requests");
+  if (!sec || !prForm) return;
+  prForm.dests.forEach((d, di) => {
+    d.items.forEach((it, ii) => {
+      const el = sec.querySelector('[data-pr-lt="' + di + ":" + ii + '"]');
+      const t = prItemTotal(it);
+      if (el) el.textContent = isNaN(t) ? "$0.00" : prFmt(t);
+    });
+    const s = sec.querySelector('[data-pr-sub="' + di + '"]');
+    if (s) s.textContent = prFmt(prDestSub(d));
+  });
+  const g = document.getElementById("pr-grand");
+  if (g) g.textContent = prFmt(prTotal(prForm));
+  const p = document.getElementById("pr-preview");
+  if (p) p.innerHTML = prPreviewHtml(prForm);
+  if (prGenerated){
+    // Anything typed after Generate needs a fresh check before copying.
+    prGenerated = null;
+    ["pr-copy-sent","pr-copy-only"].forEach(id => { const b = document.getElementById(id); if (b) b.disabled = true; });
+    const m = document.getElementById("pr-form-msg");
+    if (m){ m.className = "pr-hint"; m.textContent = "Changed since Generate. Press Generate again before copying."; }
+  }
+}
+function prMarkInvalid(bad){
+  const sec = document.getElementById("page-section-requests");
+  sec.querySelectorAll(".invalid").forEach(e => e.classList.remove("invalid"));
+  let first = null;
+  bad.forEach(b => {
+    let el = null;
+    if (b === "addressedTo") el = document.getElementById("pr-f-addressed");
+    else if (b === "project") el = document.getElementById("pr-f-project");
+    else if (b === "ccc") el = document.getElementById("pr-f-ccc");
+    else {
+      const m = /^d(\d+)\.(?:i(\d+)\.)?(\w+)$/.exec(b);
+      if (m) el = sec.querySelector('[data-pr-d="' + m[1] + '"]' + (m[2] !== undefined ? '[data-pr-i="' + m[2] + '"]' : ":not([data-pr-i])") + '[data-pr-k="' + m[3] + '"]');
+    }
+    if (el){ el.classList.add("invalid"); if (!first) first = el; }
+  });
+  if (first) first.focus();
+}
+function prGenerate(){
+  const bad = prProblems(prForm);
+  if (bad.length){
+    prGenerated = null;
+    prRender();
+    prMarkInvalid(bad);
+    const m = document.getElementById("pr-form-msg");
+    m.className = "pr-err";
+    m.textContent = "Please fill in the " + bad.length + " highlighted field" + (bad.length > 1 ? "s" : "") + " (quantity must be a whole number, price a number, link a web address).";
+    return;
+  }
+  prGenerated = { text: prBuildText(prForm), html: prBuildHtml(prForm) };
+  prFormMsg = { text: "Looks good. Copy it into Teams or Outlook.", ok: true };
+  prRender();
+}
+// Turns the form into a request object ready to save.
+function prFormToRequest(newStatus, note){
+  const q = JSON.parse(JSON.stringify(prForm));
+  delete q._mode;
+  const now = prNowIso(), me = prUser();
+  q.history = q.history || [];
+  if (!q.requestId){
+    q.requestId = prNewId();
+    q.requestNo = prNextNo();
+    q.createdAt = now;
+    q.createdBy = me;
+    q.status = "draft";
+    q.statusAt = now; q.statusBy = me;
+    q.history.push({ at: now, status: "draft", by: me, note: "Created" });
+  } else {
+    q.history.push({ at: now, status: q.status, by: me, note: "Edited" });
+  }
+  if (newStatus && newStatus !== q.status){
+    q.status = newStatus; q.statusAt = now; q.statusBy = me;
+    q.history.push({ at: now, status: newStatus, by: me, note: note || "" });
+  }
+  // Strip fully blank item lines / destinations (a draft keeps at least one).
+  q.dests = q.dests.map(d => ({ name: prS(d.name), address: String(d.address || "").trim(), phone: prS(d.phone),
+    items: d.items.filter(it => prS(it.name) || prS(it.qty) || prS(it.unitPrice) || prS(it.link)).map(it => ({ name: prS(it.name), qty: prS(it.qty), unitPrice: prS(it.unitPrice), link: prS(it.link) ? (prValidUrl(it.link) ? prNormUrl(it.link) : prS(it.link)) : "" })) }))
+    .filter(d => d.name || d.address || d.phone || d.items.length);
+  if (!q.dests.length) q.dests = [prBlankDest()];
+  q.dests.forEach(d => { if (!d.items.length) d.items = [prBlankItem()]; });
+  q.project = prS(q.project); q.addressedTo = prS(q.addressedTo); q.ccc = prS(q.ccc); q.notes = prS(q.notes);
+  return q;
+}
+async function prSubmitForm(kind){
+  if (!prForm || prSaving) return;
+  if (!prS(prForm.project)){
+    prFormMsg = { text: "Pick a project first.", ok: false };
+    prRender(); prMarkInvalid(["project"]);
+    return;
+  }
+  let copied = "";
+  if (kind === "copy-sent"){
+    if (!prGenerated) return;
+    copied = await prCopy(prGenerated.text, prGenerated.html);
+    if (!copied){ prFormMsg = { text: "Copy failed. Select the preview text and press Ctrl+C, then try again.", ok: false }; prRender(); return; }
+  }
+  const markSent = kind === "copy-sent" && (!prForm.requestId || prForm.status === "draft");
+  const q = prFormToRequest(markSent ? "sent" : "", markSent ? "Copied → Sent" : "");
+  try { if (prS(q.addressedTo)) localStorage.setItem(PR_ADDRESSED_KEY, q.addressedTo); } catch (e){}
+  prSaving = true;
+  prFormMsg = { text: "Saving…", ok: true };
+  prRender();
+  try {
+    const saved = await prSaveRequest(q);
+    prSaving = false;
+    prForm = null; prGenerated = null; prView = "list";
+    prSelectedId = saved.requestId;
+    if (prFilter !== "all" && !prChipMatch(saved, prFilter)) prFilter = "all";
+    prDetailMsg = { for: saved.requestId, text: (copied ? "Copied" + (copied === "plain" ? " (plain text)" : "") + " and saved" : "Saved") + (markSent ? " as Sent." : "."), ok: true };
+    prRender();
+  } catch (err){
+    prSaving = false;
+    if (!(err && err.unauthorized)) console.error("Purchase request save failed:", err);
+    prFormMsg = { text: (copied ? "Copied to the clipboard, but " : "") + prSaveErrorText(err), ok: false };
+    prRender();
+  }
+}
+async function prCopyOnly(){
+  if (!prGenerated) return;
+  const how = await prCopy(prGenerated.text, prGenerated.html);
+  prFormMsg = how ? { text: "Copied to clipboard" + (how === "plain" ? " (plain text)" : "") + ". Not saved; use Save draft or Copy & mark Sent to keep it.", ok: true }
+                  : { text: "Copy failed. Select the preview text and press Ctrl+C.", ok: false };
+  const m = document.getElementById("pr-form-msg");
+  if (m){ m.className = prFormMsg.ok ? "pr-ok" : "pr-err"; m.textContent = prFormMsg.text; }
+}
+
+// --- list + detail ------------------------------------------------------------
+const PR_CHIPS = [["open","Open"],["draft","Draft"],["sent","Sent"],["approved","Approved"],["ordered","Ordered"],["shipped","Shipped"],["received","Received"],["cancelled","Cancelled"],["all","All"]];
+function prChipMatch(q, chip){
+  if (chip === "all") return true;
+  if (chip === "open") return prIsOpen(q);
+  return q.status === chip;
+}
+function prMatchesSearch(q, s){
+  if (!s) return true;
+  const hay = [q.requestNo, q.project, q.addressedTo, q.createdBy, q.poNumber, q.trackingNumber, q.notes, (q.linkedTags || []).join(" ")]
+    .concat(...(q.dests || []).map(d => [d.name, d.address, d.phone].concat((d.items || []).map(it => it.name)))).join(" ").toLowerCase();
+  return s.toLowerCase().split(/\s+/).filter(Boolean).every(w => hay.includes(w));
+}
+function prKpis(){
+  const month = new Date().toISOString().slice(0, 7);
+  const inMonth = iso => { const d = new Date(iso); return !isNaN(d) && (d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0")) === month; };
+  const open = prRequests.filter(prIsOpen).length;
+  const waiting = prRequests.filter(q => q.status === "sent").length;
+  const transit = prRequests.filter(q => q.status === "ordered" || q.status === "shipped").length;
+  const recv = prRequests.filter(q => q.status === "received" && inMonth(q.statusAt)).length;
+  const spend = prRound2(prRequests.filter(q => q.status !== "draft" && q.status !== "cancelled" && inMonth(q.createdAt)).reduce((s, q) => s + prTotal(q), 0));
+  return [["Open requests", open], ["Waiting on approval", waiting], ["Ordered / in transit", transit], ["Received this month", recv], ["Spend this month (est.)", prFmt(spend)]];
+}
+function prStatusSub(q){
+  if (q.status === "draft") return q.history && q.history.some(h => /copied/i.test(h.note)) ? "" : "not copied yet";
+  if (q.status === "sent") return "to " + (q.addressedTo || "approver") + ", " + prAgo(q.statusAt);
+  if (q.status === "ordered") return q.poNumber ? "PO " + q.poNumber : prAgo(q.statusAt);
+  if (q.status === "shipped") return q.trackingNumber ? "Tracking " + q.trackingNumber : prAgo(q.statusAt);
+  return prDate(q.statusAt);
+}
+function prListHtml(){
+  const projects = [...new Set(prRequests.map(q => q.project).filter(Boolean))].sort();
+  const base = prRequests.filter(q => (!prProjectFilter || q.project === prProjectFilter) && prMatchesSearch(q, prSearch));
+  const rows = base.filter(q => prChipMatch(q, prFilter));
+  const chips = PR_CHIPS.map(([k, l]) => '<button type="button" class="pr-chip' + (prFilter === k ? " active" : "") + '" data-pr-chip="' + k + '">' + l + '<span class="n">' + base.filter(q => prChipMatch(q, k)).length + "</span></button>").join("");
+  const body = rows.map(q => {
+    const items = q.dests.flatMap(d => d.items).filter(it => prS(it.name));
+    const ship = q.dests[0] ? q.dests[0].name : "";
+    return '<tr data-pr-row="' + prEsc(q.requestId) + '"' + (q.requestId === prSelectedId ? ' class="sel"' : "") + ">" +
+      "<td><b>" + prEsc(q.requestNo || "—") + "</b><small>" + prEsc(prDate(q.createdAt)) + (q.createdBy ? " · " + prEsc(q.createdBy) : "") + "</small></td>" +
+      '<td><span class="pr-proj">' + prEsc(q.project || "—") + "</span></td>" +
+      '<td class="hide-sm">' + prEsc(ship || "—") + (q.dests.length > 1 ? "<small>+" + (q.dests.length - 1) + " more destination" + (q.dests.length > 2 ? "s" : "") + "</small>" : "") + "</td>" +
+      '<td class="hide-sm">' + items.length + " item" + (items.length === 1 ? "" : "s") + "<small>" + prEsc(items.map(it => it.name).join(", ").slice(0, 60)) + "</small></td>" +
+      '<td class="num"><b>' + prFmt(prTotal(q)) + "</b></td>" +
+      '<td><span class="pr-pill pr-p-' + q.status + '">' + PR_LABEL[q.status] + "</span><small>" + prEsc(prStatusSub(q)) + "</small></td></tr>";
+  }).join("");
+  const loadNote = prLoadError ? '<div class="pr-err">' + prEsc(prLoadError) + "</div>" : "";
+  const empty = !prLoadedOk && !prLoadError ? "Loading purchase requests…" : (prRequests.length ? "No requests match these filters." : (prLoadedOk ? "No purchase requests yet. Use + New request to make the first one." : ""));
+  return '<div class="pr-card"><h3>Purchase requests <button type="button" class="primary" id="pr-new-btn"' + (prLoadedOk ? "" : ' disabled title="Waiting for requests to load from Excel"') + ' style="text-transform:none;letter-spacing:0;font-size:13px;">+ New request</button></h3>' +
+    loadNote +
+    '<div class="pr-filters">' + chips + '<span class="pr-spacer"></span>' +
+      '<select id="pr-project-filter"><option value="">All projects</option>' + projects.map(p => '<option value="' + prEsc(p) + '"' + (p === prProjectFilter ? " selected" : "") + ">" + prEsc(p) + "</option>").join("") + "</select></div>" +
+    '<div class="pr-filters"><input id="pr-search" type="search" placeholder="Search item, ship-to, PO, tracking…" value="' + prEsc(prSearch) + '" style="width:min(100%,320px);"></div>' +
+    (rows.length
+      ? '<div class="pr-tablewrap"><table class="pr-table"><thead><tr><th>Request</th><th>Project</th><th class="hide-sm">Ship to</th><th class="hide-sm">Items</th><th class="num">Total</th><th>Status</th></tr></thead><tbody>' + body + "</tbody></table></div>"
+      : '<div class="pr-empty">' + prEsc(empty) + "</div>") +
+    '<div class="pr-hint" style="margin-top:8px">Click a row to see its details. Received and cancelled requests stay searchable under their chips.</div></div>';
+}
+function prFedexLooksLike(n){ return /^\d{12}$|^\d{15}$|^\d{20}$|^\d{22}$/.test(String(n || "").replace(/\s+/g, "")); }
+function prDetailHtml(q){
+  if (!q) return '<div class="pr-card"><h3>Details</h3><div class="pr-empty">Pick a request on the left to see its details, status and history.</div></div>';
+  const cancelled = q.status === "cancelled";
+  const cur = PR_FLOW.indexOf(q.status);
+  const steps = '<div class="pr-steps' + (cancelled ? " cancelled" : "") + '">' + PR_FLOW.map((s, i) =>
+    '<div class="pr-step' + (!cancelled && i < cur ? " done" : "") + (!cancelled && i === cur ? " cur" : "") + '">' + PR_LABEL[s] + "</div>").join("") + "</div>";
+  const dests = q.dests.map((d, di) => '<div class="pr-dest"><div class="dh"><span>Destination ' + (di + 1) + " · " + prEsc(d.name || "—") + "</span><span>" + prFmt(prDestSub(d)) + "</span></div>" +
+    '<div class="addr">' + prEsc(prOneLine(d.address) || "No address yet") + (d.phone ? " · " + prEsc(d.phone) : "") + "</div>" +
+    d.items.filter(it => prS(it.name) || prS(it.qty)).map(it => {
+      const t = prItemTotal(it);
+      const name = prValidUrl(it.link) ? '<a href="' + prEsc(prNormUrl(it.link)) + '" target="_blank" rel="noopener noreferrer">' + prEsc(it.name || "(unnamed)") + " ↗</a>" : "<span>" + prEsc(it.name || "(unnamed)") + "</span>";
+      return '<div class="pr-line">' + name + '<span class="q">' + prEsc(it.qty || "?") + " × " + (isNaN(prParsePrice(it.unitPrice)) ? "?" : prFmt(prParsePrice(it.unitPrice))) + " = <b>" + (isNaN(t) ? "—" : prFmt(t)) + "</b></span></div>";
+    }).join("") + "</div>").join("");
+  const track = q.trackingNumber
+    ? prEsc(q.trackingNumber) + (prFedexLooksLike(q.trackingNumber) ? ' · <button type="button" class="link-btn" id="pr-fedex-jump">Find in FedEx tab</button>' : "")
+    : "—";
+  const next = { draft: ["sent","Mark sent"], sent: ["approved","Mark approved"], approved: ["ordered","Mark ordered…"], ordered: ["shipped","Mark shipped…"], shipped: ["received","Mark received"] }[q.status];
+  const btns = [];
+  if (next) btns.push('<button type="button" class="primary" data-pr-advance="' + next[0] + '">' + next[1] + "</button>");
+  btns.push('<button type="button" id="pr-copy-req">📋 Copy request</button>');
+  btns.push('<button type="button" id="pr-repeat">Repeat order</button>');
+  if (!cancelled) btns.push('<button type="button" id="pr-edit">Edit</button>');
+  if (prIsOpen(q)) btns.push('<button type="button" class="pr-danger" id="pr-cancel">Cancel request</button>');
+  if (cancelled) btns.push('<button type="button" id="pr-reopen">Reopen as draft</button>');
+  let inline = "";
+  if (prInline === "ordered") inline = '<div class="pr-inline"><label for="pr-inline-input">PO / order # (optional)</label><input id="pr-inline-input" value="' + prEsc(q.poNumber) + '" placeholder="Leave blank if you don\'t have it yet"><div class="pr-btnrow" style="margin-top:0"><button type="button" class="primary" id="pr-inline-ok">Mark ordered</button><button type="button" id="pr-inline-cancel">Cancel</button></div></div>';
+  if (prInline === "shipped") inline = '<div class="pr-inline"><label for="pr-inline-input">Tracking # (optional)</label><input id="pr-inline-input" value="' + prEsc(q.trackingNumber) + '" placeholder="FedEx numbers link to the FedEx tab"><div class="pr-btnrow" style="margin-top:0"><button type="button" class="primary" id="pr-inline-ok">Mark shipped</button><button type="button" id="pr-inline-cancel">Cancel</button></div></div>';
+  if (prInline === "tags") inline = '<div class="pr-inline"><label for="pr-inline-input">Linked asset tags (optional, separate with ;)</label><input id="pr-inline-input" value="' + prEsc((q.linkedTags || []).join("; ")) + '"><div class="pr-btnrow" style="margin-top:0"><button type="button" class="primary" id="pr-inline-ok">Save tags</button><button type="button" id="pr-inline-cancel">Cancel</button></div></div>';
+  const received = q.status === "received"
+    ? '<div class="pr-callout">Received. Nothing else is needed. If any of it is tracked hardware, you can add it yourself: <button type="button" class="link-btn" id="pr-add-inv">Add to inventory</button> opens + Asset set to ' + prEsc(q.project || "the project") + ' (optional). <button type="button" class="link-btn" id="pr-link-tags">Link asset tags</button></div>' : "";
+  const tags = (q.linkedTags || []).length ? '<div class="pr-tags">' + q.linkedTags.map(t => '<span class="pr-tag">' + prEsc(t) + "</span>").join("") + "</div>" : "—";
+  const hist = (q.history || []).slice().reverse().map(h => "<div>" + prEsc(prDate(h.at, true)) + " · " + prEsc(h.note || PR_LABEL[h.status] || h.status) + (h.by ? " (" + prEsc(h.by) + ")" : "") + "</div>").join("");
+  return '<div class="pr-card" id="pr-detail"><h3><span style="text-transform:none;letter-spacing:0;color:var(--ink);font-size:14px;">' + prEsc(q.requestNo || "—") + " · " + prEsc(q.project || "—") + '</span><span class="pr-pill pr-p-' + q.status + '">' + PR_LABEL[q.status] + "</span></h3>" +
+    steps +
+    '<div class="pr-kv"><span class="k">Addressed to</span><span class="v">' + prEsc(q.addressedTo || "—") + '</span><span class="k">CCC</span><span class="v">' + prEsc(q.ccc || "—") + "</span>" +
+    '<span class="k">Requested by</span><span class="v">' + prEsc(q.createdBy || "—") + " · " + prEsc(prDate(q.createdAt)) + "</span>" +
+    '<span class="k">PO / order #</span><span class="v">' + prEsc(q.poNumber || "—") + '</span><span class="k">Tracking #</span><span class="v">' + track + "</span>" +
+    '<span class="k">Linked tags</span><span class="v">' + tags + "</span>" +
+    (q.notes ? '<span class="k">Notes</span><span class="v">' + prEsc(q.notes) + "</span>" : "") + "</div>" +
+    dests +
+    '<div class="pr-tot"><span>Grand total</span><span>' + prFmt(prTotal(q)) + '</span></div><div class="pr-hint">USD, before tax and shipping</div>' +
+    '<div class="pr-btnrow">' + btns.join("") + "</div>" + inline +
+    '<div id="pr-detail-msg" class="' + (prDetailMsg.ok ? "pr-ok" : "pr-err") + '">' + (prDetailMsg.for === q.requestId ? prEsc(prDetailMsg.text) : "") + "</div>" +
+    received +
+    '<div class="pr-log">' + (hist || "No history yet.") + "</div></div>";
+}
+async function prChangeStatus(q, status, extra){
+  if (prSaving) return;
+  const now = prNowIso(), me = prUser();
+  const u = JSON.parse(JSON.stringify(q));
+  const before = u.status;
+  Object.assign(u, extra || {});
+  u.status = status; u.statusAt = now; u.statusBy = me;
+  let note = PR_LABEL[status];
+  if (status === "ordered" && u.poNumber) note += " · PO " + u.poNumber;
+  if (status === "shipped" && u.trackingNumber) note += " · tracking " + u.trackingNumber;
+  if (status === "draft" && before === "cancelled") note = "Reopened as draft";
+  if (status === before) note = (extra && extra.linkedTags) ? "Linked tags updated" : "Updated";
+  u.history = (u.history || []).concat([{ at: now, status, by: me, note }]);
+  prSaving = true;
+  prDetailMsg = { text: "Saving…", ok: true, for: u.requestId };
+  prRender();
+  try {
+    await prSaveRequest(u);
+    prInline = "";
+    prDetailMsg = { text: note + " saved.", ok: true, for: u.requestId };
+  } catch (err){
+    if (!(err && err.unauthorized)) console.error("Purchase request status save failed:", err);
+    prDetailMsg = { text: prSaveErrorText(err), ok: false, for: u.requestId };
+  } finally {
+    prSaving = false;
+    prRender();
+  }
+}
+function prFindInFedex(num){
+  const n = String(num || "").replace(/\s+/g, "");
+  switchPageTab("fedex");
+  const tryFind = (left) => {
+    const body = document.getElementById("fedex-log-table-body");
+    const row = body ? [...body.querySelectorAll("tr")].find(tr => tr.textContent.replace(/\s+/g, "").includes(n)) : null;
+    if (row){
+      row.classList.add("pr-fdx-flash");
+      if (row.scrollIntoView) row.scrollIntoView({ block: "center" });
+      setTimeout(() => row.classList.remove("pr-fdx-flash"), 4000);
+      return;
+    }
+    if (left > 0) return setTimeout(() => tryFind(left - 1), 500);
+    setSyncStatus("No FedEx label with tracking " + n + " in the FedEx tab yet");
+  };
+  tryFind(8);
+}
+
+// --- render + events ----------------------------------------------------------
+function prRenderTabButton(){
+  const btn = document.querySelector('#page-tabs [data-page-tab="requests"]');
+  if (btn) btn.style.display = prEnabled() ? "" : "none";
+}
+function prRender(){
+  prRenderTabButton();
+  const sec = document.getElementById("page-section-requests");
+  if (!sec || !prEnabled()) return;
+  if (prView === "form" && prForm){
+    sec.innerHTML = prFormHtml();
+    return;
+  }
+  const sel = prRequests.find(q => q.requestId === prSelectedId) || null;
+  const kpis = prKpis().map(([l, v]) => '<div class="pr-kpi"><div class="l">' + l + '</div><div class="v">' + prEsc(v) + "</div></div>").join("");
+  sec.innerHTML = '<div class="pr-kpis">' + kpis + '</div><div class="pr-cols"><div>' + prListHtml() + "</div><div>" + prDetailHtml(sel) + "</div></div>";
+}
+function prOnTabShown(){
+  if (!prEnabled()) return;
+  prRender();
+  prLoad();
+}
+function prWire(){
+  const sec = document.getElementById("page-section-requests");
+  if (!sec) return;
+  sec.addEventListener("input", e => {
+    const t = e.target;
+    if (t.id === "pr-search"){ prSearch = t.value; const pos = t.selectionStart; prRender(); const s = document.getElementById("pr-search"); if (s){ s.focus(); try { s.setSelectionRange(pos, pos); } catch (er){} } return; }
+    if (!prForm || prView !== "form") return;
+    if (!t.matches("[data-pr-f],[data-pr-k]")) return;
+    t.classList.remove("invalid");
+    const k = prReadFormInput(t);
+    if (k === "ccc") prCccAuto = "";
+    // Picking a ship-to name we've used before fills its address and phone.
+    if (k === "name" && t.classList.contains("d-name")){
+      const di = Number(t.getAttribute("data-pr-d"));
+      const d = prForm.dests[di];
+      const hit = prShipTos().find(s => s.name.toLowerCase() === prS(t.value).toLowerCase());
+      if (hit && !prS(d.address) && !prS(d.phone)){ d.address = hit.address; d.phone = hit.phone; prRender(); const n = document.querySelector('[data-pr-d="' + di + '"][data-pr-k="name"]:not([data-pr-i])'); if (n) n.focus(); return; }
+    }
+    prRefreshFormTotals();
+  });
+  sec.addEventListener("change", e => {
+    const t = e.target;
+    if (t.id === "pr-project-filter"){ prProjectFilter = t.value; prRender(); return; }
+    if (t.id === "pr-f-project" && prForm){
+      prForm.project = t.value;
+      // CCC: last one used for this project, unless the user typed their own.
+      if (!prS(prForm.ccc) || prForm.ccc === prCccAuto){ prForm.ccc = prLastCcc(t.value); prCccAuto = prForm.ccc; }
+      prGenerated = null;
+      prRender();
+    }
+  });
+  sec.addEventListener("click", e => {
+    const t = e.target.closest("button, tr[data-pr-row]");
+    if (!t) return;
+    if (t.matches("tr[data-pr-row]")){ prSelectedId = t.getAttribute("data-pr-row"); prInline = ""; prDetailMsg = { text: "", ok: false }; prRender(); return; }
+    const chip = t.getAttribute("data-pr-chip");
+    if (chip){ prFilter = chip; prRender(); return; }
+    if (t.id === "pr-new-btn") return prNewForm();
+    if (prForm && prView === "form"){
+      if (t.id === "pr-add-dest"){ prForm.dests.push(prBlankDest()); prGenerated = null; prRender(); return; }
+      if (t.id === "pr-form-cancel"){
+        if (!confirm("Leave this form? Anything not saved is lost.")) return;
+        prForm = null; prGenerated = null; prView = "list"; prRender(); return;
+      }
+      if (t.id === "pr-generate") return prGenerate();
+      if (t.id === "pr-save-draft") return prSubmitForm("save");
+      if (t.id === "pr-copy-sent") return prSubmitForm("copy-sent");
+      if (t.id === "pr-copy-only") return prCopyOnly();
+      const ai = t.getAttribute("data-pr-add-item");
+      if (ai !== null){ prForm.dests[Number(ai)].items.push(prBlankItem()); prGenerated = null; prRender(); return; }
+      const ri = t.getAttribute("data-pr-rm-item");
+      if (ri !== null){ const [d, i] = ri.split(":").map(Number); prForm.dests[d].items.splice(i, 1); if (!prForm.dests[d].items.length) prForm.dests[d].items.push(prBlankItem()); prGenerated = null; prRender(); return; }
+      const rd = t.getAttribute("data-pr-rm-dest");
+      if (rd !== null){
+        const d = prForm.dests[Number(rd)];
+        const filled = prS(d.name) || prS(d.address) || prS(d.phone) || d.items.some(it => prS(it.name) || prS(it.qty) || prS(it.unitPrice) || prS(it.link));
+        if (filled && !confirm("Remove this destination and its items?")) return;
+        prForm.dests.splice(Number(rd), 1); if (!prForm.dests.length) prForm.dests.push(prBlankDest()); prGenerated = null; prRender(); return;
+      }
+      const sg = t.getAttribute("data-pr-sugg");
+      if (sg !== null){ const [d, s] = sg.split(":").map(Number); const hit = prShipTos()[s]; if (hit){ Object.assign(prForm.dests[d], { name: hit.name, address: hit.address, phone: hit.phone }); prGenerated = null; prRender(); } return; }
+      return;
+    }
+    const q = prRequests.find(x => x.requestId === prSelectedId);
+    if (!q) return;
+    const adv = t.getAttribute("data-pr-advance");
+    if (adv){
+      if (adv === "sent" && prProblems(q).length){ prEdit(q); prFormMsg = { text: "This draft isn't complete yet. Finish it, press Generate, then Copy & mark Sent.", ok: false }; prRender(); return; }
+      if (adv === "ordered" || adv === "shipped"){ prInline = adv; prDetailMsg = { text: "", ok: false }; prRender(); const i = document.getElementById("pr-inline-input"); if (i) i.focus(); return; }
+      return prChangeStatus(q, adv);
+    }
+    if (t.id === "pr-inline-cancel"){ prInline = ""; prRender(); return; }
+    if (t.id === "pr-inline-ok"){
+      const v = prS(document.getElementById("pr-inline-input").value);
+      if (prInline === "ordered") return prChangeStatus(q, "ordered", { poNumber: v });
+      if (prInline === "shipped") return prChangeStatus(q, "shipped", { trackingNumber: v });
+      if (prInline === "tags") return prChangeStatus(q, q.status, { linkedTags: v.split(/[;,]/).map(x => x.trim()).filter(Boolean) });
+      return;
+    }
+    if (t.id === "pr-copy-req"){
+      if (prProblems(q).length){ prDetailMsg = { text: "This request is missing some fields, so it can't be copied yet. Use Edit to finish it.", ok: false, for: q.requestId }; prRender(); return; }
+      prCopy(prBuildText(q), prBuildHtml(q)).then(how => { prDetailMsg = how ? { text: "Copied to clipboard" + (how === "plain" ? " (plain text)." : "."), ok: true, for: q.requestId } : { text: "Copy failed.", ok: false, for: q.requestId }; prRender(); });
+      return;
+    }
+    if (t.id === "pr-repeat") return prRepeat(q);
+    if (t.id === "pr-edit") return prEdit(q);
+    if (t.id === "pr-cancel"){ if (!confirm("Cancel " + (q.requestNo || "this request") + "? It stays in the list under Cancelled.")) return; return prChangeStatus(q, "cancelled"); }
+    if (t.id === "pr-reopen") return prChangeStatus(q, "draft");
+    if (t.id === "pr-fedex-jump") return prFindInFedex(q.trackingNumber);
+    if (t.id === "pr-link-tags"){ prInline = "tags"; prRender(); return; }
+    if (t.id === "pr-add-inv"){ openAddDeviceModal({ bucket: q.project }); return; }
+  });
+}
+prWire();
+prRenderTabButton();
+if (prEnabled()){
+  prLoad();
+  setInterval(() => {
+    if (document.visibilityState !== "visible" || prView === "form" || prSaving) return;
+    const sec = document.getElementById("page-section-requests");
+    if (sec && sec.style.display !== "none") prLoad();
+  }, 60000);
+}
 
 render();
 // Surface anything left unsaved by a previous session straight away, before
