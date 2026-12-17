@@ -2217,7 +2217,7 @@ const ICON_HW = `<svg viewBox="0 0 24 24" width="14" height="14" fill="none" str
 // closing exactly the gap that let an old, unpatched tab keep silently
 // wiping Excel even after lastKnownGoodCounts/looksLikeBrokenEmptyRead were
 // added to fix that failure mode for any *newly loaded* tab.
-const APP_VERSION = "2026-12-16-2";
+const APP_VERSION = "2026-12-16-3";
 let versionStale = false;
 
 const EXCEL_LOAD_URL = "https://default9b415834803a4da0afdcfe6b1d52d6.49.environment.api.powerplatform.com:443/powerautomate/automations/direct/workflows/d685d4ce87b14c37897baef1d30041eb/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=tqZieZYCMgpC5imEh0w2ObioFk9tXOiTHPB-3nYmGk0";
@@ -2237,8 +2237,8 @@ const EXCEL_LOG_URL = "https://default9b415834803a4da0afdcfe6b1d52d6.49.environm
 // Load: GET, returns { "requests": [ one row per item line ] }.
 // Save: POST JSON { op:"replace", requestId, rows:[...] } and replaces only
 // that request's rows. See the flow spec for the exact shapes.
-const PR_LOAD_URL = "";
-const PR_SAVE_URL = "";
+const PR_LOAD_URL = "https://default9b415834803a4da0afdcfe6b1d52d6.49.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/12/workflows/f6f6f890656646be9283efcc362a66fb/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=ZFWiZ74oOQ3gpkByEXE3z_f-TvVoTghEE4uD1u1Iaas";
+const PR_SAVE_URL = "https://default9b415834803a4da0afdcfe6b1d52d6.49.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/21/workflows/e7ebe82df76b4a27a3075ca77af8a5b2/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=qIEoFaNO-lXPv0Kt_cI9bnVxBNgTbITO-dNrw2Z_Q9g";
 
 // ---------------------------------------------------------------------------
 // Access key. The flows below are being locked with a shared key: each one
@@ -9389,7 +9389,24 @@ async function prLoad(){
 }
 // Saves ONE request: the flow deletes that requestId's rows and adds these.
 // Never sends an empty rows list, and never runs before a successful Load.
-async function prSaveRequest(q){
+// Power Automate can't serialize the Save flow (concurrency control isn't
+// allowed with a synchronous Response), so the app does it: one PR save in
+// flight at a time, the next one waits its turn. Two saves for the same
+// request can therefore never interleave their delete + add on the Excel side.
+let prSaveChain = Promise.resolve();
+let prSavesInFlight = 0;
+function prSaveRequest(q){
+  const snapshot = JSON.parse(JSON.stringify(q));
+  const run = async () => {
+    prSavesInFlight++;
+    try { return await prSaveRequestNow(snapshot); }
+    finally { prSavesInFlight--; }
+  };
+  const p = prSaveChain.then(run, run);
+  prSaveChain = p.catch(() => {});
+  return p;
+}
+async function prSaveRequestNow(q){
   if (!prEnabled()) throw new Error("Purchase Requests flows aren't set up yet");
   if (!prLoadedOk) throw new Error("Requests haven't loaded from Excel yet, so saving waits");
   const rows = prRequestToRows(q);
