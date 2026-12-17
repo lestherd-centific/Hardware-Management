@@ -18,6 +18,43 @@
   const FEDEX_DELETE_URL =
     "https://default9b415834803a4da0afdcfe6b1d52d6.49.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/14/workflows/ed7dcdb7f78a4ce2be55dd9624698b5c/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=R_ub5Kxx8OGXEvI_eKMNsq4Ntub1iIV6fTv9M9keDpk";
 
+  // All three flows go through the app's access-key helper (window.hwFlowFetch,
+  // defined in index.html). They're registered in its keyed-URL list here, so
+  // each URL lives in one place only. hwFlowFetch adds ?hwkey=<key> to the GET
+  // (read) and "accessKey" to the JSON body of the POSTs (write, delete),
+  // throws an error with .unauthorized = true on HTTP 401/403, and raises the
+  // "Access key missing or wrong" prompt. A flow that doesn't check the key yet
+  // simply ignores the extra field/parameter. Without index.html's helper (this
+  // file used on its own) it falls back to a plain fetch with the same request.
+  (function registerKeyedFlows() {
+    const ak = global.HWAccessKey;
+    if (!ak || !Array.isArray(ak.keyedUrls)) return;
+    [FEDEX_WRITE_URL, FEDEX_READ_URL, FEDEX_DELETE_URL].forEach((u) => {
+      if (u && ak.keyedUrls.indexOf(u) < 0) ak.keyedUrls.push(u);
+    });
+  })();
+  function flowFetch(url, opts) {
+    if (typeof global.hwFlowFetch === "function") return global.hwFlowFetch(url, opts);
+    const o = opts || {};
+    const method = String(o.method || "GET").toUpperCase();
+    return method === "GET"
+      ? fetch(url)
+      : fetch(url, { method, headers: { "Content-Type": "application/json" }, body: JSON.stringify(o.json || {}) });
+  }
+  // A key check that answered 200 with {"error":"unauthorized"} is a rejection too.
+  function bodyRejected(data) {
+    const ak = global.HWAccessKey;
+    if (ak && typeof ak.bodyIsUnauthorized === "function" && ak.bodyIsUnauthorized(data)) {
+      if (typeof ak.noteRejected === "function") ak.noteRejected();
+      const e = new Error("Access key missing or wrong");
+      e.unauthorized = true;
+      return e;
+    }
+    return null;
+  }
+  const KEY_TOAST = "Access key missing or wrong — enter it with 🔑 Access key under the header. Nothing was changed.";
+  let historyUnauthorized = false;
+
   const HW_MASTER_PROJECT = "Master Inventory";
   const LOG_PAGE_SIZE = 10;
 
@@ -593,11 +630,7 @@
     record.syncStatus = "syncing";
     renderLog();
     try {
-      const res = await fetch(FEDEX_WRITE_URL, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(shipmentPayload(record)),
-      });
+      const res = await flowFetch(FEDEX_WRITE_URL, { method: "POST", json: shipmentPayload(record) });
       if (!res.ok) {
         if (res.status === 504 || res.status === 408) {
           showToast(
@@ -608,22 +641,28 @@
         throw new Error(`Flow responded ${res.status}`);
       }
       const data = await res.json().catch(() => ({}));
+      const rejected = bodyRejected(data);
+      if (rejected) throw rejected;
       if (data && data.id) record.id = data.id;
       record.syncStatus = "synced";
     } catch (err) {
-      console.error("Sync to Excel failed:", err);
+      if (err && err.unauthorized) {
+        // Kept on this screen as "failed"; the label is not lost.
+        showToast(KEY_TOAST.replace("Nothing was changed.", "This label is kept here but not saved to Excel yet."), { type: "error", duration: 9000 });
+      } else {
+        console.error("Sync to Excel failed:", err);
+      }
       record.syncStatus = "failed";
     }
     renderLog();
   }
 
   async function deleteRecordFromExcel(record) {
-    const res = await fetch(FEDEX_DELETE_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ id: record.id }),
-    });
+    const res = await flowFetch(FEDEX_DELETE_URL, { method: "POST", json: { id: record.id } });
     if (!res.ok) throw new Error(`Delete flow responded ${res.status}`);
+    const data = await res.json().catch(() => null);
+    const rejected = bodyRejected(data);
+    if (rejected) throw rejected;
   }
 
   // ---------- History (read from Excel by header name) ----------
@@ -667,9 +706,11 @@
   }
 
   async function fetchShipmentHistory() {
-    const res = await fetch(FEDEX_READ_URL);
+    const res = await flowFetch(FEDEX_READ_URL);
     if (!res.ok) throw new Error(`History flow responded ${res.status}`);
     const payload = await res.json();
+    const rejected = bodyRejected(payload);
+    if (rejected) throw rejected;
     const rows = Array.isArray(payload) ? payload : Array.isArray(payload && payload.shipments) ? payload.shipments : null;
     if (!rows) throw new Error("History flow didn't return an array");
     return rows.map(normalizeHistoryRow);
@@ -683,6 +724,7 @@
     }
     if (!silent && statusNote) statusNote.textContent = "Loading history from Excel…";
     try {
+      historyUnauthorized = false;
       const fresh = await fetchShipmentHistory();
       const freshIds = new Set(fresh.map((r) => r.id).filter(Boolean));
       const freshTracking = new Set(fresh.map((r) => r.trackingNumber).filter(Boolean));
@@ -700,6 +742,16 @@
       }
       return true;
     } catch (err) {
+      // Whatever is already on screen stays exactly as it is: a failed or
+      // rejected read never replaces or empties shipmentHistory.
+      if (err && err.unauthorized) {
+        historyUnauthorized = true;
+        historyInitialFetchStarted = false; // let the next tab visit / key entry retry
+        if (statusNote) {
+          statusNote.textContent = "Access key missing or wrong — history not loaded. Enter the key under the header, then press Refresh.";
+        }
+        return false;
+      }
       console.error("Loading history from Excel failed:", err);
       if (statusNote) {
         statusNote.textContent = "Couldn't load history from Excel just now — showing what's already loaded.";
@@ -879,8 +931,12 @@
       renderExpenses();
       showToast("Shipment permanently deleted from Excel.", { type: "success" });
     } catch (err) {
-      console.error("Delete from Excel failed:", err);
-      showToast("Couldn't delete that row from Excel — nothing was removed. Try again.", { type: "error" });
+      if (err && err.unauthorized) {
+        showToast(KEY_TOAST, { type: "error", duration: 9000 });
+      } else {
+        console.error("Delete from Excel failed:", err);
+        showToast("Couldn't delete that row from Excel — nothing was removed. Try again.", { type: "error" });
+      }
     }
   }
 
@@ -1151,6 +1207,11 @@
       addBtn.textContent = "Checking for duplicates…";
       try {
         if (FEDEX_READ_URL) await refreshHistoryFromExcel({ silent: true });
+        if (historyUnauthorized) {
+          // Can't check for duplicates without the history, so don't add anything blind.
+          showToast(KEY_TOAST, { type: "error", duration: 9000 });
+          return;
+        }
 
         const pieceField = $("fedex-f-piece-tracking-numbers").value;
         const incoming = [trackingNumber, ...splitTrackingList(pieceField)].filter(Boolean);
@@ -1306,9 +1367,23 @@
     if (!$("fedex-tab-expenses").hidden) renderExpenses();
   }
 
+  // Called by index.html after a new access key is saved: re-read history if
+  // the last read was turned away.
+  function onAccessKeyChanged() {
+    if (!initialized || !historyUnauthorized) return;
+    refreshHistoryFromExcel({ silent: true }).then((okLoad) => {
+      if (okLoad) {
+        historyLoadedOnce = true;
+        renderLog();
+        renderExpenses();
+      }
+    });
+  }
+
   global.FedexTracker = {
     init,
     syncLookups,
     onTabShown,
+    onAccessKeyChanged,
   };
 })(window);
