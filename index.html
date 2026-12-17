@@ -1099,8 +1099,6 @@
   .pr-p-draft{background:var(--hover-bg);color:var(--sub);border:1px solid var(--border);}
   .pr-p-sent{background:var(--st-instock-bg);color:var(--st-instock);}
   .pr-p-approved{background:var(--c-violet-soft);color:var(--c-violet);}
-  .pr-p-ordered{background:var(--cond-fair-bg);color:var(--cond-fair);}
-  .pr-p-shipped{background:var(--c-pink-soft);color:var(--c-pink);}
   .pr-p-received{background:var(--st-inuse-bg);color:var(--st-inuse);}
   .pr-p-cancelled{background:var(--st-broken-bg);color:var(--st-broken);}
   .pr-proj{display:inline-block;background:var(--hover-bg);border:1px solid var(--border);border-radius:6px;padding:1px 7px;font-size:12px;font-weight:600;}
@@ -1777,7 +1775,7 @@
       <input id="ak-modal-input" type="password" autocomplete="off" placeholder="Enter the team access key">
       <button id="ak-modal-show" type="button" title="Show or hide what you typed">Show</button>
     </div>
-    <div class="ak-hint">Stored only in this browser. It's sent to the Hardware Tracker flows, never to Check In/Out.</div>
+    <div class="ak-hint">Stored only in this browser. It's sent to the Hardware Tracker, Purchase Request and FedEx flows, never to Check In/Out.</div>
     <div id="ak-modal-error" class="ak-err"></div>
     <div class="modal-actions" style="display:flex;gap:6px;justify-content:space-between;flex-wrap:wrap;">
       <button id="ak-modal-clear" type="button" class="pr-danger">Clear key</button>
@@ -2217,7 +2215,7 @@ const ICON_HW = `<svg viewBox="0 0 24 24" width="14" height="14" fill="none" str
 // closing exactly the gap that let an old, unpatched tab keep silently
 // wiping Excel even after lastKnownGoodCounts/looksLikeBrokenEmptyRead were
 // added to fix that failure mode for any *newly loaded* tab.
-const APP_VERSION = "2026-12-16-3";
+const APP_VERSION = "2026-12-17-1";
 let versionStale = false;
 
 const EXCEL_LOAD_URL = "https://default9b415834803a4da0afdcfe6b1d52d6.49.environment.api.powerplatform.com:443/powerautomate/automations/direct/workflows/d685d4ce87b14c37897baef1d30041eb/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=tqZieZYCMgpC5imEh0w2ObioFk9tXOiTHPB-3nYmGk0";
@@ -2254,8 +2252,10 @@ const PR_SAVE_URL = "https://default9b415834803a4da0afdcfe6b1d52d6.49.environmen
 // yet just ignores the extra field/parameter, so this can ship before any
 // flow changes.
 // Only flows in KEYED_FLOW_URLS ever get the key. The Check In/Out flows stay
-// open and never see it. Phase 2 (FedEx): add the three FedEx URLs here and
-// have fedex-tracker.js call window.hwFlowFetch instead of fetch.
+// open and never see it. The three FedEx flows (read, write, delete) are
+// added to this same list by fedex-tracker.js when it loads (it owns those
+// URLs, so there is one copy of each), and it calls window.hwFlowFetch for
+// every one of them, so they get the key exactly like the tracker flows.
 // ---------------------------------------------------------------------------
 const ACCESS_KEY_STORE = "hw-tracker-access-key-v1";
 const ACCESS_KEY_PARAM = "hwkey";
@@ -2266,7 +2266,7 @@ const KEYED_FLOW_URLS = [
   EXCEL_LOG_URL,
   PR_LOAD_URL,
   PR_SAVE_URL
-  // phase 2: FedEx read / write / delete (fedex-tracker.js)
+  // + FedEx read / write / delete, pushed in by fedex-tracker.js at load
 ];
 function flowPathOf(url){ return String(url || "").split("?")[0].trim().toLowerCase(); }
 function isKeyedFlow(url){
@@ -2330,7 +2330,7 @@ async function hwFlowFetch(url, opts){
   return res;
 }
 window.hwFlowFetch = hwFlowFetch;
-window.HWAccessKey = { get: getAccessKey, isKeyedFlow, keyedUrls: KEYED_FLOW_URLS };
+window.HWAccessKey = { get: getAccessKey, isKeyedFlow, keyedUrls: KEYED_FLOW_URLS, bodyIsUnauthorized: responseSaysUnauthorized, noteRejected: noteAccessKeyRejected };
 
 function noteAccessKeyRejected(){
   accessKeyRejected = true;
@@ -3419,6 +3419,7 @@ function applyNewAccessKey(value){
   renderAccessKeyUi();
   loadFromExcel();
   if (typeof prLoad === "function") prLoad();
+  if (window.FedexTracker && window.FedexTracker.onAccessKeyChanged) window.FedexTracker.onAccessKeyChanged();
 }
 document.getElementById("ak-modal-save").addEventListener("click", () => {
   const v = document.getElementById("ak-modal-input").value.trim();
@@ -9216,7 +9217,7 @@ document.addEventListener("keydown", e => {
 // the tracker. Same form and the same Teams/Outlook message (rich + plain
 // text), but every request is saved to the PurchaseRequests table through its
 // own two flows (PR_LOAD_URL / PR_SAVE_URL), one row per item line, and moves
-// through Draft → Sent → Approved → Ordered → Shipped → Received (or
+// through Draft → Sent → Approved → Received (or
 // Cancelled). Saving a request replaces only that request's rows, so it can
 // never collide with device saves or blank anyone else's requests.
 // Approving or receiving never needs hardware attached: many purchases aren't
@@ -9225,8 +9226,20 @@ document.addEventListener("keydown", e => {
 // No CCC lives in this code. It's prefilled from the most recent request for
 // the same project, otherwise left blank to type.
 // ---------------------------------------------------------------------------
-const PR_FLOW = ["draft","sent","approved","ordered","shipped","received"];
-const PR_LABEL = { draft:"Draft", sent:"Sent", approved:"Approved", ordered:"Ordered", shipped:"Shipped", received:"Received", cancelled:"Cancelled" };
+// Four steps only. "Cancelled" is not a step: it's an off-ramp that takes a
+// request out of the flow (and Reopen puts it back to Draft).
+const PR_FLOW = ["draft","sent","approved","received"];
+const PR_LABEL = { draft:"Draft", sent:"Sent", approved:"Approved", received:"Received", cancelled:"Cancelled" };
+// Rows saved while the workflow still had Ordered and Shipped steps. Both mean
+// "approved, not received yet", so they show as Approved and are written back
+// as approved the next time that request is saved. Anything unrecognised is
+// treated as a Draft rather than failing to load.
+const PR_LEGACY_STATUS = { ordered: "approved", shipped: "approved" };
+function prNormStatus(v){
+  const k = String(v == null ? "" : v).trim().toLowerCase();
+  if (k in PR_LABEL) return k;
+  return PR_LEGACY_STATUS[k] || "draft";
+}
 const PR_HEADERS = ["id","requestId","requestNo","createdAt","createdBy","project","addressedTo","ccc","status","statusAt","statusBy","destNo","destName","destAddress","destPhone","itemNo","itemName","itemLink","qty","unitPrice","lineTotal","poNumber","trackingNumber","linkedTags","notes","history"];
 const PR_ADDRESSED_KEY = "hw-tracker-pr-addressed-v1";
 const PR_RULE = "\u2500".repeat(28);
@@ -9243,7 +9256,7 @@ let prForm = null;            // the request being created/edited (plain object)
 let prFormMsg = { text: "", ok: false };
 let prGenerated = null;       // { text, html } once Generate passed validation
 let prSaving = false;
-let prInline = "";            // "ordered" | "shipped" | "tags" — inline prompt on the detail card
+let prInline = "";            // "tags" — inline prompt on the detail card (Received only)
 let prDetailMsg = { text: "", ok: false };
 let prCccAuto = "";           // the CCC value we last prefilled (so a typed one isn't overwritten)
 
@@ -9311,7 +9324,7 @@ function prRowsToRequests(rows){
       Object.assign(q, {
         requestNo: prS(r.requestNo), createdAt: prS(r.createdAt), createdBy: prS(r.createdBy),
         project: prS(r.project), addressedTo: prS(r.addressedTo), ccc: prS(r.ccc),
-        status: (prS(r.status).toLowerCase() in PR_LABEL) ? prS(r.status).toLowerCase() : "draft",
+        status: prNormStatus(r.status),
         statusAt: prS(r.statusAt), statusBy: prS(r.statusBy),
         poNumber: prS(r.poNumber), trackingNumber: prS(r.trackingNumber),
         linkedTags: prS(r.linkedTags).split(/[;,]/).map(t => t.trim()).filter(Boolean),
@@ -9798,7 +9811,7 @@ async function prCopyOnly(){
 }
 
 // --- list + detail ------------------------------------------------------------
-const PR_CHIPS = [["open","Open"],["draft","Draft"],["sent","Sent"],["approved","Approved"],["ordered","Ordered"],["shipped","Shipped"],["received","Received"],["cancelled","Cancelled"],["all","All"]];
+const PR_CHIPS = [["open","Open"],["draft","Draft"],["sent","Sent"],["approved","Approved"],["received","Received"],["cancelled","Cancelled"],["all","All"]];
 function prChipMatch(q, chip){
   if (chip === "all") return true;
   if (chip === "open") return prIsOpen(q);
@@ -9815,16 +9828,15 @@ function prKpis(){
   const inMonth = iso => { const d = new Date(iso); return !isNaN(d) && (d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0")) === month; };
   const open = prRequests.filter(prIsOpen).length;
   const waiting = prRequests.filter(q => q.status === "sent").length;
-  const transit = prRequests.filter(q => q.status === "ordered" || q.status === "shipped").length;
+  const toReceive = prRequests.filter(q => q.status === "approved").length;
   const recv = prRequests.filter(q => q.status === "received" && inMonth(q.statusAt)).length;
   const spend = prRound2(prRequests.filter(q => q.status !== "draft" && q.status !== "cancelled" && inMonth(q.createdAt)).reduce((s, q) => s + prTotal(q), 0));
-  return [["Open requests", open], ["Waiting on approval", waiting], ["Ordered / in transit", transit], ["Received this month", recv], ["Spend this month (est.)", prFmt(spend)]];
+  return [["Open requests", open], ["Waiting on approval", waiting], ["Approved, to receive", toReceive], ["Received this month", recv], ["Spend this month (est.)", prFmt(spend)]];
 }
 function prStatusSub(q){
   if (q.status === "draft") return q.history && q.history.some(h => /copied/i.test(h.note)) ? "" : "not copied yet";
   if (q.status === "sent") return "to " + (q.addressedTo || "approver") + ", " + prAgo(q.statusAt);
-  if (q.status === "ordered") return q.poNumber ? "PO " + q.poNumber : prAgo(q.statusAt);
-  if (q.status === "shipped") return q.trackingNumber ? "Tracking " + q.trackingNumber : prAgo(q.statusAt);
+  if (q.status === "approved") return "approved " + prAgo(q.statusAt);
   return prDate(q.statusAt);
 }
 function prListHtml(){
@@ -9849,7 +9861,7 @@ function prListHtml(){
     loadNote +
     '<div class="pr-filters">' + chips + '<span class="pr-spacer"></span>' +
       '<select id="pr-project-filter"><option value="">All projects</option>' + projects.map(p => '<option value="' + prEsc(p) + '"' + (p === prProjectFilter ? " selected" : "") + ">" + prEsc(p) + "</option>").join("") + "</select></div>" +
-    '<div class="pr-filters"><input id="pr-search" type="search" placeholder="Search item, ship-to, PO, tracking…" value="' + prEsc(prSearch) + '" style="width:min(100%,320px);"></div>' +
+    '<div class="pr-filters"><input id="pr-search" type="search" placeholder="Search item, ship-to, project…" value="' + prEsc(prSearch) + '" style="width:min(100%,320px);"></div>' +
     (rows.length
       ? '<div class="pr-tablewrap"><table class="pr-table"><thead><tr><th>Request</th><th>Project</th><th class="hide-sm">Ship to</th><th class="hide-sm">Items</th><th class="num">Total</th><th>Status</th></tr></thead><tbody>' + body + "</tbody></table></div>"
       : '<div class="pr-empty">' + prEsc(empty) + "</div>") +
@@ -9869,10 +9881,11 @@ function prDetailHtml(q){
       const name = prValidUrl(it.link) ? '<a href="' + prEsc(prNormUrl(it.link)) + '" target="_blank" rel="noopener noreferrer">' + prEsc(it.name || "(unnamed)") + " ↗</a>" : "<span>" + prEsc(it.name || "(unnamed)") + "</span>";
       return '<div class="pr-line">' + name + '<span class="q">' + prEsc(it.qty || "?") + " × " + (isNaN(prParsePrice(it.unitPrice)) ? "?" : prFmt(prParsePrice(it.unitPrice))) + " = <b>" + (isNaN(t) ? "—" : prFmt(t)) + "</b></span></div>";
     }).join("") + "</div>").join("");
-  const track = q.trackingNumber
-    ? prEsc(q.trackingNumber) + (prFedexLooksLike(q.trackingNumber) ? ' · <button type="button" class="link-btn" id="pr-fedex-jump">Find in FedEx tab</button>' : "")
-    : "—";
-  const next = { draft: ["sent","Mark sent"], sent: ["approved","Mark approved"], approved: ["ordered","Mark ordered…"], ordered: ["shipped","Mark shipped…"], shipped: ["received","Mark received"] }[q.status];
+  // PO / tracking numbers only exist on requests saved under the old 6-step
+  // workflow; they're shown (read-only) when present and never asked for.
+  const legacyKv = (q.poNumber ? '<span class="k">PO / order #</span><span class="v">' + prEsc(q.poNumber) + "</span>" : "") +
+    (q.trackingNumber ? '<span class="k">Tracking #</span><span class="v">' + prEsc(q.trackingNumber) + (prFedexLooksLike(q.trackingNumber) ? ' · <button type="button" class="link-btn" id="pr-fedex-jump">Find in FedEx tab</button>' : "") + "</span>" : "");
+  const next = { draft: ["sent","Mark sent"], sent: ["approved","Mark approved"], approved: ["received","Mark received"] }[q.status];
   const btns = [];
   if (next) btns.push('<button type="button" class="primary" data-pr-advance="' + next[0] + '">' + next[1] + "</button>");
   btns.push('<button type="button" id="pr-copy-req">📋 Copy request</button>');
@@ -9881,8 +9894,6 @@ function prDetailHtml(q){
   if (prIsOpen(q)) btns.push('<button type="button" class="pr-danger" id="pr-cancel">Cancel request</button>');
   if (cancelled) btns.push('<button type="button" id="pr-reopen">Reopen as draft</button>');
   let inline = "";
-  if (prInline === "ordered") inline = '<div class="pr-inline"><label for="pr-inline-input">PO / order # (optional)</label><input id="pr-inline-input" value="' + prEsc(q.poNumber) + '" placeholder="Leave blank if you don\'t have it yet"><div class="pr-btnrow" style="margin-top:0"><button type="button" class="primary" id="pr-inline-ok">Mark ordered</button><button type="button" id="pr-inline-cancel">Cancel</button></div></div>';
-  if (prInline === "shipped") inline = '<div class="pr-inline"><label for="pr-inline-input">Tracking # (optional)</label><input id="pr-inline-input" value="' + prEsc(q.trackingNumber) + '" placeholder="FedEx numbers link to the FedEx tab"><div class="pr-btnrow" style="margin-top:0"><button type="button" class="primary" id="pr-inline-ok">Mark shipped</button><button type="button" id="pr-inline-cancel">Cancel</button></div></div>';
   if (prInline === "tags") inline = '<div class="pr-inline"><label for="pr-inline-input">Linked asset tags (optional, separate with ;)</label><input id="pr-inline-input" value="' + prEsc((q.linkedTags || []).join("; ")) + '"><div class="pr-btnrow" style="margin-top:0"><button type="button" class="primary" id="pr-inline-ok">Save tags</button><button type="button" id="pr-inline-cancel">Cancel</button></div></div>';
   const received = q.status === "received"
     ? '<div class="pr-callout">Received. Nothing else is needed. If any of it is tracked hardware, you can add it yourself: <button type="button" class="link-btn" id="pr-add-inv">Add to inventory</button> opens + Asset set to ' + prEsc(q.project || "the project") + ' (optional). <button type="button" class="link-btn" id="pr-link-tags">Link asset tags</button></div>' : "";
@@ -9892,7 +9903,7 @@ function prDetailHtml(q){
     steps +
     '<div class="pr-kv"><span class="k">Addressed to</span><span class="v">' + prEsc(q.addressedTo || "—") + '</span><span class="k">CCC</span><span class="v">' + prEsc(q.ccc || "—") + "</span>" +
     '<span class="k">Requested by</span><span class="v">' + prEsc(q.createdBy || "—") + " · " + prEsc(prDate(q.createdAt)) + "</span>" +
-    '<span class="k">PO / order #</span><span class="v">' + prEsc(q.poNumber || "—") + '</span><span class="k">Tracking #</span><span class="v">' + track + "</span>" +
+    legacyKv +
     '<span class="k">Linked tags</span><span class="v">' + tags + "</span>" +
     (q.notes ? '<span class="k">Notes</span><span class="v">' + prEsc(q.notes) + "</span>" : "") + "</div>" +
     dests +
@@ -9910,8 +9921,6 @@ async function prChangeStatus(q, status, extra){
   Object.assign(u, extra || {});
   u.status = status; u.statusAt = now; u.statusBy = me;
   let note = PR_LABEL[status];
-  if (status === "ordered" && u.poNumber) note += " · PO " + u.poNumber;
-  if (status === "shipped" && u.trackingNumber) note += " · tracking " + u.trackingNumber;
   if (status === "draft" && before === "cancelled") note = "Reopened as draft";
   if (status === before) note = (extra && extra.linkedTags) ? "Linked tags updated" : "Updated";
   u.history = (u.history || []).concat([{ at: now, status, by: me, note }]);
@@ -10038,14 +10047,11 @@ function prWire(){
     const adv = t.getAttribute("data-pr-advance");
     if (adv){
       if (adv === "sent" && prProblems(q).length){ prEdit(q); prFormMsg = { text: "This draft isn't complete yet. Finish it, press Generate, then Copy & mark Sent.", ok: false }; prRender(); return; }
-      if (adv === "ordered" || adv === "shipped"){ prInline = adv; prDetailMsg = { text: "", ok: false }; prRender(); const i = document.getElementById("pr-inline-input"); if (i) i.focus(); return; }
       return prChangeStatus(q, adv);
     }
     if (t.id === "pr-inline-cancel"){ prInline = ""; prRender(); return; }
     if (t.id === "pr-inline-ok"){
       const v = prS(document.getElementById("pr-inline-input").value);
-      if (prInline === "ordered") return prChangeStatus(q, "ordered", { poNumber: v });
-      if (prInline === "shipped") return prChangeStatus(q, "shipped", { trackingNumber: v });
       if (prInline === "tags") return prChangeStatus(q, q.status, { linkedTags: v.split(/[;,]/).map(x => x.trim()).filter(Boolean) });
       return;
     }
